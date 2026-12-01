@@ -1,8 +1,34 @@
 {
  "source": "openrouter",
- "fetched_at": "2026-11-30T13:01:40Z",
- "as_of": "2026-11-30T13:01:40Z",
+ "fetched_at": "2026-12-01T13:57:48Z",
+ "as_of": "2026-12-01T13:57:48Z",
  "models": [
+  {
+   "id": "stepfun/step-5",
+   "canonical_slug": "stepfun/step-5-20261130",
+   "name": "StepFun: Step 5",
+   "created": 1796019325,
+   "context_length": 1000000,
+   "hugging_face_id": null,
+   "input_per_m": 1.0,
+   "output_per_m": 2.7,
+   "cache_read_per_m": 0.1,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "max_output": 64000,
+   "tools": true,
+   "structured": true,
+   "reasoning": true,
+   "source": "openrouter",
+   "license": "OpenRouter API terms; cite source",
+   "fetched_at": "2026-12-01T13:57:48Z"
+  },
   {
    "id": "inclusionai/lingsante-3.1-air-vl",
    "canonical_slug": "inclusionai/lingsante-3.1-air-vl-20261126",
@@ -26,7 +52,32 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
+  },
+  {
+   "id": "inclusionai/ling-3.2-air",
+   "canonical_slug": "inclusionai/ling-3.2-air-20261125",
+   "name": "inclusionAI: Ling 3.2 Air",
+   "created": 1795589560,
+   "context_length": 262144,
+   "hugging_face_id": "inclusionAI/Ling-3.2-air",
+   "input_per_m": 0.5,
+   "output_per_m": 1.0,
+   "cache_read_per_m": 0.05,
+   "modalities_in": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "max_output": 32768,
+   "tools": true,
+   "structured": false,
+   "reasoning": true,
+   "source": "openrouter",
+   "license": "OpenRouter API terms; cite source",
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "upstage/solar-mini-4-5",
@@ -50,7 +101,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "upstage/solar-pro-4-contributor",
@@ -74,7 +125,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "xiaomi/mimo-v2.6-flash-mopd",
@@ -101,7 +152,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "thinkingmachines/inkling-2-mini",
@@ -126,7 +177,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "radixark/daisyrose-27b",
@@ -151,7 +202,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mistralai/pixtral-large-2502",
@@ -176,7 +227,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-4-neon",
@@ -204,7 +255,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-6.2-astra-pro",
@@ -230,7 +281,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-6.2-astra",
@@ -256,7 +307,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-6.2-sol-pro",
@@ -282,7 +333,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-6.2-sol",
@@ -308,7 +359,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "tencent/hy4-flash",
@@ -317,9 +368,9 @@
    "created": 1794838706,
    "context_length": 1048576,
    "hugging_face_id": "tencent/Hy4-flash",
-   "input_per_m": 0.035,
-   "output_per_m": 0.1405,
-   "cache_read_per_m": 0.0015,
+   "input_per_m": 0.07,
+   "output_per_m": 0.281,
+   "cache_read_per_m": 0.003,
    "modalities_in": [
     "text",
     "image"
@@ -333,7 +384,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen4-max",
@@ -359,7 +410,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "inclusionai/ling-3.2-flash",
@@ -384,7 +435,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-4-hydrogen",
@@ -412,7 +463,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "baidu/ernie-light-dt-1.0-intl",
@@ -436,7 +487,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-4-carbon",
@@ -445,9 +496,9 @@
    "created": 1794326871,
    "context_length": 1048576,
    "hugging_face_id": null,
-   "input_per_m": 2.0,
-   "output_per_m": 10.0,
-   "cache_read_per_m": 0.1,
+   "input_per_m": 4.0,
+   "output_per_m": 20.0,
+   "cache_read_per_m": 0.2,
    "modalities_in": [
     "audio",
     "file",
@@ -464,32 +515,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
-  },
-  {
-   "id": "nex-agi/nex-n2.6",
-   "canonical_slug": "nex-agi/nex-n2.6-20261110",
-   "name": "Nex AGI: Nex-N2.6",
-   "created": 1794282379,
-   "context_length": 262144,
-   "hugging_face_id": "nex-agi/Nex-N2.6",
-   "input_per_m": 0.12,
-   "output_per_m": 0.4,
-   "cache_read_per_m": 0.024,
-   "modalities_in": [
-    "text",
-    "image"
-   ],
-   "output_modalities": [
-    "text"
-   ],
-   "max_output": 235929,
-   "tools": true,
-   "structured": true,
-   "reasoning": true,
-   "source": "openrouter",
-   "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "thinkingmachines/inkling-2-small",
@@ -514,7 +540,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "anthropic/claude-fable-5.2",
@@ -540,7 +566,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "meta/muse-ember",
@@ -568,7 +594,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "liquid/lfm-3-1.7b",
@@ -592,7 +618,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-omni-1.2-flash",
@@ -619,7 +645,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "kt/midm-k-3.0-pro",
@@ -643,7 +669,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-omni-1.1-flash",
@@ -670,7 +696,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "ricursiveai/ripple-65b-preview",
@@ -694,7 +720,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "tencent/hy4",
@@ -719,7 +745,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "motif-technologies/motif-3",
@@ -743,7 +769,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "z-ai/glm-5.3-flashx-legal",
@@ -769,7 +795,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "particle-ai/particle-1",
@@ -794,7 +820,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-6.1-terra-pro",
@@ -820,7 +846,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-6.1-terra",
@@ -846,7 +872,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "moonshotai/kimi-k3.1-pro",
@@ -872,7 +898,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "minimax/minimax-m3.1-flash",
@@ -898,7 +924,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -907,9 +933,9 @@
    "created": 1792225624,
    "context_length": 1048576,
    "hugging_face_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-   "input_per_m": 0.15,
-   "output_per_m": 0.6,
-   "cache_read_per_m": 0.003,
+   "input_per_m": 0.02,
+   "output_per_m": 0.2,
+   "cache_read_per_m": 0.001,
    "modalities_in": [
     "text",
     "image"
@@ -917,13 +943,13 @@
    "output_modalities": [
     "text"
    ],
-   "max_output": 393216,
+   "max_output": 384000,
    "tools": true,
    "structured": true,
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "elorian/glimpse",
@@ -949,7 +975,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "reflection/beam-1.0-501b-a23b",
@@ -958,22 +984,22 @@
    "created": 1792160499,
    "context_length": 1048576,
    "hugging_face_id": "reflection/Beam-1.0-501B-A23B",
-   "input_per_m": 0.3,
+   "input_per_m": 0.25,
    "output_per_m": 1.0,
-   "cache_read_per_m": 0.04,
+   "cache_read_per_m": 0.05,
    "modalities_in": [
     "text"
    ],
    "output_modalities": [
     "text"
    ],
-   "max_output": 943718,
+   "max_output": 131072,
    "tools": true,
    "structured": true,
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "prism-ml/ternary-bonsai-2-9b",
@@ -998,57 +1024,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
-  },
-  {
-   "id": "moondream/moondream3-preview",
-   "canonical_slug": "moondream/moondream3-preview-20261013",
-   "name": "Moondream: Moondream 3 Preview",
-   "created": 1792102385,
-   "context_length": 32000,
-   "hugging_face_id": "moondream/moondream3-preview",
-   "input_per_m": 0.3,
-   "output_per_m": 2.5,
-   "cache_read_per_m": null,
-   "modalities_in": [
-    "text",
-    "image"
-   ],
-   "output_modalities": [
-    "text"
-   ],
-   "max_output": 4096,
-   "tools": false,
-   "structured": false,
-   "reasoning": true,
-   "source": "openrouter",
-   "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
-  },
-  {
-   "id": "moondream/moondream3.1-9b-a2b",
-   "canonical_slug": "moondream/moondream3.1-9b-a2b-20261013",
-   "name": "Moondream: Moondream 3.1",
-   "created": 1792102373,
-   "context_length": 32000,
-   "hugging_face_id": "moondream/moondream3.1-9B-A2B",
-   "input_per_m": 0.3,
-   "output_per_m": 2.5,
-   "cache_read_per_m": null,
-   "modalities_in": [
-    "text",
-    "image"
-   ],
-   "output_modalities": [
-    "text"
-   ],
-   "max_output": 4096,
-   "tools": false,
-   "structured": false,
-   "reasoning": true,
-   "source": "openrouter",
-   "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "meta/muse-spark-open",
@@ -1076,7 +1052,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "nvidia/nemotron-3.5-super-vl",
@@ -1086,7 +1062,7 @@
    "context_length": 1048576,
    "hugging_face_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
    "input_per_m": 0.15,
-   "output_per_m": 0.45,
+   "output_per_m": 0.47,
    "cache_read_per_m": 0.02,
    "modalities_in": [
     "text",
@@ -1096,13 +1072,13 @@
    "output_modalities": [
     "text"
    ],
-   "max_output": 131072,
+   "max_output": 943718,
    "tools": true,
    "structured": true,
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "liquid/lfm-2.5-24b-a2b",
@@ -1126,7 +1102,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-4-argon",
@@ -1135,9 +1111,9 @@
    "created": 1791907477,
    "context_length": 1048576,
    "hugging_face_id": null,
-   "input_per_m": 2.0,
-   "output_per_m": 10.0,
-   "cache_read_per_m": 0.1,
+   "input_per_m": 4.0,
+   "output_per_m": 20.0,
+   "cache_read_per_m": 0.2,
    "modalities_in": [
     "audio",
     "file",
@@ -1154,7 +1130,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "scaledown/summarize",
@@ -1180,7 +1156,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "scaledown/extract",
@@ -1206,7 +1182,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "meta/muse-wonder",
@@ -1234,14 +1210,14 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "stepfun/step-5-preview",
    "canonical_slug": "stepfun/step-5-preview-20261008",
    "name": "StepFun: Step 5 Preview",
    "created": 1791462849,
-   "context_length": 1000000,
+   "context_length": 262144,
    "hugging_face_id": "stepfun-ai/Step-5-Preview",
    "input_per_m": 1.0,
    "output_per_m": 2.7,
@@ -1254,13 +1230,13 @@
    "output_modalities": [
     "text"
    ],
-   "max_output": 64000,
+   "max_output": 32768,
    "tools": true,
    "structured": true,
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "anthropic/claude-haiku-5.5",
@@ -1286,7 +1262,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-nano-banana-2.1",
@@ -1312,7 +1288,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mistralai/mistral-large-4-0",
@@ -1337,7 +1313,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "inclusionai/ling-3.1-flash",
@@ -1361,7 +1337,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-6.1-sol-pro",
@@ -1387,7 +1363,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-6.1-sol",
@@ -1413,7 +1389,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "anthropic/claude-sonnet-5.5",
@@ -1439,7 +1415,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "perceptron/perceptron-mk1.5",
@@ -1466,7 +1442,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "fireworks/ember-1",
@@ -1491,7 +1467,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "z-ai/glm-5.3-prime",
@@ -1515,7 +1491,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.8-max-prime",
@@ -1541,7 +1517,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "aion-labs/aion-3.5-mini",
@@ -1565,7 +1541,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "aion-labs/aion-3.5",
@@ -1589,7 +1565,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "upstage/solar-mini4",
@@ -1613,7 +1589,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "cohere/command-a-plus",
@@ -1638,7 +1614,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-6-luna-pro",
@@ -1664,7 +1640,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-6-luna",
@@ -1690,7 +1666,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-6-sol-pro",
@@ -1716,7 +1692,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-6-sol",
@@ -1742,7 +1718,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "anthropic/claude-opus-5.5",
@@ -1768,7 +1744,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "xiaomi/mimo-v2.6-pro-ultraspeed",
@@ -1795,7 +1771,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "xiaomi/mimo-v2.6-flash",
@@ -1822,7 +1798,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "xiaomi/mimo-v2.6-pro",
@@ -1849,7 +1825,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "x-ai/grok-4.7",
@@ -1875,7 +1851,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.8-omni-flash",
@@ -1902,7 +1878,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "prism-ml/ternary-bonsai-2-27b",
@@ -1927,7 +1903,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "z-ai/glm-5.3-flashx",
@@ -1953,7 +1929,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "inference-net/schematron-v2-turbo",
@@ -1977,7 +1953,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "inference-net/schematron-v2-small",
@@ -2001,7 +1977,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "sakana/fugu-ultra-v2",
@@ -2027,7 +2003,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "sakana/fugu-max",
@@ -2053,7 +2029,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "inclusionai/ling-3.0-flash-vl",
@@ -2079,7 +2055,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "deepseek/deepseek-v4.1-flash",
@@ -2104,57 +2080,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
-  },
-  {
-   "id": "nex-agi/nex-n2.5-mini",
-   "canonical_slug": "nex-agi/nex-n2.5-mini-20260908",
-   "name": "Nex AGI: Nex-N2.5-Mini",
-   "created": 1788890061,
-   "context_length": 262144,
-   "hugging_face_id": "nex-agi/Nex-N2.5-mini",
-   "input_per_m": 0.025,
-   "output_per_m": 0.1,
-   "cache_read_per_m": 0.0025,
-   "modalities_in": [
-    "text",
-    "image"
-   ],
-   "output_modalities": [
-    "text"
-   ],
-   "max_output": 235929,
-   "tools": false,
-   "structured": true,
-   "reasoning": true,
-   "source": "openrouter",
-   "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
-  },
-  {
-   "id": "nex-agi/nex-n2.5-pro",
-   "canonical_slug": "nex-agi/nex-n2.5-pro-20260907",
-   "name": "Nex AGI: Nex-N2.5-Pro",
-   "created": 1788890050,
-   "context_length": 262144,
-   "hugging_face_id": "nex-agi/Nex-N2.5-Pro",
-   "input_per_m": 0.075,
-   "output_per_m": 0.25,
-   "cache_read_per_m": 0.015,
-   "modalities_in": [
-    "text",
-    "image"
-   ],
-   "output_modalities": [
-    "text"
-   ],
-   "max_output": 235929,
-   "tools": true,
-   "structured": true,
-   "reasoning": true,
-   "source": "openrouter",
-   "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-6-astra",
@@ -2180,7 +2106,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-6-astra-pro",
@@ -2206,7 +2132,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.8-max-0902",
@@ -2232,7 +2158,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "meta/muse-spark-1.3-contributor",
@@ -2259,7 +2185,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "meta/muse-spark-1.3",
@@ -2286,7 +2212,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-3.8-flash",
@@ -2314,7 +2240,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "anthropic/claude-fable-5.1",
@@ -2340,7 +2266,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "ibm-granite/granite-4.2-8b",
@@ -2364,7 +2290,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "tencent/hy4-preview",
@@ -2388,7 +2314,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.8-flash",
@@ -2414,7 +2340,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "z-ai/glm-5.3-flash",
@@ -2440,7 +2366,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "meta/muse-spark-1.2-contributor",
@@ -2467,7 +2393,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "deepseek/deepseek-v4-flash-vision-exp",
@@ -2492,7 +2418,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "tencent/hy-mt2-1.8b",
@@ -2516,7 +2442,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "tencent/hy-mt2-30b-a3b",
@@ -2540,7 +2466,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "tencent/hy-mt2-7b",
@@ -2564,7 +2490,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "z-ai/glm-5.3",
@@ -2588,7 +2514,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.8-27b",
@@ -2614,7 +2540,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-3.7-flash",
@@ -2642,7 +2568,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "bytedance-seed/seed-2-1-turbo",
@@ -2668,7 +2594,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.8-2.4t-a95b",
@@ -2692,7 +2618,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "deepseek/deepseek-v4-pro-0813",
@@ -2701,22 +2627,22 @@
    "created": 1786549364,
    "context_length": 1048576,
    "hugging_face_id": "deepseek-ai/DeepSeek-V4-Pro-0813",
-   "input_per_m": 0.0999,
-   "output_per_m": 5.0,
-   "cache_read_per_m": 0.0999,
+   "input_per_m": 0.111,
+   "output_per_m": 4.3,
+   "cache_read_per_m": 0.097,
    "modalities_in": [
     "text"
    ],
    "output_modalities": [
     "text"
    ],
-   "max_output": 393216,
+   "max_output": 943718,
    "tools": true,
    "structured": true,
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "x-ai/grok-4.6",
@@ -2742,7 +2668,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "nvidia/nemotron-3.5-lightning",
@@ -2766,7 +2692,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "sakana/sakana-namazu",
@@ -2792,7 +2718,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "upstage/solar-pro4",
@@ -2816,7 +2742,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "meta/muse-glimmer-30b",
@@ -2841,7 +2767,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "meta/muse-spark-1.2",
@@ -2868,7 +2794,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "deepseek/deepseek-v4-flash-0731",
@@ -2892,7 +2818,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "thinkingmachines/inkling-small",
@@ -2918,7 +2844,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.7-flash",
@@ -2944,7 +2870,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "anthropic/claude-opus-5",
@@ -2970,7 +2896,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "inclusionai/ling-3.0-flash",
@@ -2994,7 +2920,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-3.6-flash",
@@ -3022,7 +2948,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-3.5-flash-lite",
@@ -3050,7 +2976,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "thinkingmachines/inkling",
@@ -3076,7 +3002,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "moonshotai/kimi-k3",
@@ -3102,7 +3028,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "meta/muse-spark-1.1",
@@ -3129,7 +3055,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.6-luna-pro",
@@ -3155,7 +3081,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.6-luna",
@@ -3181,7 +3107,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.6-terra-pro",
@@ -3207,7 +3133,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.6-terra",
@@ -3233,7 +3159,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.6-sol-pro",
@@ -3259,7 +3185,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.6-sol",
@@ -3285,7 +3211,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "x-ai/grok-4.5",
@@ -3311,7 +3237,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "aion-labs/aion-3.0-mini",
@@ -3335,7 +3261,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "aion-labs/aion-3.0",
@@ -3359,7 +3285,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "tencent/hy3",
@@ -3383,7 +3309,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "anthropic/claude-sonnet-5",
@@ -3409,7 +3335,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-3.1-flash-lite-image",
@@ -3435,7 +3361,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "sakana/fugu-ultra",
@@ -3460,7 +3386,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-3.1-flash-image",
@@ -3486,7 +3412,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-3-pro-image",
@@ -3512,7 +3438,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "z-ai/glm-5.2",
@@ -3522,7 +3448,7 @@
    "context_length": 1048576,
    "hugging_face_id": "zai-org/GLM-5.2",
    "input_per_m": 0.007,
-   "output_per_m": 6.8,
+   "output_per_m": 5.8,
    "cache_read_per_m": 0.006,
    "modalities_in": [
     "text"
@@ -3536,7 +3462,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "moonshotai/kimi-k2.7-code",
@@ -3545,9 +3471,9 @@
    "created": 1781266361,
    "context_length": 262144,
    "hugging_face_id": "moonshotai/Kimi-K2.7-Code",
-   "input_per_m": 0.6,
-   "output_per_m": 3.0,
-   "cache_read_per_m": 0.12,
+   "input_per_m": 0.63,
+   "output_per_m": 3.5,
+   "cache_read_per_m": 0.15,
    "modalities_in": [
     "text",
     "image"
@@ -3561,7 +3487,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "anthropic/claude-fable-5",
@@ -3587,7 +3513,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "nvidia/nemotron-3-ultra-550b-a55b",
@@ -3611,7 +3537,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.7-plus",
@@ -3636,7 +3562,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "minimax/minimax-m3",
@@ -3662,7 +3588,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "stepfun/step-3.7-flash",
@@ -3688,7 +3614,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "anthropic/claude-opus-4.8",
@@ -3714,7 +3640,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.7-max",
@@ -3738,7 +3664,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-3.5-flash",
@@ -3766,7 +3692,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "perceptron/perceptron-mk1",
@@ -3792,7 +3718,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-3.1-flash-lite",
@@ -3820,7 +3746,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-chat-latest",
@@ -3846,7 +3772,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "x-ai/grok-4.3",
@@ -3872,7 +3798,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mistralai/mistral-medium-3-5",
@@ -3898,7 +3824,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.5-plus-20260420",
@@ -3924,7 +3850,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.6-flash",
@@ -3950,7 +3876,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.6-35b-a3b",
@@ -3976,7 +3902,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.6-27b",
@@ -4002,7 +3928,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.5-pro",
@@ -4028,7 +3954,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.5",
@@ -4054,7 +3980,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "deepseek/deepseek-v4-pro",
@@ -4063,7 +3989,7 @@
    "created": 1777000679,
    "context_length": 1048576,
    "hugging_face_id": "deepseek-ai/DeepSeek-V4-Pro",
-   "input_per_m": 0.8671,
+   "input_per_m": 0.857,
    "output_per_m": 1.5228,
    "cache_read_per_m": 0.2,
    "modalities_in": [
@@ -4078,7 +4004,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "deepseek/deepseek-v4-flash",
@@ -4102,7 +4028,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.4-image-2",
@@ -4129,7 +4055,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "moonshotai/kimi-k2.6",
@@ -4154,7 +4080,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "anthropic/claude-opus-4.7",
@@ -4180,7 +4106,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "z-ai/glm-5.1",
@@ -4204,7 +4130,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemma-4-26b-a4b-it",
@@ -4230,7 +4156,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemma-4-31b-it",
@@ -4256,7 +4182,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.6-plus",
@@ -4282,7 +4208,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "z-ai/glm-5v-turbo",
@@ -4308,7 +4234,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "x-ai/grok-4.20-multi-agent",
@@ -4334,7 +4260,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "x-ai/grok-4.20",
@@ -4360,7 +4286,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "rekaai/reka-edge",
@@ -4386,7 +4312,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "minimax/minimax-m2.7",
@@ -4410,7 +4336,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.4-nano",
@@ -4436,7 +4362,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.4-mini",
@@ -4462,7 +4388,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mistralai/mistral-small-2603",
@@ -4487,7 +4413,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "z-ai/glm-5-turbo",
@@ -4511,7 +4437,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "nvidia/nemotron-3-super-120b-a12b",
@@ -4535,7 +4461,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "bytedance-seed/seed-2.0-lite",
@@ -4561,7 +4487,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.5-9b",
@@ -4570,9 +4496,9 @@
    "created": 1773152396,
    "context_length": 262144,
    "hugging_face_id": "Qwen/Qwen3.5-9B",
-   "input_per_m": 0.084,
-   "output_per_m": 0.124,
-   "cache_read_per_m": 0.076,
+   "input_per_m": 0.083,
+   "output_per_m": 0.122,
+   "cache_read_per_m": 0.074,
    "modalities_in": [
     "text",
     "image",
@@ -4587,7 +4513,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.4-pro",
@@ -4613,7 +4539,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.4",
@@ -4639,7 +4565,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-3.1-flash-lite-preview",
@@ -4667,7 +4593,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "bytedance-seed/seed-2.0-mini",
@@ -4693,7 +4619,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-3.1-flash-image-preview",
@@ -4719,7 +4645,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.5-35b-a3b",
@@ -4745,7 +4671,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.5-27b",
@@ -4771,7 +4697,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.5-122b-a10b",
@@ -4797,7 +4723,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.5-flash-02-23",
@@ -4823,7 +4749,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-3.1-pro-preview-customtools",
@@ -4851,7 +4777,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.3-codex",
@@ -4877,7 +4803,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "aion-labs/aion-2.0",
@@ -4901,7 +4827,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-3.1-pro-preview",
@@ -4929,7 +4855,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "anthropic/claude-sonnet-4.6",
@@ -4955,7 +4881,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.5-plus-02-15",
@@ -4981,7 +4907,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3.5-397b-a17b",
@@ -5007,7 +4933,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "minimax/minimax-m2.5",
@@ -5031,7 +4957,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "z-ai/glm-5",
@@ -5055,7 +4981,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "anthropic/claude-opus-4.6",
@@ -5081,7 +5007,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3-coder-next",
@@ -5105,7 +5031,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "moonshotai/kimi-k2.5",
@@ -5130,7 +5056,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "writer/palmyra-x5",
@@ -5154,7 +5080,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-audio",
@@ -5180,7 +5106,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-audio-mini",
@@ -5206,7 +5132,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "z-ai/glm-4.7-flash",
@@ -5230,7 +5156,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.2-codex",
@@ -5255,7 +5181,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "z-ai/glm-4.7",
@@ -5279,7 +5205,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-3-flash-preview",
@@ -5307,7 +5233,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "nvidia/nemotron-3-nano-30b-a3b",
@@ -5331,7 +5257,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.2-chat",
@@ -5357,7 +5283,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.2-pro",
@@ -5383,7 +5309,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.2",
@@ -5409,7 +5335,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mistralai/devstral-2512",
@@ -5434,7 +5360,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "relace/relace-search",
@@ -5458,7 +5384,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "z-ai/glm-4.6v",
@@ -5484,7 +5410,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.1-codex-max",
@@ -5509,7 +5435,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "amazon/nova-2-lite-v1",
@@ -5536,7 +5462,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mistralai/ministral-14b-2512",
@@ -5561,7 +5487,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mistralai/ministral-8b-2512",
@@ -5586,7 +5512,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mistralai/ministral-3b-2512",
@@ -5611,7 +5537,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mistralai/mistral-large-2512",
@@ -5637,7 +5563,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "deepseek/deepseek-v3.2",
@@ -5661,7 +5587,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "anthropic/claude-opus-4.5",
@@ -5687,7 +5613,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-3-pro-image-preview",
@@ -5713,7 +5639,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.1",
@@ -5739,7 +5665,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.1-codex",
@@ -5764,7 +5690,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5.1-codex-mini",
@@ -5789,7 +5715,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "amazon/nova-premier-v1",
@@ -5814,7 +5740,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "perplexity/sonar-pro-search",
@@ -5839,7 +5765,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mistralai/voxtral-small-24b-2507",
@@ -5865,7 +5791,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-oss-safeguard-20b",
@@ -5874,9 +5800,9 @@
    "created": 1761752836,
    "context_length": 131072,
    "hugging_face_id": "openai/gpt-oss-safeguard-20b",
-   "input_per_m": 0.075,
-   "output_per_m": 0.3,
-   "cache_read_per_m": 0.0375,
+   "input_per_m": 0.17,
+   "output_per_m": 0.36,
+   "cache_read_per_m": 0.09,
    "modalities_in": [
     "text"
    ],
@@ -5889,34 +5815,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
-  },
-  {
-   "id": "openai/gpt-5-image-mini",
-   "canonical_slug": "openai/gpt-5-image-mini",
-   "name": "OpenAI: GPT-5 Image Mini",
-   "created": 1760624583,
-   "context_length": 400000,
-   "hugging_face_id": "",
-   "input_per_m": 2.5,
-   "output_per_m": 2.0,
-   "cache_read_per_m": 0.25,
-   "modalities_in": [
-    "file",
-    "image",
-    "text"
-   ],
-   "output_modalities": [
-    "image",
-    "text"
-   ],
-   "max_output": 128000,
-   "tools": false,
-   "structured": true,
-   "reasoning": true,
-   "source": "openrouter",
-   "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "anthropic/claude-haiku-4.5",
@@ -5942,7 +5841,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3-vl-8b-instruct",
@@ -5967,7 +5866,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5-image",
@@ -5994,7 +5893,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-2.5-flash-image",
@@ -6020,7 +5919,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3-vl-30b-a3b-instruct",
@@ -6045,7 +5944,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5-pro",
@@ -6071,7 +5970,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "z-ai/glm-4.6",
@@ -6095,7 +5994,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "anthropic/claude-sonnet-4.5",
@@ -6121,7 +6020,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "deepseek/deepseek-v3.2-exp",
@@ -6145,7 +6044,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "thedrummer/cydonia-24b-v4.1",
@@ -6169,7 +6068,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "relace/relace-apply-3",
@@ -6193,7 +6092,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3-vl-235b-a22b-instruct",
@@ -6218,7 +6117,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "deepseek/deepseek-v3.1-terminus",
@@ -6242,7 +6141,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3-coder-flash",
@@ -6266,7 +6165,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3-next-80b-a3b-instruct",
@@ -6290,7 +6189,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "moonshotai/kimi-k2-0905",
@@ -6314,7 +6213,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "nousresearch/hermes-4-405b",
@@ -6338,7 +6237,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "deepseek/deepseek-chat-v3.1",
@@ -6362,7 +6261,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "z-ai/glm-4.5v",
@@ -6387,7 +6286,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5",
@@ -6413,7 +6312,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5-mini",
@@ -6439,7 +6338,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-5-nano",
@@ -6465,7 +6364,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-oss-120b",
@@ -6489,7 +6388,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-oss-20b",
@@ -6498,9 +6397,9 @@
    "created": 1754414229,
    "context_length": 131072,
    "hugging_face_id": "openai/gpt-oss-20b",
-   "input_per_m": 0.075,
-   "output_per_m": 0.3,
-   "cache_read_per_m": 0.0375,
+   "input_per_m": 0.17,
+   "output_per_m": 0.36,
+   "cache_read_per_m": 0.09,
    "modalities_in": [
     "text"
    ],
@@ -6513,7 +6412,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "anthropic/claude-opus-4.1",
@@ -6539,7 +6438,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mistralai/codestral-2508",
@@ -6564,7 +6463,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3-coder-30b-a3b-instruct",
@@ -6588,7 +6487,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3-30b-a3b-instruct-2507",
@@ -6612,7 +6511,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "z-ai/glm-4.5",
@@ -6636,7 +6535,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "z-ai/glm-4.5-air",
@@ -6660,7 +6559,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3-coder",
@@ -6684,7 +6583,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "bytedance/ui-tars-1.5-7b",
@@ -6709,7 +6608,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-2.5-flash-lite",
@@ -6737,7 +6636,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3-235b-a22b-2507",
@@ -6761,7 +6660,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
@@ -6785,7 +6684,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "tngtech/deepseek-r1t2-chimera",
@@ -6809,7 +6708,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "morph/morph-v3-large",
@@ -6833,7 +6732,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "morph/morph-v3-fast",
@@ -6857,7 +6756,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mistralai/mistral-small-3.2-24b-instruct",
@@ -6882,63 +6781,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
-  },
-  {
-   "id": "google/gemini-2.5-flash",
-   "canonical_slug": "google/gemini-2.5-flash",
-   "name": "Google: Gemini 2.5 Flash",
-   "created": 1750172488,
-   "context_length": 1048576,
-   "hugging_face_id": "",
-   "input_per_m": 0.3,
-   "output_per_m": 2.5,
-   "cache_read_per_m": 0.03,
-   "modalities_in": [
-    "file",
-    "image",
-    "text",
-    "audio",
-    "video"
-   ],
-   "output_modalities": [
-    "text"
-   ],
-   "max_output": 65535,
-   "tools": true,
-   "structured": true,
-   "reasoning": true,
-   "source": "openrouter",
-   "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
-  },
-  {
-   "id": "google/gemini-2.5-pro",
-   "canonical_slug": "google/gemini-2.5-pro",
-   "name": "Google: Gemini 2.5 Pro",
-   "created": 1750169544,
-   "context_length": 1048576,
-   "hugging_face_id": "",
-   "input_per_m": 1.25,
-   "output_per_m": 10.0,
-   "cache_read_per_m": 0.125,
-   "modalities_in": [
-    "text",
-    "image",
-    "file",
-    "audio",
-    "video"
-   ],
-   "output_modalities": [
-    "text"
-   ],
-   "max_output": 65536,
-   "tools": true,
-   "structured": true,
-   "reasoning": true,
-   "source": "openrouter",
-   "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/o3-pro",
@@ -6964,7 +6807,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemini-2.5-pro-preview",
@@ -6991,7 +6834,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "deepseek/deepseek-r1-0528",
@@ -7015,7 +6858,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "meta-llama/llama-guard-4-12b",
@@ -7040,7 +6883,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3-30b-a3b",
@@ -7064,7 +6907,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3-14b",
@@ -7088,7 +6931,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen3-32b",
@@ -7112,7 +6955,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/o3",
@@ -7138,7 +6981,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-4.1",
@@ -7164,7 +7007,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-4.1-mini",
@@ -7190,7 +7033,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-4.1-nano",
@@ -7216,7 +7059,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "meta-llama/llama-4-maverick",
@@ -7241,7 +7084,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "meta-llama/llama-4-scout",
@@ -7266,7 +7109,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "deepseek/deepseek-chat-v3-0324",
@@ -7290,7 +7133,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mistralai/mistral-small-3.1-24b-instruct",
@@ -7315,7 +7158,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemma-3-4b-it",
@@ -7324,9 +7167,9 @@
    "created": 1741905510,
    "context_length": 131072,
    "hugging_face_id": "google/gemma-3-4b-it",
-   "input_per_m": 0.04,
-   "output_per_m": 0.05,
-   "cache_read_per_m": 0.02,
+   "input_per_m": 0.05,
+   "output_per_m": 0.1,
+   "cache_read_per_m": null,
    "modalities_in": [
     "text",
     "image"
@@ -7334,13 +7177,13 @@
    "output_modalities": [
     "text"
    ],
-   "max_output": 117964,
+   "max_output": 16384,
    "tools": false,
    "structured": true,
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemma-3-12b-it",
@@ -7365,7 +7208,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "cohere/command-a",
@@ -7389,7 +7232,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "rekaai/reka-flash-3",
@@ -7413,7 +7256,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemma-3-27b-it",
@@ -7423,8 +7266,8 @@
    "context_length": 131072,
    "hugging_face_id": "google/gemma-3-27b-it",
    "input_per_m": 0.08,
-   "output_per_m": 0.16,
-   "cache_read_per_m": null,
+   "output_per_m": 0.45,
+   "cache_read_per_m": 0.04,
    "modalities_in": [
     "text",
     "image"
@@ -7432,13 +7275,13 @@
    "output_modalities": [
     "text"
    ],
-   "max_output": 16384,
+   "max_output": 117964,
    "tools": true,
    "structured": true,
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "thedrummer/skyfall-36b-v2",
@@ -7462,7 +7305,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "perplexity/sonar-reasoning-pro",
@@ -7487,7 +7330,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "perplexity/sonar-pro",
@@ -7512,7 +7355,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "perplexity/sonar-deep-research",
@@ -7536,7 +7379,7 @@
    "reasoning": true,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mistralai/mistral-saba",
@@ -7561,7 +7404,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "aion-labs/aion-rp-llama-3.1-8b",
@@ -7585,7 +7428,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen2.5-vl-72b-instruct",
@@ -7610,7 +7453,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen-plus",
@@ -7634,7 +7477,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mistralai/mistral-small-24b-instruct-2501",
@@ -7658,7 +7501,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "perplexity/sonar",
@@ -7683,7 +7526,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "microsoft/phi-4",
@@ -7707,7 +7550,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "deepseek/deepseek-chat",
@@ -7731,7 +7574,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "cohere/command-r7b-12-2024",
@@ -7755,7 +7598,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "meta-llama/llama-3.3-70b-instruct",
@@ -7779,7 +7622,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "amazon/nova-lite-v1",
@@ -7804,7 +7647,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "amazon/nova-micro-v1",
@@ -7828,7 +7671,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "amazon/nova-pro-v1",
@@ -7853,7 +7696,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-4o-2024-11-20",
@@ -7879,7 +7722,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mistralai/mistral-large-2407",
@@ -7904,7 +7747,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen-2.5-coder-32b-instruct",
@@ -7928,7 +7771,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "thedrummer/unslopnemo-12b",
@@ -7952,7 +7795,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "anthracite-org/magnum-v4-72b",
@@ -7976,7 +7819,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "meta-llama/llama-3.2-3b-instruct",
@@ -8000,7 +7843,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "qwen/qwen-2.5-72b-instruct",
@@ -8024,7 +7867,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "cohere/command-r-08-2024",
@@ -8048,7 +7891,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "cohere/command-r-plus-08-2024",
@@ -8072,31 +7915,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
-  },
-  {
-   "id": "sao10k/l3.1-euryale-70b",
-   "canonical_slug": "sao10k/l3.1-euryale-70b",
-   "name": "Sao10K: Llama 3.1 Euryale 70B v2.2",
-   "created": 1724803200,
-   "context_length": 131072,
-   "hugging_face_id": "Sao10K/L3.1-70B-Euryale-v2.2",
-   "input_per_m": 0.85,
-   "output_per_m": 0.85,
-   "cache_read_per_m": null,
-   "modalities_in": [
-    "text"
-   ],
-   "output_modalities": [
-    "text"
-   ],
-   "max_output": 16384,
-   "tools": false,
-   "structured": true,
-   "reasoning": false,
-   "source": "openrouter",
-   "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "sao10k/l3-lunaris-8b",
@@ -8120,7 +7939,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-4o-2024-08-06",
@@ -8146,7 +7965,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "meta-llama/llama-3.1-70b-instruct",
@@ -8170,7 +7989,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "meta-llama/llama-3.1-8b-instruct",
@@ -8194,7 +8013,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mistralai/mistral-nemo",
@@ -8218,7 +8037,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-4o-mini",
@@ -8244,7 +8063,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-4o-mini-2024-07-18",
@@ -8270,7 +8089,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "google/gemma-2-27b-it",
@@ -8294,7 +8113,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-4o",
@@ -8320,7 +8139,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-4o-2024-05-13",
@@ -8346,7 +8165,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mistralai/mixtral-8x22b-instruct",
@@ -8371,7 +8190,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mistralai/mistral-large",
@@ -8396,7 +8215,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-3.5-turbo-0613",
@@ -8420,7 +8239,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-3.5-turbo-16k",
@@ -8444,7 +8263,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "mancer/weaver",
@@ -8468,7 +8287,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "undi95/remm-slerp-l2-13b",
@@ -8492,7 +8311,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "gryphe/mythomax-l2-13b",
@@ -8516,7 +8335,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   },
   {
    "id": "openai/gpt-4",
@@ -8540,7 +8359,7 @@
    "reasoning": false,
    "source": "openrouter",
    "license": "OpenRouter API terms; cite source",
-   "fetched_at": "2026-11-30T13:01:40Z"
+   "fetched_at": "2026-12-01T13:57:48Z"
   }
  ]
 }
