@@ -4,7 +4,7 @@ import "./globals.css";
 import { BottomNav, Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CHANGES, PUBLISH, SOURCES, ensureData } from "@/lib/data";
-import { freshnessNote, staleSources } from "@/lib/freshness";
+import { freshnessNote, sourceShortLabel, staleSources } from "@/lib/freshness";
 import { lastRankChange } from "@/lib/home-layout";
 import { SITE, og } from "@/lib/site";
 
@@ -29,12 +29,17 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const themeScript = `(function(){try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){}})()`;
+const themeScript = `(function(){try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}catch(e){}})()`;
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   await ensureData();
+  const late = staleSources(
+    SOURCES.sources.map((s) => ({ id: s.id, name: sourceShortLabel(s.id, s.name) })),
+    (id) => SOURCES.sources.find((s) => s.id === id)?.as_of,
+    new Date(PUBLISH.last_success_at),
+  );
   return (
-    <html lang="en" data-theme="dark" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
@@ -42,7 +47,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="sr-only focus:not-sr-only">
           Skip to content
         </a>
-        <Header updated={freshnessNote(PUBLISH.last_success_at, lastRankChange(CHANGES.changes), staleSources(SOURCES.sources, (id) => SOURCES.sources.find((s) => s.id === id)?.as_of, new Date(PUBLISH.last_success_at)))} updatedAt={PUBLISH.last_success_at} />
+        <Header updated={freshnessNote(PUBLISH.last_success_at, lastRankChange(CHANGES.changes), late)} updatedAt={PUBLISH.last_success_at} />
         <main id="main">{children}</main>
         <Footer />
         <BottomNav />

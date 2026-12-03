@@ -109,7 +109,7 @@ export default async function Page({ params }: PageProps<"/best/[task]">) {
             We will time the first token and the stream from one fixed place. Until those runs exist, this page stays empty rather than borrow a number.
           </p>
           <p className="sub" style={{ fontSize: 16 }}>
-            Meanwhile, see the <Link className="link" href="/best/cheap">best cheap models</Link>, which are often the quick ones too.
+            Meanwhile, the <Link className="link" href="/best/cheap">best cheap models</Link> are ranked on score and list price. That is not a speed ranking.
           </p>
         </div>
       ) : (
@@ -162,6 +162,11 @@ export default async function Page({ params }: PageProps<"/best/[task]">) {
             {t.metric.startsWith("SIscope") ? <ScoreNote /> : null}
             {t.slug === "cheap" && (
               <ValueBands />
+            )}
+            {t.slug === "open" && (
+              <p className="note">
+                <Link className="link" href="/open-models">Licence, context window, and what is unknown</Link> for every open-weight model.
+              </p>
             )}
           </section>
         </>

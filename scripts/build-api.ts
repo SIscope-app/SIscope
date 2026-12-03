@@ -1,8 +1,10 @@
-// Writes the static JSON API to public/api/v0/. Runs before `next build`.
+// Writes the static JSON API. Runs before `next build`, including the daily refresh.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { PUBLISH, SOURCES, allModels, builtAt } from "../lib/data";
+import { PUBLISH, SOURCES, allModels, builtAt, siRanked } from "../lib/data";
+import { popularMatchups } from "../lib/matchups";
 import { orgName } from "../lib/orgs";
+import { assertPublishable, publicCatalog, toCsv } from "../lib/public-export";
 import { CATEGORIES, COVERAGE_GATE, SCORE_VERSION } from "../lib/score";
 
 const out = join(process.cwd(), "public", "api", "v0");
@@ -48,3 +50,39 @@ console.log(`wrote public/search.json (${idx.length} entries)`);
 const slugs = allModels().map((m) => m.slug).sort();
 writeFileSync(join(process.cwd(), "data", "slugs.json"), JSON.stringify(slugs, null, 2) + "\n");
 console.log(`wrote data/slugs.json (${slugs.length} slugs)`);
+
+const pairs = popularMatchups(siRanked()).map((p) => p.key);
+writeFileSync(join(process.cwd(), "data", "pairs.json"), JSON.stringify(pairs, null, 2) + "\n");
+console.log(`wrote data/pairs.json (${pairs.length} pairs)`);
+
+// Exgentic is CDLA and is not copied into this file. The other three sources are the rows below.
+const sources = SOURCES.sources
+  .filter((s) => s.id !== "exgentic")
+  .map(({ id, name, home, license, license_url, attribution, as_of }) => ({ id, name, home, license, license_url, attribution, as_of }));
+const catalog = publicCatalog(allModels(), { built_at: builtAt(), last_success_at: PUBLISH.last_success_at, sources });
+assertPublishable(catalog);
+const v1 = join(process.cwd(), "public", "api", "v1");
+const v1models = join(v1, "models");
+mkdirSync(v1models, { recursive: true });
+writeFileSync(join(v1, "models.json"), JSON.stringify(catalog));
+for (const model of catalog.models) {
+  writeFileSync(
+    join(v1models, `${model.slug}.json`),
+    JSON.stringify({
+      api: catalog.api,
+      score_version: catalog.score_version,
+      method: catalog.method,
+      built_at: catalog.built_at,
+      last_success_at: catalog.last_success_at,
+      missing: catalog.missing,
+      parameters_note: catalog.parameters_note,
+      price_note: catalog.price_note,
+      sources: catalog.sources,
+      model,
+    }),
+  );
+}
+const csvDir = join(process.cwd(), "public", "data");
+mkdirSync(csvDir, { recursive: true });
+writeFileSync(join(csvDir, "siscope-latest.csv"), toCsv(catalog.models));
+console.log(`wrote public/api/v1 (${catalog.count} models) and public/data/siscope-latest.csv`);

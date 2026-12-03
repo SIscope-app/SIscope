@@ -10,6 +10,7 @@ export const SITE = {
 export function ogImage(path: string): string {
   if (path.startsWith("/models/")) return `/og/models/${path.slice("/models/".length)}.png`;
   if (path.startsWith("/compare/") && path !== "/compare") return `/og/compare/${path.slice("/compare/".length)}.png`;
+  if (path === "/leaderboard") return "/og/leaderboard.png";
   return "/og/home.png";
 }
 

@@ -9,7 +9,7 @@ import { formatScore } from "./facts";
 import { headlineEligible } from "./score";
 
 export type DecisionCard = {
-  kind: "overall" | "open" | "value";
+  kind: "overall" | "open" | "value" | "coding";
   kicker: string;
   rankKind: string;
   slug: string;
@@ -23,7 +23,9 @@ export type DecisionCard = {
   unit: string;
   reason: string;
   limit: string;
-  /** One line for the homepage card. The longer reason stays behind “Why”. */
+  /** One sentence shown on the card. The longer reason stays behind “Why”. */
+  whyLine: string;
+  /** Rank line. Kept short so it is not mistaken for the reason. */
   glance: string;
   /** Quiet source date. Empty when that card has no dated source. */
   asof: string;
@@ -33,6 +35,7 @@ export type Decisions = {
   overall: DecisionCard;
   open: DecisionCard;
   value: DecisionCard;
+  coding: DecisionCard | null;
   compareSlugs: string[];
   compareHref: string;
   rankedCount: number;
@@ -42,7 +45,7 @@ export type Decisions = {
 const VALUE_CAPS = [CHEAP_MAX, 3, 10];
 const VALUE_FLOORS = [VALUE_MIN_SI, 60];
 
-function cardBase(kind: DecisionCard["kind"], m: Enriched, kicker: string, rankKind: string, score: string, unit: string, glance: string, reason: string, limit: string, asof: string): DecisionCard {
+function cardBase(kind: DecisionCard["kind"], m: Enriched, kicker: string, rankKind: string, score: string, unit: string, whyLine: string, glance: string, reason: string, limit: string, asof: string): DecisionCard {
   return {
     kind,
     kicker,
@@ -56,6 +59,7 @@ function cardBase(kind: DecisionCard["kind"], m: Enriched, kicker: string, rankK
     open: m.open,
     score,
     unit,
+    whyLine,
     glance,
     reason,
     limit,
@@ -84,6 +88,13 @@ function pickOpen(ranked: Enriched[], overall: Enriched): { m: Enriched; role: "
   if (!open) return { m: rest[0] ?? overall, role: "fallback" };
   const absolute = ranked.find((m) => m.open && headlineEligible(m.comp)) ?? ranked.find((m) => m.open);
   return { m: open, role: absolute?.slug === open.slug ? "best" : "next" };
+}
+
+function pickCoding(ranked: Enriched[]): Enriched | null {
+  const measured = ranked.filter((m) => m.cats.coding != null);
+  const eligible = measured.filter((m) => headlineEligible(m.comp));
+  const list = eligible.length ? eligible : measured;
+  return [...list].sort((a, b) => b.cats.coding! - a.cats.coding! || (b.si ?? 0) - (a.si ?? 0))[0] ?? null;
 }
 
 function pickValue(ranked: Enriched[], taken: Set<string>): { m: Enriched; cap: number | null; floor: number } | null {
@@ -131,22 +142,42 @@ export function buildDecisions(ranked: Enriched[] = siRanked(), pool: Enriched[]
     : `Nothing scored ${VALUE_MIN_SI} or higher is listed at $${CHEAP_MAX} or less per 1M, so this card uses ${valueCap == null ? "the lowest list price among scored models" : `a cap of $${capText(valueCap)} per 1M`}${valueFloor ? ` and a score of at least ${valueFloor}` : ""}.`;
   const priceBit = valueM.price ? ` Listed at ${fmtPrice(valueM.price.blended_per_m)} per 1M.` : "";
 
+  const codingM = pickCoding(list) ?? pickCoding(ranked);
+  const codingReason = codingM
+    ? `Highest coding score: ${formatScore(codingM.cats.coding)}. That score is Arena WebDev, Arena coding prompts, and Epoch SWE-bench Verified. It is not the overall SIscope score.`
+    : "";
   const compareSlugs = compareDefaultSlugs([overallM.slug, openM.slug, valueM.slug]);
   return {
-    overall: cardBase("overall", overallM, "Best overall", "SIscope score", formatScore(overallM.si), "", overallGlance(overallM, n), overallBits.join(" "), gapLimit(overallM), overallM.arena.text ? `Arena text through ${fmtDate(overallM.arena.text.date, { year: false })}` : ""),
-    open: cardBase("open", openM, openKicker, "SIscope score", formatScore(openM.si), "", opened.role === "fallback" ? `Next score · #${openM.siRank}` : `Open-weight · #${openM.siRank}`, openReason, gapLimit(openM), openM.arena.text ? `Arena text through ${fmtDate(openM.arena.text.date, { year: false })}` : ""),
+    overall: cardBase("overall", overallM, "Best overall", "SIscope score", formatScore(overallM.si), "", "Highest SIscope score in this snapshot.", overallGlance(overallM, n), overallBits.join(" "), gapLimit(overallM), overallM.arena.text ? `Arena text through ${fmtDate(overallM.arena.text.date, { year: false })}` : ""),
     value: cardBase(
       "value",
       valueM,
-      `Best value · ${capLabel}`,
+      "Best value",
       "SIscope score",
       formatScore(valueM.si),
       "",
+      valueCap == null ? "Lowest listed price among scored models." : `Highest score at or under $${capText(valueCap)} per 1M.`,
       capLabel,
       `${valueReason}${priceBit}`,
       gapLimit(valueM),
       valueM.price?.as_of ? `OpenRouter price checked ${fmtDate(valueM.price.as_of, { year: false })}` : "",
     ),
+    open: cardBase(
+      "open",
+      openM,
+      openKicker,
+      "SIscope score",
+      formatScore(openM.si),
+      "",
+      opened.role === "best" ? "Highest open-weight SIscope score." : opened.role === "next" ? "Next open-weight score. The overall pick is already open." : "Next scored setting. No separate open-weight model cleared the rule.",
+      opened.role === "fallback" ? `Next score · #${openM.siRank}` : `Open-weight · #${openM.siRank}`,
+      openReason,
+      gapLimit(openM),
+      openM.arena.text ? `Arena text through ${fmtDate(openM.arena.text.date, { year: false })}` : "",
+    ),
+    coding: codingM
+      ? cardBase("coding", codingM, "Best for coding", "Coding score", formatScore(codingM.cats.coding), "", "Highest coding score. Separate from the overall score.", codingM.si == null ? "No overall score" : `Overall score ${formatScore(codingM.si)}`, codingReason, gapLimit(codingM), codingM.arena.webdev ? `Arena WebDev through ${fmtDate(codingM.arena.webdev.date, { year: false })}` : "")
+      : null,
     compareSlugs,
     compareHref: `/compare?m=${compareSlugs.join(",")}`,
     rankedCount: n,

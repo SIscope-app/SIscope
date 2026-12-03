@@ -259,7 +259,7 @@ export function RankChart({ points, color = "var(--accent)", label = "Place on t
   );
 }
 
-export const LINE_COLORS = ["#6ea8fe", "#3ddc97", "#f6c453", "#ff7b72", "#c297ff", "#4dd0e1", "#ff9f43", "#f78fb3"];
+export const LINE_COLORS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)", "var(--chart-6)", "var(--chart-7)", "var(--chart-8)"];
 
 /** Rank over time for several models on one shared date axis (#1 at top). */
 export function RankLines({ series, dates, maxRank = 30 }: { series: { label: string; color: string; points: [string, number, number][] }[]; dates: string[]; maxRank?: number }) {

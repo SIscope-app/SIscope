@@ -93,10 +93,30 @@ function pairCard(left: string, right: string) {
   );
 }
 
+function leaderboardCard() {
+  const top = siRanked().slice(0, 8);
+  return (
+    <OgFrame kicker="Leaderboard">
+      <div style={{ display: "flex", fontSize: 64, fontWeight: 800, marginTop: 36, letterSpacing: -1.5 }}>The full ranking</div>
+      <div style={{ display: "flex", fontSize: 28, color: "#a3afbd", marginTop: 12 }}>SIscope score. A missing result is not zero.</div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 36 }}>
+        {top.map((m, i) => (
+          <div key={m.slug} style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 26 }}>
+            <div style={{ display: "flex", width: 28, color: i ? "#7d8a9a" : "#7cc4f5", fontWeight: 800 }}>{i + 1}</div>
+            <div style={{ width: 520, fontWeight: 650, display: "flex" }}>{m.name}</div>
+            <div style={{ display: "flex", width: 70, fontWeight: 800, justifyContent: "flex-end" }}>{m.si!.toFixed(0)}</div>
+          </div>
+        ))}
+      </div>
+    </OgFrame>
+  );
+}
+
 async function main() {
   const root = join(process.cwd(), "public", "og");
   await png(homeCard(), join(root, "home.png"));
-  let n = 1;
+  await png(leaderboardCard(), join(root, "leaderboard.png"));
+  let n = 2;
   for (const m of allModels()) {
     await png(modelCard(m.slug), join(root, "models", `${m.slug}.png`));
     n++;

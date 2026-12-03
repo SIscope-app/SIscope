@@ -29,18 +29,18 @@ export default async function Page() {
               <span className="tl">
                 <Icon name={t.icon} /> {t.label}
               </span>
-              <span className="alt">{t.intro}</span>
+              <span className="alt">{t.intro} Ranked by {t.metric.toLowerCase()}.</span>
               {t.soon ? (
                 <span className="soon" style={{ alignSelf: "flex-start" }}>Not measured yet</span>
               ) : (
                 <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: 6 }}>
-                  {r.map(({ m }, i) => (
+                  {r.map(({ m, v }, i) => (
                     <li key={m.slug} className="nm" style={{ fontSize: 14.5 }}>
                       <span className="tnum" style={{ color: i ? "var(--faint)" : "var(--accent)", width: 14, fontWeight: 700 }}>{i + 1}</span>
                       <Avatar org={m.org} size={20} />
                       <span className="n">{m.name}</span>
                       <OpenTag open={m.open} />
-                      {m.si != null ? <span className="tnum" style={{ color: "var(--muted)" }}>{m.si.toFixed(0)}</span> : null}
+                      <span className="tnum" style={{ color: "var(--muted)" }} title={t.unit}>{t.scale === "elo" ? Math.round(v).toString() : v.toFixed(0)}</span>
                     </li>
                   ))}
                 </ol>
