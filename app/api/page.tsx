@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SectionHeader } from "@/components/ui";
 import { ensureData, SOURCES } from "@/lib/data";
 import { SCORE_VERSION } from "@/lib/score";
 import { og } from "@/lib/site";
@@ -16,9 +17,7 @@ export default async function Page() {
   return (
     <div className="wrap">
       <div className="page-head">
-        <div className="eyebrow">Data</div>
-        <h1 className="h1" style={{ marginTop: 8 }}>Download the snapshot</h1>
-        <p className="lede">Static files. No key. They are rebuilt with the site. A null, or a blank CSV cell, is unknown. It is not zero.</p>
+        <SectionHeader as="h1" kicker="Data" title="Download the snapshot" sub="Static files. No key. They are rebuilt with the site. A null, or a blank CSV cell, is unknown. It is not zero." href="/methodology" link="Method" />
       </div>
       <section className="prose">
         <h2>Files</h2>

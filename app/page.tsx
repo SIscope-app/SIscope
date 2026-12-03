@@ -1,44 +1,25 @@
 import Link from "next/link";
-import { ChangeBoard } from "@/components/ChangeBoard";
-import { HomeShell } from "@/components/HomeShell";
 import { budgetPicks } from "@/lib/advice";
-import { coverageOf } from "@/components/Coverage";
 import { Avatar } from "@/components/Avatar";
 import { Icon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
-import type { TopItem } from "@/components/HomeShell";
-import type { ScatterPt } from "@/components/Scatter";
-import { AGENTS, allModels, CHANGES, ensureData, siRanked, textPublishDate, type Enriched } from "@/lib/data";
+import { ScoreHint } from "@/components/ScoreHint";
+import { ScoreNote } from "@/components/ScoreNote";
+import { Section, SectionHeader } from "@/components/ui";
+import { AGENTS, CHANGES, ensureData, siRanked } from "@/lib/data";
 import { headlineEligible } from "@/lib/score";
 import { buildDecisions, type DecisionCard } from "@/lib/decisions";
+import { formatScore } from "@/lib/facts";
 import { fmtDate, fmtInOut, shownGap } from "@/lib/format";
-import { changeNatureLabel, changeRangeLabel, materialChanges, priceChangeCopy } from "@/lib/home-layout";
+import { changeNatureLabel, materialChanges, priceChangeCopy } from "@/lib/home-layout";
 import { orgName } from "@/lib/orgs";
+import { scoreScaleSentence, scoreWithRank } from "@/lib/score-copy";
 import { LIVE_TASKS, taskRanking } from "@/lib/tasks";
-import { buildState, toStateModel } from "@/lib/state";
 import { SITE, og } from "@/lib/site";
-import { ScoreNote } from "@/components/ScoreNote";
 
 export const metadata = { alternates: { canonical: "/" }, openGraph: og("/") };
 
-function row(m: Enriched): TopItem {
-  const c = coverageOf(m.cats);
-  return {
-    slug: m.slug,
-    name: m.name,
-    base: m.base,
-    variant: m.variant,
-    org: m.org,
-    open: m.open,
-    si: m.si!,
-    price: m.price ? fmtInOut(m.price.input_per_m, m.price.output_per_m) : null,
-    measured: `${c.n}/${c.total} measured`,
-    lo: m.arena.text?.lo ?? null,
-    hi: m.arena.text?.hi ?? null,
-  };
-}
-
-function Decision({ card }: { card: DecisionCard }) {
+function Decision({ card, place }: { card: DecisionCard; place: string | null }) {
   return (
     <article className={`card decide ${card.kind === "overall" ? "decide-lead" : ""}`}>
       <div className="decide-top">
@@ -64,7 +45,7 @@ function Decision({ card }: { card: DecisionCard }) {
         </p>
         <p className="decide-score">
           <b>{card.score}</b>
-          <small>{card.unit}</small>
+          {place && card.kind !== "coding" ? <span className="decide-place"> · {place}</span> : null}
         </p>
       </div>
       <p className="decide-whyline">{card.whyLine}</p>
@@ -78,99 +59,21 @@ export default async function Home() {
   await ensureData();
   const ranked = siRanked();
   const picks = buildDecisions(ranked);
-  const priced = ranked.filter((m) => m.price && m.price.blended_per_m > 0);
-  const scatter: ScatterPt[] = priced
-    .slice(0, 80)
-    .map((m) => ({ slug: m.slug, name: m.name, base: m.base, variant: m.variant, org: m.org, open: m.open, x: m.price!.blended_per_m, y: m.si!, xin: m.price!.input_per_m, xout: m.price!.output_per_m }));
-
-  // One row per model on the home page: keep its best-scoring setting.
+  const leader = formatScore(ranked[0]?.si);
+  const placeOf = (slug: string) => {
+    const m = ranked.find((x) => x.slug === slug);
+    return m?.siRank ? `#${m.siRank} of ${picks.rankedCount}` : null;
+  };
+  const answers = [picks.overall, picks.value, picks.open, picks.coding].filter((card): card is DecisionCard => !!card);
   const seen = new Set<string>();
-  const top: TopItem[] = ranked
-    .filter((m) => (seen.has(m.base) ? false : (seen.add(m.base), true)))
-    .slice(0, 120)
-    .map(row);
+  const preview = ranked.filter((m) => (seen.has(m.base) ? false : (seen.add(m.base), true))).slice(0, 10);
+  const openSeen = new Set<string>();
+  const openPreview = ranked.filter((m) => m.open && (openSeen.has(m.base) ? false : (openSeen.add(m.base), true))).slice(0, 3);
   const gap = CHANGES.gap;
   const g1 = gap[gap.length - 1];
-  const g0 = gap[0];
   const lastDate = g1.d;
-
   const gapNow = shownGap(g1.closed, g1.open);
-  const gapThen = shownGap(g0.closed, g0.open);
-  const gapDelta = gapNow - gapThen;
-
-  const glance = buildState(allModels().map(toStateModel), gap, textPublishDate() || lastDate, orgName).glance;
-  const answers = [picks.overall, picks.value, picks.open, picks.coding].filter((card): card is NonNullable<typeof card> => !!card);
-  const hero = (
-    <>
-      <h1 className="h1 hero-h1">Which model should you use?</h1>
-      <div className="decisions">
-        {answers.map((card) => (
-          <Decision key={card.kind} card={card} />
-        ))}
-      </div>
-      <div className="decide-actions">
-        <Link className="btn primary" href={picks.compareHref}>Compare these three</Link>
-        <Link className="btn" href="/pick">Pick for a job</Link>
-      </div>
-      <p className="lede hero-lede">Four answers from public votes, written tests, and list prices. The method is published. The score and the Arena rank are different numbers.</p>
-      <ScoreNote coverage={`${picks.rankedCount} models have a listed score.`} />
-      <nav className="glance" aria-label="At a glance">
-        {glance.map((item) => {
-          const [head, rest] = item.title.split(" · ");
-          return (
-            <Link key={item.id} href={item.href} className="glance-item">
-              <span className="glance-k">{item.kicker}</span>
-              <span className="glance-v">{head}</span>
-              {rest ? <span className="glance-sub">{rest}</span> : null}
-            </Link>
-          );
-        })}
-        <Link href="/state-of-ai" className="glance-more">State of AI</Link>
-      </nav>
-      <div className="budgets">
-        <span className="budgets-l">Highest score under a cap</span>
-        {budgetPicks(ranked).map((b) => (
-          <Link key={b.cap} href={b.href} className="budget">
-            <b>Under ${b.cap < 1 ? b.cap.toFixed(2) : b.cap}</b>
-            <span>{b.name}</span>
-            <span className="tnum">{b.score}</span>
-          </Link>
-        ))}
-      </div>
-    </>
-  );
-
-  const quiet = (
-    <p className="quiet-stats">
-      <a href="#gap-h">Open vs closed {gapNow} pts{gapDelta === 0 ? "" : `, ${Math.abs(gapDelta)} ${gapDelta > 0 ? "wider" : "narrower"} than ${fmtDate(g0.d, { year: false })}`}</a>
-      <span>Rounded closed Arena text rating minus the rounded open rating, same day.</span>
-      <span>{picks.rankedCount} scored · {picks.trackedCount} tracked · Arena history through {fmtDate(lastDate)}</span>
-    </p>
-  );
-
-  const taskChips = (
-    <nav className="tchips" aria-label="Best AI for a task">
-      <span className="tchips-l">Best for</span>
-      {LIVE_TASKS.map((t) => (
-        <Link key={t.slug} href={`/best/${t.slug}`} className="tchip">
-          <Icon name={t.icon} /> {t.label}
-        </Link>
-      ))}
-    </nav>
-  );
-
-  const gapCard = (
-    <div className="card" style={{ padding: 20, display: "flex", flexDirection: "column", gap: 8 }}>
-      <h2 className="h2" id="gap-h">Open weights versus closed</h2>
-      <p className="sub" style={{ marginTop: 0 }}>Rounded closed Arena text rating minus the rounded open rating. {Math.round(g1.closed)} closed, {Math.round(g1.open)} open.</p>
-      <div className="big" style={{ margin: "4px 0" }}>
-        <b>{gapNow} pts</b>
-        <span>{gapThen} pts on {fmtDate(g0.d, { year: false })}</span>
-      </div>
-      <Link className="more" href="/trends">See the charts</Link>
-    </div>
-  );
-
+  const shownChanges = materialChanges(CHANGES.changes, CHANGES.gap).slice(0, 4);
   const ICON: Record<string, { c: string; s: string; k: string }> = {
     holds_leader: { c: "var(--accent)", s: "★", k: "Still #1" },
     new_leader: { c: "var(--accent)", s: "★", k: "New #1" },
@@ -181,100 +84,149 @@ export default async function Home() {
     price_new: { c: "var(--c-good)", s: "$", k: "New price" },
     price_cut: { c: "var(--c-good)", s: "↓", k: "Price change" },
   };
-  const shownChanges = materialChanges(CHANGES.changes, CHANGES.gap);
-  const changes = (
-    <>
-    <ChangeBoard>
-      {shownChanges.map((c, i) => {
-        const ic = ICON[c.kind] ?? { c: "var(--muted)", s: "•", k: "Update" };
-        const price = c.kind === "price_new" || c.kind === "price_cut" ? priceChangeCopy(c.sub) : null;
-        const source = c.source === "openrouter" ? "OpenRouter" : c.board === "webdev" ? "Arena WebDev" : "Arena text";
-        const inner = (
-          <>
-            <span className="ic" style={{ color: ic.c, background: `color-mix(in srgb, ${ic.c} 14%, transparent)` }} aria-hidden="true">
-              {ic.s}
-            </span>
-            <span className="chg-body">
-              <span className="k">{ic.k}</span>
-              <span className="t">{price ? (c.model ?? c.text) : c.text}</span>
-              {price ? (
-                <>
-                  <span className="chg-price">{price.headline}</span>
-                  <span className="s">{price.detail}</span>
-                </>
-              ) : (
-                <span className="s">{c.sub}</span>
-              )}
-              <span className="s chg-meta">{fmtDate(c.date, { year: false })} · {source}{changeNatureLabel(c.kind) ? ` · ${changeNatureLabel(c.kind)}` : ""}</span>
-            </span>
-          </>
-        );
-        return c.slug ? (
-          <Link key={i} href={`/models/${c.slug}`} className="card chg">
-            {inner}
-          </Link>
-        ) : (
-          <div key={i} className="card chg">
-            {inner}
-          </div>
-        );
-      })}
-    </ChangeBoard>
-    <p className="note"><Link href="/changes">Every update</Link> · <Link href="/feed.xml">Atom feed</Link></p>
-    </>
-  );
-
-  const tasks = (
-    <div className="tasks">
-        {LIVE_TASKS.map((t) => {
-        const r = taskRanking(t);
-        const eligible = r.filter((x) => headlineEligible(x.m.comp));
-        const lead = eligible[0];
-        const w = lead?.m;
-        const o = eligible.find((x) => x.m.open && x.m !== w)?.m;
-        const shown = lead ? (t.scale === "elo" ? Math.round(lead.v).toString() : lead.v.toFixed(0)) : "";
-        return (
-          <Link key={t.slug} href={`/best/${t.slug}`} className="card task">
-            <span className="tl">
-              <Icon name={t.icon} /> {t.label}
-            </span>
-            {t.soon ? (
-              <>
-                <span className="soon" style={{ alignSelf: "flex-start" }}>
-                  Not measured yet
-                </span>
-                <span className="alt">Our own speed runs are not in this snapshot.</span>
-              </>
-            ) : w ? (
-              <>
-                <span className="nm" style={{ fontSize: 15 }}>
-                  <Avatar org={w.org} size={20} />
-                  <span className="n">{w.name}</span>
-                </span>
-                <span className="alt">{t.metric} {shown}{t.slug === "cheap" && w.price ? ` · ${fmtInOut(w.price.input_per_m, w.price.output_per_m)}` : o ? ` · Best open: ${o.name}` : ""}</span>
-                {t.slug === "agents" ? <span className="alt">Arena Agent board, {fmtDate(AGENTS.arena_agent.publish_date, { year: false })}. The Open Agent Leaderboard ({fmtDate(AGENTS.exgentic.dataset_last_modified, { year: false })}) is not in this score.</span> : null}
-              </>
-            ) : (
-              <span className="nodata">No result yet</span>
-            )}
-          </Link>
-        );
-      })}
-    </div>
-  );
 
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "SIscope",
-          url: SITE.url,
-          description: SITE.description,
-        }}
-      />
-      <HomeShell hero={hero} taskChips={taskChips} quiet={quiet} gap={gapCard} changes={changes} changesSub={changeRangeLabel(shownChanges, (d) => fmtDate(d, { year: false }))} tasks={tasks} scatter={scatter} scored={ranked.length} priced={priced.length} top={top} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: "SIscope", url: SITE.url, description: SITE.description }} />
+      <section className="hero wrap" aria-label="Which model to use">
+        <p className="eyebrow">Use this</p>
+        <h1 className="h1 hero-answer">
+          <Link href={picks.overall.href}>{picks.overall.name}</Link>
+        </h1>
+        <div className="hero-score tnum">
+          <span>{scoreWithRank(ranked.find((m) => m.slug === picks.overall.slug)?.si, ranked.find((m) => m.slug === picks.overall.slug)?.siRank, picks.rankedCount)}</span>
+          <ScoreHint leader={leader} />
+        </div>
+        <p className="lede">{picks.overall.whyLine} {orgName(picks.overall.org)}.</p>
+        <div className="decide-actions">
+          <Link className="btn primary" href={picks.overall.href}>See why</Link>
+          <Link className="btn" href={picks.compareHref}>Compare these three</Link>
+          <Link className="btn" href="/pick">Pick for a job</Link>
+        </div>
+      </section>
+
+      <Section label="Top picks">
+        <SectionHeader title="Top picks" sub="Overall, value, open weights, and coding. The number is the SIscope score, with its place." href="/compare" link="Compare" />
+        <div className="decisions">
+          {answers.map((card) => (
+            <Decision key={card.kind} card={card} place={placeOf(card.slug)} />
+          ))}
+        </div>
+        <div className="budgets">
+          <span className="budgets-l">Highest score under a cap</span>
+          {budgetPicks(ranked).map((b) => (
+            <Link key={b.cap} href={b.href} className="budget">
+              <b>Under ${b.cap < 1 ? b.cap.toFixed(2) : b.cap}</b>
+              <span>{b.name}</span>
+              <span className="tnum">{b.score}</span>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
+      <Section label="Best for a task">
+        <SectionHeader title="Best for a task" sub="The leading model on that job’s own measure." href="/best" link="See all" />
+        <div className="task-grid">
+          {LIVE_TASKS.map((t) => {
+            const eligible = taskRanking(t).filter((x) => headlineEligible(x.m.comp));
+            const lead = eligible[0];
+            const shown = lead ? (t.scale === "elo" ? Math.round(lead.v).toString() : lead.v.toFixed(0)) : "";
+            return (
+              <Link key={t.slug} href={`/best/${t.slug}`} className="card task">
+                <span className="tl">
+                  <Icon name={t.icon} /> {t.label}
+                </span>
+                {lead ? (
+                  <>
+                    <span className="nm">
+                      <Avatar org={lead.m.org} size={20} />
+                      <span className="n">{lead.m.name}</span>
+                    </span>
+                    <span className="alt">{t.metric} {shown}{t.slug === "cheap" && lead.m.price ? ` · ${fmtInOut(lead.m.price.input_per_m, lead.m.price.output_per_m)}` : ""}</span>
+                  </>
+                ) : (
+                  <span className="nodata">No result yet</span>
+                )}
+              </Link>
+            );
+          })}
+        </div>
+      </Section>
+
+      <Section label="Leaderboard preview">
+        <SectionHeader title="Leaderboard" sub="One setting per model. The bar starts at 50 so gaps near the top stay visible." href="/leaderboard" link="Full table" />
+        <ol className="preview">
+          {preview.map((m) => (
+            <li key={m.slug}>
+              <Link href={`/models/${m.slug}`} className="preview-row">
+                <span className="rk">{m.siRank}</span>
+                <Avatar org={m.org} />
+                <span className="n">{m.name}</span>
+                <span className="preview-score tnum">{scoreWithRank(m.si, m.siRank, picks.rankedCount)}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section label="What changed">
+        <SectionHeader title="What changed" sub="The latest moves in the public data." href="/changes" link="See all" />
+        <div className="chg-grid">
+          {shownChanges.map((c, i) => {
+            const ic = ICON[c.kind] ?? { c: "var(--muted)", s: "•", k: "Update" };
+            const price = c.kind === "price_new" || c.kind === "price_cut" ? priceChangeCopy(c.sub) : null;
+            const source = c.source === "openrouter" ? "OpenRouter" : c.board === "webdev" ? "Arena WebDev" : "Arena text";
+            const body = (
+              <>
+                <span className="ic" style={{ color: ic.c, background: `color-mix(in srgb, ${ic.c} 14%, transparent)` }} aria-hidden="true">{ic.s}</span>
+                <span className="chg-body">
+                  <span className="k">{ic.k}</span>
+                  <span className="t">{price ? (c.model ?? c.text) : c.text}</span>
+                  <span className="s">{price ? price.headline : c.sub}</span>
+                  <span className="s chg-meta">{fmtDate(c.date, { year: false })} · {source}{changeNatureLabel(c.kind) ? ` · ${changeNatureLabel(c.kind)}` : ""}</span>
+                </span>
+              </>
+            );
+            return c.slug ? (
+              <Link key={i} href={`/models/${c.slug}`} className="card chg">{body}</Link>
+            ) : (
+              <div key={i} className="card chg">{body}</div>
+            );
+          })}
+        </div>
+      </Section>
+
+      <Section label="Open models">
+        <SectionHeader title="Open models" sub="Highest SIscope scores among weights you can download. Parameter counts are unknown." href="/open-models" link="See all" />
+        <div className="pick-row">
+          {openPreview.map((m) => (
+            <Link key={m.slug} href={`/models/${m.slug}`} className="card open-card">
+              <span className="nm">
+                <Avatar org={m.org} size={22} />
+                <span className="n">{m.name}</span>
+              </span>
+              <span className="preview-score tnum">{scoreWithRank(m.si, m.siRank, picks.rankedCount)}</span>
+              <span className="alt">{orgName(m.org)}</span>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
+      <Section label="Methods and data">
+        <SectionHeader title="Methods and data" sub={scoreScaleSentence(leader)} href="/methodology" link="Method" />
+        <p className="quiet-stats">
+          <span>{picks.rankedCount} scored · {picks.trackedCount} tracked · Arena history through {fmtDate(lastDate)}</span>
+          <span>Open versus closed on Arena text: {gapNow} pts ({Math.round(g1.closed)} closed, {Math.round(g1.open)} open).</span>
+          {AGENTS.arena_agent.publish_date ? <span>Arena agents through {fmtDate(AGENTS.arena_agent.publish_date, { year: false })}.</span> : null}
+        </p>
+        <div className="link-row">
+          <Link className="btn" href="/methodology">How the score is built</Link>
+          <Link className="btn" href="/api">Download the data</Link>
+          <Link className="btn" href="/benchmarks">How to read a benchmark</Link>
+          <Link className="btn" href="/state-of-ai">State of AI</Link>
+        </div>
+        <ScoreNote coverage={`${picks.rankedCount} models have a listed score.`} />
+      </Section>
     </>
   );
 }

@@ -18,6 +18,7 @@ import {
   verdictParagraph,
 } from "./present";
 import { CATEGORIES, COVERAGE_GATE, DEFAULT_WEIGHTS, SCORE_VERSION } from "./score";
+import { higherThanLine, scoreScaleSentence, scoreWithRank } from "./score-copy";
 
 const eligibleComp = {
   "arena.text": 80,
@@ -263,6 +264,17 @@ test("benchmark run dates stay distinct from fetch dates", () => {
   assert.match(sentence, /Epoch tests were run/);
   assert.notEqual(facts.arenaBoard, facts.arenaFetched);
   assert.notEqual(facts.epochRuns[0], facts.epochFetched);
+});
+
+test("a headline score keeps its rank, and the scale sentence uses the live leader", () => {
+  assert.equal(scoreWithRank(84.4, 1, 414), "84 · #1 of 414");
+  assert.equal(scoreWithRank(null, 1, 10), "No score yet");
+  assert.equal(higherThanLine(1, 414), "Higher than every other ranked model.");
+  assert.equal(higherThanLine(2, 100), "Higher than 98% of ranked models.");
+  const line = scoreScaleSentence("84");
+  assert.match(line, /current leader scores 84/);
+  assert.match(line, /100 would mean first on every test/);
+  assert.doesNotMatch(line, /85/);
 });
 
 test("the pages wire exact settings, compare summary, and an unknown-model noindex", () => {

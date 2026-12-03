@@ -2,7 +2,10 @@ import { og } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EPOCH_BENCHMARKS, SOURCES, currentStaleSources, ensureData, siRanked } from "@/lib/data";
+import { formatScore } from "@/lib/facts";
 import { fmtDate } from "@/lib/format";
+import { scoreScaleSentence } from "@/lib/score-copy";
+import { SectionHeader } from "@/components/ui";
 import { CATEGORIES, COVERAGE_GATE, SCORE_DATE, SCORE_VERSION, STALE_AFTER_DAYS, effectiveSourceShares } from "@/lib/score";
 
 export const metadata: Metadata = {
@@ -13,7 +16,9 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   await ensureData();
-  const n = siRanked().length;
+  const ranked = siRanked();
+  const n = ranked.length;
+  const leader = formatScore(ranked[0]?.si);
   const shares = effectiveSourceShares();
   const arenaShare = shares.find((s) => s.source === "arena")!.percent;
   const epochShare = shares.find((s) => s.source === "epoch")!.percent;
@@ -21,9 +26,7 @@ export default async function Page() {
   return (
     <div className="wrap">
       <div className="page-head">
-        <div className="eyebrow">Methodology · v{SCORE_VERSION} · {fmtDate(SCORE_DATE)}</div>
-        <h1 className="h1" style={{ marginTop: 8 }}>The score, in the open</h1>
-        <p className="lede">Published weights, a version number, and a source on every input. The version changes when the recipe changes.</p>
+        <SectionHeader as="h1" kicker={`Methodology · v${SCORE_VERSION} · ${fmtDate(SCORE_DATE)}`} title="The score, in the open" sub={`${scoreScaleSentence(leader)} The comparison set is the Arena agent board, so older models on the text board do not pull every recent model toward 90.`} />
       </div>
 
       <section className="section" style={{ marginTop: 8 }}>

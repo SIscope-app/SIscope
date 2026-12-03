@@ -1,6 +1,7 @@
 import { og } from "@/lib/site";
 import type { Metadata } from "next";
 import { Compare } from "@/components/Compare";
+import { SectionHeader } from "@/components/ui";
 import { buildDecisions } from "@/lib/decisions";
 import { EPOCH_BENCHMARKS, allModels, ensureData, siRanked, slim } from "@/lib/data";
 
@@ -23,9 +24,7 @@ export default async function Page() {
   return (
     <div className="wrap">
       <div className="page-head">
-        <div className="eyebrow">Compare</div>
-        <h1 className="h1" style={{ marginTop: 8 }}>Compare the settings</h1>
-        <p className="lede">Two to four settings, from the same public data. The page opens on the homepage picks. The link keeps your choice.</p>
+        <SectionHeader as="h1" kicker="Compare" title="Compare the settings" sub="Two to four settings, from the same public data. The page opens on the homepage picks. The link keeps your choice." />
       </div>
       <Compare models={list.map(slim)} defaults={defaults} benches={benches} />
     </div>

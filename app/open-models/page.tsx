@@ -3,8 +3,10 @@ import Link from "next/link";
 import { Avatar, OpenTag } from "@/components/Avatar";
 import { JsonLd } from "@/components/JsonLd";
 import { ScoreNote } from "@/components/ScoreNote";
+import { SectionHeader } from "@/components/ui";
 import { allModels, ensureData, type Enriched } from "@/lib/data";
 import { formatContext, formatListPrice, formatScore } from "@/lib/facts";
+import { scoreWithRank } from "@/lib/score-copy";
 import { weightClass, weightClassLabel } from "@/lib/license";
 import { orgName } from "@/lib/orgs";
 import { headlineEligible } from "@/lib/score";
@@ -26,6 +28,7 @@ function contextLabel(m: Enriched): string {
 export default async function Page() {
   await ensureData();
   const open = allModels().filter((m) => m.open);
+  const scored = allModels().filter((m) => m.si != null).length;
   const ranked = [...open].sort((a, b) => (b.si ?? -1) - (a.si ?? -1) || a.name.localeCompare(b.name));
   const jobs = LIVE_TASKS.map((t) => {
     const rows = taskRanking(t).filter((x) => x.m.open);
@@ -57,9 +60,7 @@ export default async function Page() {
         }}
       />
       <div className="page-head">
-        <div className="eyebrow">Open weights</div>
-        <h1 className="h1" style={{ marginTop: 8 }}>Open models you can download</h1>
-        <p className="lede">The leading open-weight model for each job we measure. Licence and context window come from the snapshot. Parameter count is unknown.</p>
+        <SectionHeader as="h1" kicker="Open weights" title="Open models you can download" sub="The leading open-weight model for each job. Licence and context come from the snapshot. Parameter count is unknown." href="/best/open" link="Best open" />
       </div>
 
       <div className="task-grid">
@@ -114,7 +115,7 @@ export default async function Page() {
                     <td>{weightClassLabel(klass)}{m.model_license && klass !== "unknown" ? ` · ${m.model_license}` : klass === "unknown" ? "" : ""}</td>
                     <td>Unknown</td>
                     <td className="tnum">{contextLabel(m)}</td>
-                    <td className="tnum">{m.si == null ? "Unknown" : formatScore(m.si)}</td>
+                    <td className="tnum">{m.si == null ? "Unknown" : scoreWithRank(m.si, m.siRank, scored)}</td>
                     <td>{m.price ? formatListPrice(m.price) : "Unknown"}</td>
                   </tr>
                 );
@@ -130,7 +131,7 @@ export default async function Page() {
                 <span className="n">{m.name}</span>
               </span>
               <span className="open-card-meta">
-                <b className="tnum">{m.si == null ? "Unknown" : formatScore(m.si)}</b>
+                <b className="tnum">{m.si == null ? "Unknown" : scoreWithRank(m.si, m.siRank, scored)}</b>
                 <span>{weightClassLabel(weightClass(true, m.model_license))}</span>
                 <span>Context {contextLabel(m)}</span>
                 <span>Parameters unknown</span>

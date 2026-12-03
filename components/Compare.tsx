@@ -9,7 +9,9 @@ import { ARENA_BOARD_URL, epochBenchUrl, openrouterUrl } from "@/lib/links";
 import { formatContext, formatListPrice, formatScore } from "@/lib/facts";
 import { categoryCompare, compareSummary, displayedWinners, priceStatus, splitCovered, type ScoreRow } from "@/lib/present";
 import { Avatar } from "./Avatar";
+import { ScoreHint } from "./ScoreHint";
 import { ScoreNote } from "./ScoreNote";
+import { scoreWithRank } from "@/lib/score-copy";
 import { Radar } from "./charts";
 import { CoverageDots, coverageOf } from "./Coverage";
 import { ModelPicker } from "./ModelPicker";
@@ -101,7 +103,7 @@ export function Compare({ models, defaults, benches }: { models: Slim[]; default
   });
 
   const tiles: Tile[] = [
-    { k: "si", title: "SIscope score", desc: "A percentile-based composite, not a percentage. Not an Arena rank.", src: { href: "/methodology", label: "How it works", internal: true }, get: (m) => m.si, fmt: (v) => formatScore(v), best: "hi", width: pctW, empty: "No score yet" },
+    { k: "si", title: "SIscope score", desc: "Place among models with a score. Not an Arena rank, and not a percentage.", src: { href: "/methodology", label: "How it works", internal: true }, get: (m) => m.si, fmt: (v, m) => scoreWithRank(v, m.rank, models.filter((x) => x.rank != null).length), best: "hi", width: pctW, empty: "No score yet" },
     arenaTile("text", "Arena: text", "Blind human votes on chat answers. Separate from the SIscope score.", (m) => m.textRank),
     arenaTile("webdev", "Arena: WebDev", "Human votes on web apps the models build. Separate from the SIscope score.", (m) => m.webdevRank),
     arenaTile("vision", "Arena: vision", "Human votes on questions about images.", (m) => m.visionRank),
@@ -288,7 +290,7 @@ export function Compare({ models, defaults, benches }: { models: Slim[]; default
             return (
               <div key={t.k} className="card tile">
                 <div className="tile-h">
-                  <b>{t.title}</b>
+                  <b>{t.title}{t.k === "si" ? <ScoreHint leader={formatScore(models.find((m) => m.rank === 1)?.si)} /> : null}</b>
                   {t.src &&
                     (t.src.internal ? (
                       <Link href={t.src.href}>{t.src.label}</Link>

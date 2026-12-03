@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GapChart } from "@/components/ClientCharts";
+import { SectionHeader } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { allModels, CHANGES, ensureData, textPublishDate } from "@/lib/data";
 import { fmtDate } from "@/lib/format";
@@ -41,9 +42,7 @@ export default async function Page() {
         }}
       />
       <div className="page-head">
-        <div className="eyebrow">From the same snapshot</div>
-        <h1 className="h1" style={{ marginTop: 8 }}>The state of AI</h1>
-        <p className="lede">Who leads, and what moved, from the same public data as the pick. A missing series is left out. <Link href="/benchmarks">How to read a benchmark</Link></p>
+        <SectionHeader as="h1" kicker="From the same snapshot" title="The state of AI" sub="Who leads, and what moved. A missing series is left out." href="/benchmarks" link="How to read a benchmark" />
       </div>
 
       <section className="section" style={{ marginTop: 8 }}>

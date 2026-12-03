@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Picker } from "@/components/Picker";
+import { SectionHeader } from "@/components/ui";
 import { allModels, ensureData } from "@/lib/data";
 import { headlineEligible } from "@/lib/score";
 import { og } from "@/lib/site";
@@ -30,9 +31,7 @@ export default async function Page() {
   return (
     <div className="wrap">
       <div className="page-head">
-        <div className="eyebrow">Pick</div>
-        <h1 className="h1" style={{ marginTop: 8 }}>Pick a model for the job</h1>
-        <p className="lede">Choose the job and how much cost matters. One recommendation from this snapshot, with the reason. Nothing is sent anywhere.</p>
+        <SectionHeader as="h1" kicker="Pick" title="Pick a model for the job" sub="Choose the job and how much cost matters. One recommendation from this snapshot, with the reason. Nothing is sent anywhere." />
       </div>
       <Suspense fallback={<p className="note">Loading the picker.</p>}>
         <Picker models={models} />

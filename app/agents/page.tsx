@@ -2,6 +2,7 @@ import { og } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BarRows } from "@/components/rows";
+import { SectionHeader } from "@/components/ui";
 import { AGENTS, allModels, builtAt, ensureData, sourceById } from "@/lib/data";
 import { fmtDate, fmtInt } from "@/lib/format";
 import { STALE_AFTER_DAYS } from "@/lib/score";
@@ -69,9 +70,7 @@ export default async function Page() {
   return (
     <div className="wrap">
       <div className="page-head">
-        <div className="eyebrow">Agents</div>
-        <h1 className="h1" style={{ marginTop: 8 }}>Which models finish multi-step work</h1>
-        <p className="lede">Two boards, kept apart. They measure different work and are not directly comparable. A file older than {STALE_AFTER_DAYS} days is marked old.</p>
+        <SectionHeader as="h1" kicker="Agents" title="Which models finish multi-step work" sub={`Two boards, kept apart. They measure different work. A file older than ${STALE_AFTER_DAYS} days is marked old.`} href="/best/agents" link="Best for agents" />
       </div>
 
       <section className="section" style={{ marginTop: 10 }}>

@@ -182,6 +182,7 @@ export function Leaderboard({ models, orgs }: { models: Slim[]; orgs: { id: stri
   }, [models, f, org, q, sort, w, custom, price, ctx, mod, cap, cov, prov]);
 
   const S = SORTS.find((s) => s.id === sort)!;
+  const scoredCount = models.filter((m) => m.rank != null).length;
   const vals = rows.has.map((r) => r.v);
   const hi = Math.max(...vals, 1),
     lo = sort === "text" ? Math.min(...vals) - 20 : 0;
@@ -374,7 +375,7 @@ export function Leaderboard({ models, orgs }: { models: Slim[]; orgs: { id: stri
                 </span>
               </span>
             </span>
-            <span className="sc">{disp(v)}</span>
+            <span className="sc">{sort === "si" && !custom && m.rank != null ? `${formatScore(m.si)} · #${m.rank} of ${scoredCount}` : disp(v)}</span>
           </Link>
         ))}
         {rows.has.length === 0 && (
