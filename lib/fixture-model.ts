@@ -56,5 +56,6 @@ export function fixtureModel(partial: Partial<Enriched> & Pick<Enriched, "slug" 
     si: partial.si === undefined ? 80 : partial.si,
     coverage: partial.coverage ?? 1,
     siRank: partial.siRank === undefined ? 1 : partial.siRank,
+    borrowed: partial.borrowed ?? [],
   };
 }

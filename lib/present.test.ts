@@ -30,8 +30,8 @@ const eligibleComp = {
   "arena.text.instruction_following": 70,
 };
 
-test("score v0.3.1 keeps the v0.3.0 weights and coverage gate", () => {
-  assert.equal(SCORE_VERSION, "0.3.1");
+test("score v0.3.2 keeps the v0.3.0 weights and coverage gate", () => {
+  assert.equal(SCORE_VERSION, "0.3.2");
   assert.equal(COVERAGE_GATE, 0.7);
   assert.deepEqual(DEFAULT_WEIGHTS, { coding: 25, agents: 25, reasoning: 20, math: 15, chat: 10, instructions: 5 });
 });

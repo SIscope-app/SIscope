@@ -86,10 +86,10 @@ export default async function Page() {
           <b>1. Everything becomes a percentile against one reference cohort.</b> The cohort is the models on the Arena agent board, the small frontier set. On every board, a percentile is the share of that cohort with a lower raw result, not the share of the board&apos;s own population. Arena text has hundreds of older models, so a percentile of that whole board made almost every recent model look like a 90. The agent board did not. One cohort puts those numbers on the same scale.
         </p>
         <p>
-          <b>2. Categories average every test they track.</b> A missing test inside a category counts at the reference 25th percentile before the average. A model with one high result does not outrank a model that has that result and another. We still never show a made-up number for a test the model did not take.
+          <b>2. Categories average every test they track.</b> A missing test inside a category counts at the reference 25th percentile before the average, unless another effort of the same base model measured it. That sibling result is labelled “from” the effort, and this setting’s own result wins when it has one. A different model is never used. A model with one high result does not outrank a model that has that result and another.
         </p>
         <p>
-          <b>3. The overall score is a weighted average of categories</b>, using the weights above. We only show it when the categories with data carry at least {Math.round(COVERAGE_GATE * 100)}% of the total weight. Otherwise you&apos;ll see &quot;no score yet&quot;. Today {n} models pass. A missing category counts at the reference 25th percentile and the score is labelled provisional. The fill cannot raise the model. Homepage picks, the picker, Best-for tiles, and the best open model need every category measured, or at least two independent sources.
+          <b>3. The overall score is a weighted average of categories</b>, using the weights above. We only show it when the categories with data carry at least {Math.round(COVERAGE_GATE * 100)}% of the total weight. Otherwise you&apos;ll see &quot;no score yet&quot;. Today {n} models pass. A missing category, one nobody in that base model measured, counts at the measured average minus 15 points and never below the reference 25th percentile. The score is labelled provisional. The fill stays under the measured average, and a score is shown only when measured categories cover at least {Math.round(COVERAGE_GATE * 100)}% of the weight, so a thin result cannot take first place. Homepage picks, the picker, Best-for tiles, and the best open model need every category measured, or at least two independent sources.
         </p>
         <p>
           <b>4. Your weights, your ranking.</b> On the <Link href="/leaderboard">ranking</Link> you can change the weights. That re-ranks models in your browser only, and the link keeps your settings.
@@ -189,7 +189,7 @@ export default async function Page() {
             <b>Site update</b> (3 Nov 2026): Compare up to four models, leaderboard filters and shareable weight presets, coverage badges, rank-over-time charts, a cost calculator and links from numbers to their sources. Scores did not change.
           </li>
           <li>
-            <b>v{SCORE_VERSION}</b> ({fmtDate(SCORE_DATE)}): percentiles use the Arena agent cohort on every board. A missing category, and a missing test inside a category, counts at the reference 25th percentile and is labelled provisional. Headline picks need full coverage or two independent sources. Prices match a dated OpenRouter id or created date, and the main price is input and output.
+            <b>v{SCORE_VERSION}</b> ({fmtDate(SCORE_DATE)}): a missing test can be filled from another effort of the same base model and is labelled with that effort. A missing category is the measured average minus 15 points, never below the reference 25th percentile. The {Math.round(COVERAGE_GATE * 100)}% coverage gate is unchanged.
           </li>
           <li>
             <b>v0.2.0</b> (3 Nov 2026): missing categories counted at the model&apos;s weakest measured category, and Epoch results attached only to an exact setting match.
