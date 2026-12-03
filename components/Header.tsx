@@ -52,8 +52,28 @@ export function BottomNav() {
 function ThemeToggle() {
   const [theme, setTheme] = useState<string | null>(null);
   useEffect(() => {
+    const stored = (() => {
+      try {
+        return localStorage.getItem("theme") ?? "";
+      } catch {
+        return "";
+      }
+    })();
+    const explicit = document.documentElement.dataset.theme;
+    const system = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    const resolved = stored === "light" || stored === "dark" ? stored : explicit === "light" || explicit === "dark" ? explicit : system;
+    document.documentElement.dataset.theme = resolved;
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setTheme(document.documentElement.dataset.theme ?? "dark");
+    setTheme(resolved);
+    if (stored === "light" || stored === "dark") return;
+    const mq = window.matchMedia("(prefers-color-scheme: light)");
+    const apply = () => {
+      const nextTheme = mq.matches ? "light" : "dark";
+      document.documentElement.dataset.theme = nextTheme;
+      setTheme(nextTheme);
+    };
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
   }, []);
   const next = theme === "dark" ? "light" : "dark";
   return (

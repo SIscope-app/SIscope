@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Leaderboard } from "@/components/Leaderboard";
 import { JsonLd } from "@/components/JsonLd";
-import { allModels, ensureData, slim, siRanked } from "@/lib/data";
+import { allModels, ensureData, slim, siRanked, SOURCES } from "@/lib/data";
 import { SCORE_VERSION } from "@/lib/score";
 import { SITE, og } from "@/lib/site";
 import Link from "next/link";
@@ -25,10 +25,28 @@ export default async function Page() {
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "ItemList",
-          name: "SIscope model ranking",
-          itemListOrder: "https://schema.org/ItemListOrderDescending",
-          itemListElement: top.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.name, url: `${SITE.url}/models/${m.slug}` })),
+          "@graph": [
+            {
+              "@type": "ItemList",
+              name: "SIscope model ranking",
+              itemListOrder: "https://schema.org/ItemListOrderDescending",
+              itemListElement: top.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.name, url: `${SITE.url}/models/${m.slug}` })),
+            },
+            {
+              "@type": "Dataset",
+              name: "SIscope model leaderboard",
+              description: `Public votes, written tests, and list prices behind the SIscope score, version ${SCORE_VERSION}. A missing value is unknown, not zero.`,
+              url: `${SITE.url}/leaderboard`,
+              version: SCORE_VERSION,
+              creator: { "@type": "Organization", name: "SIscope" },
+              isBasedOn: SOURCES.sources.map((s) => s.home),
+              license: `${SITE.url}/api`,
+              distribution: [
+                { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE.url}/api/v1/models.json` },
+                { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE.url}/data/siscope-latest.csv` },
+              ],
+            },
+          ],
         }}
       />
       <div className="page-head">

@@ -43,7 +43,7 @@ function Decision({ card }: { card: DecisionCard }) {
     <article className={`card decide ${card.kind === "overall" ? "decide-lead" : ""}`}>
       <div className="decide-top">
         <h2 className="decide-k">
-          <Icon name={card.kind === "open" ? "open" : card.kind === "value" ? "value" : "star"} /> {card.kicker}
+          <Icon name={card.kind === "open" ? "open" : card.kind === "value" ? "value" : card.kind === "coding" ? "code" : "star"} /> {card.kicker}
         </h2>
         <details className="why">
           <summary>Why</summary>
@@ -67,6 +67,7 @@ function Decision({ card }: { card: DecisionCard }) {
           <small>{card.unit}</small>
         </p>
       </div>
+      <p className="decide-whyline">{card.whyLine}</p>
       <p className="decide-glance">{card.glance}</p>
       {card.asof ? <p className="decide-asof">{card.asof}</p> : null}
     </article>
@@ -98,29 +99,34 @@ export default async function Home() {
   const gapDelta = gapNow - gapThen;
 
   const glance = buildState(allModels().map(toStateModel), gap, textPublishDate() || lastDate, orgName).glance;
+  const answers = [picks.overall, picks.value, picks.open, picks.coding].filter((card): card is NonNullable<typeof card> => !!card);
   const hero = (
     <>
-      <nav className="glance" aria-label="At a glance">
-        {glance.map((item) => (
-          <Link key={item.id} href={item.href} className="glance-item">
-            <span className="glance-k">{item.kicker}</span>
-            <span className="glance-v">{item.title}</span>
-          </Link>
-        ))}
-        <Link href="/state-of-ai" className="glance-more">State of AI</Link>
-      </nav>
       <h1 className="h1 hero-h1">Which model should you use?</h1>
-      <p className="lede hero-lede">Hundreds of models. Start with three settings from public votes, written tests, and list prices. The method is published. The score and the Arena rank are different numbers.</p>
-      <ScoreNote coverage={`${picks.rankedCount} models have a listed score.`} />
       <div className="decisions">
-        <Decision card={picks.overall} />
-        <Decision card={picks.open} />
-        <Decision card={picks.value} />
+        {answers.map((card) => (
+          <Decision key={card.kind} card={card} />
+        ))}
       </div>
       <div className="decide-actions">
         <Link className="btn primary" href={picks.compareHref}>Compare these three</Link>
         <Link className="btn" href="/pick">Pick for a job</Link>
       </div>
+      <p className="lede hero-lede">Four answers from public votes, written tests, and list prices. The method is published. The score and the Arena rank are different numbers.</p>
+      <ScoreNote coverage={`${picks.rankedCount} models have a listed score.`} />
+      <nav className="glance" aria-label="At a glance">
+        {glance.map((item) => {
+          const [head, rest] = item.title.split(" · ");
+          return (
+            <Link key={item.id} href={item.href} className="glance-item">
+              <span className="glance-k">{item.kicker}</span>
+              <span className="glance-v">{head}</span>
+              {rest ? <span className="glance-sub">{rest}</span> : null}
+            </Link>
+          );
+        })}
+        <Link href="/state-of-ai" className="glance-more">State of AI</Link>
+      </nav>
       <div className="budgets">
         <span className="budgets-l">Highest score under a cap</span>
         {budgetPicks(ranked).map((b) => (
@@ -223,8 +229,10 @@ export default async function Home() {
         {LIVE_TASKS.map((t) => {
         const r = taskRanking(t);
         const eligible = r.filter((x) => headlineEligible(x.m.comp));
-        const w = eligible[0]?.m;
+        const lead = eligible[0];
+        const w = lead?.m;
         const o = eligible.find((x) => x.m.open && x.m !== w)?.m;
+        const shown = lead ? (t.scale === "elo" ? Math.round(lead.v).toString() : lead.v.toFixed(0)) : "";
         return (
           <Link key={t.slug} href={`/best/${t.slug}`} className="card task">
             <span className="tl">
@@ -243,7 +251,7 @@ export default async function Home() {
                   <Avatar org={w.org} size={20} />
                   <span className="n">{w.name}</span>
                 </span>
-                <span className="alt">SIscope {w.si!.toFixed(0)}{t.slug === "cheap" && w.price ? ` · ${fmtInOut(w.price.input_per_m, w.price.output_per_m)}` : o ? ` · Best open: ${o.name}` : ""}</span>
+                <span className="alt">{t.metric} {shown}{t.slug === "cheap" && w.price ? ` · ${fmtInOut(w.price.input_per_m, w.price.output_per_m)}` : o ? ` · Best open: ${o.name}` : ""}</span>
                 {t.slug === "agents" ? <span className="alt">Arena Agent board, {fmtDate(AGENTS.arena_agent.publish_date, { year: false })}. The Open Agent Leaderboard ({fmtDate(AGENTS.exgentic.dataset_last_modified, { year: false })}) is not in this score.</span> : null}
               </>
             ) : (

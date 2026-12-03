@@ -276,6 +276,10 @@ test("the pages wire exact settings, compare summary, and an unknown-model noind
   assert.match(compare, /No list price/);
   assert.match(missing, /index:\s*false/);
   assert.match(model, /notFound\(\)/);
+  const proxy = readFileSync("proxy.ts", "utf8");
+  assert.match(proxy, /\/best\//);
+  assert.match(proxy, /\/compare\//);
+  assert.match(proxy, /status: 404/);
   assert.match(model, /scoreFootnote/);
   assert.match(model, /index: false/);
   assert.doesNotMatch(model, /export const dynamicParams/);

@@ -18,7 +18,7 @@ export function Footer() {
             <p style={{ margin: "8px 0 0" }}>
               <Link href="/methodology">Score v{SCORE_VERSION}</Link> · <Link href="/state-of-ai">State of AI</Link> · <Link href="/benchmarks">How to read benchmarks</Link> · <Link href="/about">About</Link> ·{" "}
               <Link href="/changes">What changed</Link> · <a href="/feed.xml">Feed</a> ·{" "}
-              <Link href="/developers">API</Link> · <a href="https://github.com/SIscope-app/SIscope">GitHub</a> ·{" "}
+              <Link href="/api">API</Link> · <Link href="/open-models">Open models</Link> · <a href="https://github.com/SIscope-app/SIscope">GitHub</a> ·{" "}
               <a href="https://github.com/SIscope-app/SIscope/issues/new">Report a data error</a>
             </p>
             <p style={{ margin: "8px 0 0" }}>
@@ -32,7 +32,7 @@ export function Footer() {
               ["/best", "Best for"],
               ["/tools/cost", "Cost"],
               ["/best/coding", "Coding"],
-              ["/best/open", "Open weights"],
+              ["/open-models", "Open models"],
               ["/best/cheap", "Under $1"],
               ["/agents", "Agents"],
             ].map(([h, l]) => (
