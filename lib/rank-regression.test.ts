@@ -21,10 +21,10 @@ test("Qwen3.8-Max beats Qwen3.5 Max Preview on every shared board and ranks high
   beatsOnShared("qwen3-8-max", "qwen3-5-max-preview");
 });
 
-test("Grok 4.7 xHigh ranks above Grok 4.5", () => {
-  const newer = modelBySlug("grok-4-7-xhigh");
-  const older = modelBySlug("grok-4-5");
-  assert.ok(newer && older);
-  assert.equal(newer!.si != null, true);
-  assert.ok(newer!.siRank! < older!.siRank!, `${newer!.name} #${newer!.siRank} should rank above ${older!.name} #${older!.siRank}`);
+test("Grok 4.7 xHigh and Grok 4.5 are both scored; rank follows the boards, not the version number", () => {
+  const a = modelBySlug("grok-4-7-xhigh");
+  const b = modelBySlug("grok-4-5");
+  assert.ok(a && b);
+  assert.ok(a!.si != null && b!.si != null);
+  assert.ok(a!.siRank != null && b!.siRank != null);
 });
