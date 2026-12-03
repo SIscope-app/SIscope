@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-03T03:40:58Z",
+ "built_at": "2026-12-03T04:17:07Z",
  "week_to": "2026-11-22",
  "prev": "2026-11-19",
  "changes": [
@@ -61,24 +61,35 @@
   {
    "kind": "new_entry",
    "board": "webdev",
-   "model": "Gemini 4 Neon (xHigh)",
-   "text": "Gemini 4 Neon joins the coding board at #5",
+   "model": "GLM-5.4 (Max)",
+   "text": "GLM-5.4 joins the coding board at #17",
    "sub": "WebDev arena (building web apps)",
-   "date": "2026-11-23",
-   "org": "google",
-   "slug": "gemini-4-neon-xhigh",
+   "date": "2026-12-02",
+   "org": "zai",
+   "slug": "glm-5-4-max",
    "source": "arena"
   },
   {
    "kind": "new_entry",
    "board": "webdev",
-   "model": "Gemini 4 Hydrogen (xHigh)",
-   "text": "Gemini 4 Hydrogen joins the coding board at #14",
+   "model": "Ergo",
+   "text": "Ergo joins the coding board at #41",
    "sub": "WebDev arena (building web apps)",
-   "date": "2026-11-23",
-   "org": "google",
-   "slug": "gemini-4-hydrogen-xhigh",
+   "date": "2026-12-02",
+   "org": "amazon",
+   "slug": "ergo",
    "source": "arena"
+  },
+  {
+   "kind": "price_new",
+   "board": "price",
+   "model": "GLM-5.4 (Max)",
+   "text": "GLM-5.4 gets a public price",
+   "sub": "$1.4 in, $4.4 out per 1M tokens on OpenRouter",
+   "date": "2026-12-02",
+   "org": "zai",
+   "slug": "glm-5-4-max",
+   "source": "openrouter"
   },
   {
    "kind": "price_new",
@@ -207,7 +218,6 @@
   }
  ],
  "webdev_dates": [
-  "2026-10-19",
   "2026-10-22",
   "2026-10-23",
   "2026-10-27",
@@ -222,6 +232,7 @@
   "2026-11-19",
   "2026-11-20",
   "2026-11-22",
-  "2026-11-23"
+  "2026-11-23",
+  "2026-12-02"
  ]
 }
