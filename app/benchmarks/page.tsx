@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SectionHeader } from "@/components/ui";
 import { og } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -48,9 +49,7 @@ export default function Page() {
   return (
     <div className="wrap">
       <div className="page-head">
-        <div className="eyebrow">A reading guide</div>
-        <h1 className="h1" style={{ marginTop: 8 }}>How to read AI benchmarks</h1>
-        <p className="lede">The numbers mean different things. This page does not name a model and does not depend on this week&apos;s leader.</p>
+        <SectionHeader as="h1" kicker="A reading guide" title="How to read AI benchmarks" sub="The numbers mean different things. This page does not name a model and does not depend on this week's leader." />
       </div>
       <section className="section prose" style={{ marginTop: 8 }}>
         <h2>Start with the question the test asked</h2>

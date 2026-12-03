@@ -10,7 +10,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { CHANGES, EPOCH_BENCHMARKS, allModels, currentStaleSources, ensureData, modelBySlug, siRanked, sourceById, textMargins } from "@/lib/data";
 import { fmtCtx, fmtDate, fmtInt, fmtPrice, fmtPriceExact } from "@/lib/format";
 import { commercialLine, weightClass, weightClassLabel } from "@/lib/license";
+import { ScoreHint } from "@/components/ScoreHint";
 import { formatAsOf, formatContext, formatListPrice, formatRank, formatScore } from "@/lib/facts";
+import { higherThanLine, scoreWithRank } from "@/lib/score-copy";
 import { modelProfile } from "@/lib/profile";
 import { ScoreNote } from "@/components/ScoreNote";
 import { changeNatureLabel } from "@/lib/home-layout";
@@ -167,9 +169,9 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
         </div>
         <div className="kf" role="list" aria-label="Key facts">
           <div className="card stat lead" role="listitem">
-            <div className="k">SIscope score</div>
-            <div className="v">{m.si != null ? <>{formatScore(m.si)}{missingCats ? <small> provisional</small> : null}</> : provisional != null ? <>{formatScore(provisional)}<small> provisional</small></> : <span className="nodata" style={{ fontSize: 17 }}>No score yet</span>}</div>
-            <div className="d">{m.si != null ? `${formatRank(m.siRank, ranked.length)}. Not an Arena rank.` : provisional != null ? `Provisional. ${Math.round(m.coverage * 100)}% of the weight is measured, under the ${COVERAGE_GATE * 100}% gate, so this is not in the main ranking.` : `${Math.round(m.coverage * 100)}% of the weight is measured. A score needs ${COVERAGE_GATE * 100}%.`}</div>
+            <div className="k">SIscope score <ScoreHint leader={formatScore(ranked[0]?.si)} /></div>
+            <div className="v">{m.si != null ? <>{scoreWithRank(m.si, m.siRank, ranked.length)}{missingCats ? <small> provisional</small> : null}</> : provisional != null ? <>{formatScore(provisional)}<small> provisional</small></> : <span className="nodata" style={{ fontSize: 17 }}>No score yet</span>}</div>
+            <div className="d">{m.si != null ? `${higherThanLine(m.siRank, ranked.length) ?? formatRank(m.siRank, ranked.length)} Not an Arena rank.` : provisional != null ? `Provisional. ${Math.round(m.coverage * 100)}% of the weight is measured, under the ${COVERAGE_GATE * 100}% gate, so this is not in the main ranking.` : `${Math.round(m.coverage * 100)}% of the weight is measured. A score needs ${COVERAGE_GATE * 100}%.`}</div>
           </div>
           {(["text", "webdev"] as const).map((b) => {
             const a = m.arena[b];
@@ -207,6 +209,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
             <div className="d">{dates.arenaBoard ? `Ranking published${dates.arenaFetched ? ` · fetched ${fmtDate(dates.arenaFetched)}` : ""}` : dates.epochRuns.length ? "When the test was run, not when we fetched it" : "OpenRouter list price"}</div>
           </div>
         </div>
+        {profile.bestUses.length ? <p className="tag-row">{profile.bestUses.map((use) => <span className="chip" key={use}>Best for {use}</span>)}</p> : null}
         <ScoreNote coverage={`${cov.n} of ${cov.total} categories measured.`} />
         <section className="section">
           <h2 className="h2">Where it fits</h2>
@@ -271,7 +274,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
         </div>
         {suggestions(m, allModels()).length > 0 && (
           <div className="alts">
-            <h2 className="h2" style={{ fontSize: 18 }}>Nearby choices</h2>
+            <h2 className="h2">Alternatives</h2>
             {suggestions(m, allModels()).map((s) => (
               <Link key={s.slug} href={`/models/${s.slug}`} className="card alt">
                 <span className="n">{s.name}</span>
@@ -317,7 +320,9 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
       <section className="section">
         <div className="grid2" style={{ gridTemplateColumns: "1fr 1.2fr" }}>
           <div className="card" style={{ padding: 20 }}>
-            <h2 className="h2">Where it is strong</h2>
+            <h2 className="h2">Benchmarks</h2>
+            <p className="sub">Category percentiles, written tests, and vote boards. A missing result is not a zero.</p>
+            <h3 className="h3">Where it is strong</h3>
             <p className="sub">Each spoke is one category. The edge is 100. A spoke at the centre has no result, and that is not a zero.</p>
             <div style={{ marginTop: 10 }}>
               <Radar series={[{ label: m.name, cats: m.cats, color }]} />
@@ -344,7 +349,8 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
           <div className="grid2" style={{ gridTemplateColumns: m.history.text && m.history.webdev ? "1fr 1fr" : "1fr" }}>
             {m.history.text && (
               <div className="card" style={{ padding: 20 }}>
-                <h2 className="h2">Chat votes over time</h2>
+                <h2 className="h2">History</h2>
+                <h3 className="h3">Chat votes over time</h3>
                 <p className="sub">Vote score, then place on the Arena text board. {m.history.text.length} updates on file. A move on this chart is a performance change. A model appearing for the first time is a data-coverage change.</p>
                 <HistoryChart points={m.history.text} color={color} wide={!m.history.webdev} />
                 <RankChart points={m.history.text} color={color} label="Arena text place" />
@@ -451,7 +457,8 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
       </section>
 
       <section className="section">
-        <h2 className="h2">What a million tokens costs</h2>
+        <h2 className="h2">Pricing</h2>
+        <p className="sub">List price from OpenRouter. Unknown is not free.</p>
         {m.price ? (
           <div>
             <div className="price-grid">

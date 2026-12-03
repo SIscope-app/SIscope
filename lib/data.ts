@@ -301,6 +301,8 @@ export type Slim = {
   org: string;
   open: boolean;
   si: number | null;
+  /** Place among models with a SIscope score. Null when this setting has no score. */
+  rank: number | null;
   /** Floor-formula score under the coverage gate. Null when an official score exists. */
   provisional: number | null;
   coverage: number;
@@ -341,6 +343,7 @@ export function slim(m: Enriched): Slim {
     org: m.org,
     open: m.open,
     si: m.si == null ? null : Math.round(m.si * 10) / 10,
+    rank: m.siRank,
     provisional: (() => {
       const p = provisionalScore(m.cats);
       return p == null ? null : Math.round(p * 10) / 10;

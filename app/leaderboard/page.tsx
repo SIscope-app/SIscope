@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { Leaderboard } from "@/components/Leaderboard";
 import { JsonLd } from "@/components/JsonLd";
 import { allModels, ensureData, slim, siRanked, SOURCES } from "@/lib/data";
+import { SectionHeader } from "@/components/ui";
+import { formatScore } from "@/lib/facts";
 import { SCORE_VERSION } from "@/lib/score";
+import { scoreScaleSentence } from "@/lib/score-copy";
 import { SITE, og } from "@/lib/site";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Full ranking",
@@ -50,11 +52,7 @@ export default async function Page() {
         }}
       />
       <div className="page-head">
-        <div className="eyebrow">Ranking</div>
-        <h1 className="h1" style={{ marginTop: 8 }}>The full list behind the pick</h1>
-        <p className="lede">
-          Every scored setting, from the same public data. Score v{SCORE_VERSION}. <Link className="link" href="/methodology">How the score is built</Link>.
-        </p>
+        <SectionHeader as="h1" kicker="Ranking" title="The full list behind the pick" sub={<>{scoreScaleSentence(formatScore(top[0]?.si))} Score v{SCORE_VERSION}.</>} />
       </div>
       <Leaderboard models={sorted.map(slim)} orgs={orgs} />
     </div>
