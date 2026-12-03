@@ -12,6 +12,7 @@ import { fmtCtx, fmtDate, fmtInt, fmtPrice, fmtPriceExact } from "@/lib/format";
 import { commercialLine, weightClass, weightClassLabel } from "@/lib/license";
 import { ScoreHint } from "@/components/ScoreHint";
 import { formatAsOf, formatContext, formatListPrice, formatRank, formatScore } from "@/lib/facts";
+import { categoryBorrowedFrom } from "@/lib/family";
 import { higherThanLine, scoreWithRank } from "@/lib/score-copy";
 import { modelProfile } from "@/lib/profile";
 import { ScoreNote } from "@/components/ScoreNote";
@@ -331,7 +332,8 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
           <div className="card" style={{ padding: 20 }}>
             <h2 className="h2">Score by category</h2>
             <p className="sub" style={{ marginBottom: 10 }}>90 means better than about 90% of the reference cohort: models on the Arena agent board, not the whole board.</p>
-            <CatBars cats={m.cats} open={m.open} comp={m.comp} imputed={measured.score != null ? measured.imputed : []} asOf={asOf} stale={staleCats} />
+            <CatBars cats={m.cats} open={m.open} comp={m.comp} imputed={measured.score != null ? measured.imputed : []} asOf={asOf} stale={staleCats} borrowedFrom={categoryBorrowedFrom(m.borrowed)} />
+            {m.borrowed.length ? <p className="note">“From” is a measured result of another effort of {m.base}. This setting’s own result is used when it has one.</p> : null}
             <p className="note">
               <Link className="link" href="/methodology">What goes into each category</Link> ·{" "}
               {rival && (

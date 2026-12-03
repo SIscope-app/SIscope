@@ -33,7 +33,7 @@ test("the public record keeps measured facts and writes unknown as null", () => 
     last_success_at: "2026-12-02T00:00:00Z",
     sources: [{ id: "arena", name: "Arena", home: "https://arena.ai", license: "CC BY 4.0", license_url: "https://creativecommons.org/licenses/by/4.0/", attribution: "Arena", as_of: "2026-11-22" }],
   });
-  assert.equal(catalog.score_version, "0.3.1");
+  assert.equal(catalog.score_version, "0.3.2");
   assert.match(catalog.method, /\/methodology$/);
   assert.equal(catalog.models[0]?.parameters, null);
   assertPublishable(catalog);

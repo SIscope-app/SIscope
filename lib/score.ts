@@ -1,19 +1,21 @@
 /**
- * SIscope score v0.3.1, pure functions shared by server and browser.
+ * SIscope score v0.3.2, pure functions shared by server and browser.
  *
  * Every component is a percentile against one reference cohort (models with an
  * Arena agent result), not against each board's own population. A category
  * score fills any missing test in that category at the reference 25th
- * percentile before averaging, so fewer sources cannot raise it. The overall
- * score does the same for a missing category. That fill is provisional: it
- * keeps a gap from helping the model, and it is labelled as such.
+ * percentile before averaging, so fewer sources cannot raise it. A missing
+ * category uses the model's measured average minus 15 points, never below
+ * that 25th percentile, and only counts once 70% of the weight is measured.
  */
 
-export const SCORE_VERSION = "0.3.1";
-export const SCORE_DATE = "2026-11-26";
+export const SCORE_VERSION = "0.3.2";
+export const SCORE_DATE = "2026-12-03";
 export const COVERAGE_GATE = 0.7;
 /** Reference-cohort percentile used wherever a measured result is missing. */
 export const MISSING_PERCENTILE = 25;
+/** A missing category is the measured average, pulled down by this many points, and never below the 25th. */
+export const MISSING_PENALTY = 15;
 /** A scored source older than this, measured from the snapshot time, is stale. */
 export const STALE_AFTER_DAYS = 90;
 /**
@@ -145,6 +147,14 @@ export function referencePercentiles(raws: Components[], cohort: boolean[]): { c
   return { comps, basis };
 }
 
+/** Fill for a category nobody in the family measured. It stays under the measured average. */
+export function missingCategoryFill(measured: { weight: number; score: number }[]): number {
+  const weight = measured.reduce((sum, row) => sum + row.weight, 0);
+  if (!(weight > 0)) return MISSING_PERCENTILE;
+  const mean = measured.reduce((sum, row) => sum + row.weight * row.score, 0) / weight;
+  return Math.max(MISSING_PERCENTILE, mean - MISSING_PENALTY);
+}
+
 export function categoryScores(comp: Components, stale: ReadonlySet<string> = new Set()): CategoryScores {
   const out: CategoryScores = {};
   for (const c of CATEGORIES) {
@@ -222,8 +232,13 @@ export function composite(cats: CategoryScores, weights: Record<CategoryId, numb
   const coverage = total > 0 ? covered / total : 0;
   const provisional = covered < total;
   if (!(coverage >= COVERAGE_GATE && covered > 0)) return { score: null, coverage, categories: cats, provisional };
-  // A missing category counts at the reference 25th percentile, never at the model's own score.
-  return { score: (sum + (total - covered) * MISSING_PERCENTILE) / total, coverage, categories: cats, provisional };
+  const measured = CATEGORIES.flatMap((c) => {
+    const w = Math.max(0, weights[c.id] ?? 0);
+    const s = cats[c.id];
+    return w > 0 && typeof s === "number" ? [{ weight: w, score: s }] : [];
+  });
+  const fill = missingCategoryFill(measured);
+  return { score: (sum + (total - covered) * fill) / total, coverage, categories: cats, provisional };
 }
 
 export function weightsToQuery(w: Record<CategoryId, number>): string {

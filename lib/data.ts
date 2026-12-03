@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { EpochBenchmark, Model } from "./types";
 import { prettyName, prettyParts } from "./names";
+import { borrowMissing, type BorrowedComponent } from "./family";
 import { categoryScores, composite, referencePercentiles, staleSourceIds, type CategoryScores, type Components } from "./score";
 import { arenaTextMargins, provisionalScore, type TextMargin } from "./trust";
 
@@ -215,6 +216,8 @@ export type Enriched = Model & {
   si: number | null;
   coverage: number;
   siRank: number | null;
+  /** Components taken from another effort of this same base model. */
+  borrowed: BorrowedComponent[];
 };
 
 let _cache: Enriched[] | null = null;
@@ -243,13 +246,17 @@ export function allModels(): Enriched[] {
   const stale = currentStaleSources();
   const raws = models.map(rawComponents);
   const { comps, basis } = referencePercentiles(raws, raws.map((raw) => typeof raw["arena.agent"] === "number"));
+  const borrowedBySlug = borrowMissing(models.map((m, i) => ({ slug: m.slug, base: m.base, variant: m.variant, comp: comps[i] })));
   const list = models.map((m, i) => {
-    const comp = comps[i];
+    const own = comps[i];
+    const borrowed = borrowedBySlug.get(m.slug) ?? [];
+    const comp = { ...own };
+    for (const item of borrowed) comp[item.id] = item.value;
     const cats = categoryScores(comp, stale);
     const c = composite(cats);
-    return { ...stampPercentiles(m, comp, basis), comp, cats, si: c.score, coverage: c.coverage, siRank: null as number | null };
+    return { ...stampPercentiles(m, own, basis), comp, borrowed, cats, si: c.score, coverage: c.coverage, siRank: null as number | null };
   });
-  const ranked = list.filter((m) => m.si != null).sort((a, b) => b.si! - a.si!);
+  const ranked = list.filter((m) => m.si != null).sort((a, b) => b.si! - a.si! || a.borrowed.length - b.borrowed.length || a.slug.localeCompare(b.slug));
   ranked.forEach((m, i) => (m.siRank = i + 1));
   _cache = list;
   return list;
