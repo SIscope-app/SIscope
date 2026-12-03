@@ -122,7 +122,8 @@ test("an empty value card falls back to the next stated cap", () => {
   const value = fixtureModel({ slug: "value-3", base: "Value", si: 66, siRank: 4, price: fixturePrice(2.4), comp: eligibleComp, open: false });
   const d = buildDecisions([overall, pricey, open, value], [overall, pricey, open, value]);
   assert.equal(d.value.slug, value.slug);
-  assert.match(d.value.kicker, /Under \$3\/1M/);
+  assert.equal(d.value.kicker, "Best value");
+  assert.match(d.value.glance, /Under \$3\/1M/);
   assert.match(d.value.reason, /Nothing scored 75/);
   assert.equal(new Set([d.overall.slug, d.open.slug, d.value.slug]).size, 3);
   for (const card of [d.overall, d.open, d.value]) assert.ok(card.score);
