@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-03T13:56:42Z",
+ "built_at": "2026-12-04T13:09:46Z",
  "week_to": "2026-11-22",
  "prev": "2026-11-19",
  "changes": [
@@ -83,23 +83,23 @@
   {
    "kind": "price_new",
    "board": "price",
+   "model": "MiniMax-M4",
+   "text": "MiniMax-M4 gets a public price",
+   "sub": "$0.8 in, $3.1 out per 1M tokens on OpenRouter",
+   "date": "2026-12-03",
+   "org": "minimax",
+   "slug": "minimax-m4",
+   "source": "openrouter"
+  },
+  {
+   "kind": "price_new",
+   "board": "price",
    "model": "GLM-5.4 (Max)",
    "text": "GLM-5.4 gets a public price",
    "sub": "$1.4 in, $4.4 out per 1M tokens on OpenRouter",
    "date": "2026-12-02",
    "org": "zai",
    "slug": "glm-5-4-max",
-   "source": "openrouter"
-  },
-  {
-   "kind": "price_new",
-   "board": "price",
-   "model": "Inkling 2 Mini",
-   "text": "Inkling 2 Mini gets a public price",
-   "sub": "$0.06 in, $0.24 out per 1M tokens on OpenRouter",
-   "date": "2026-11-21",
-   "org": "thinky",
-   "slug": "inkling-2-mini",
    "source": "openrouter"
   }
  ],
