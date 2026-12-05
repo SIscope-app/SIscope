@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-04T13:09:46Z",
+ "built_at": "2026-12-05T12:51:41Z",
  "week_to": "2026-11-22",
  "prev": "2026-11-19",
  "changes": [
@@ -61,24 +61,35 @@
   {
    "kind": "new_entry",
    "board": "webdev",
-   "model": "GLM-5.4 (Max)",
-   "text": "GLM-5.4 joins the coding board at #17",
+   "model": "Ernie 5.5 Flash Preview",
+   "text": "Ernie 5.5 Flash Preview joins the coding board at #41",
    "sub": "WebDev arena (building web apps)",
-   "date": "2026-12-02",
-   "org": "zai",
-   "slug": "glm-5-4-max",
+   "date": "2026-12-04",
+   "org": "baidu",
+   "slug": "ernie-5-5-flash-preview",
    "source": "arena"
   },
   {
    "kind": "new_entry",
    "board": "webdev",
-   "model": "Ergo",
-   "text": "Ergo joins the coding board at #41",
+   "model": "Qwen4-35B-A3B",
+   "text": "Qwen4-35B-A3B joins the coding board at #56",
    "sub": "WebDev arena (building web apps)",
-   "date": "2026-12-02",
-   "org": "amazon",
-   "slug": "ergo",
+   "date": "2026-12-04",
+   "org": "alibaba",
+   "slug": "qwen4-35b-a3b",
    "source": "arena"
+  },
+  {
+   "kind": "price_new",
+   "board": "price",
+   "model": "Qwen4-35B-A3B",
+   "text": "Qwen4-35B-A3B gets a public price",
+   "sub": "$0.06 in, $0.36 out per 1M tokens on OpenRouter",
+   "date": "2026-12-04",
+   "org": "alibaba",
+   "slug": "qwen4-35b-a3b",
+   "source": "openrouter"
   },
   {
    "kind": "price_new",
@@ -89,17 +100,6 @@
    "date": "2026-12-03",
    "org": "minimax",
    "slug": "minimax-m4",
-   "source": "openrouter"
-  },
-  {
-   "kind": "price_new",
-   "board": "price",
-   "model": "GLM-5.4 (Max)",
-   "text": "GLM-5.4 gets a public price",
-   "sub": "$1.4 in, $4.4 out per 1M tokens on OpenRouter",
-   "date": "2026-12-02",
-   "org": "zai",
-   "slug": "glm-5-4-max",
    "source": "openrouter"
   }
  ],
@@ -218,7 +218,6 @@
   }
  ],
  "webdev_dates": [
-  "2026-10-22",
   "2026-10-23",
   "2026-10-27",
   "2026-10-28",
@@ -233,6 +232,7 @@
   "2026-11-20",
   "2026-11-22",
   "2026-11-23",
-  "2026-12-02"
+  "2026-12-02",
+  "2026-12-04"
  ]
 }
