@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-05T12:51:41Z",
- "count": 13,
+ "built_at": "2026-12-06T12:51:06Z",
+ "count": 10,
  "rows": [
   {
    "model": "Qwen3.8-Max",
@@ -44,21 +44,6 @@
   },
   {
    "model": "GPT-4o mini (2024-07-18)",
-   "openrouter_id": null,
-   "reason": "no dated price match"
-  },
-  {
-   "model": "GPT-4 (0314)",
-   "openrouter_id": null,
-   "reason": "no dated price match"
-  },
-  {
-   "model": "GPT-4 (0613)",
-   "openrouter_id": null,
-   "reason": "no dated price match"
-  },
-  {
-   "model": "GPT-3.5 Turbo (1106)",
    "openrouter_id": null,
    "reason": "no dated price match"
   },
