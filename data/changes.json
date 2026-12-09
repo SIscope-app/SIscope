@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T13:01:38Z",
+ "built_at": "2026-12-09T03:19:57Z",
  "week_to": "2026-11-22",
  "prev": "2026-11-19",
  "changes": [
@@ -94,12 +94,12 @@
   {
    "kind": "price_new",
    "board": "price",
-   "model": "MiniMax-M4",
-   "text": "MiniMax-M4 gets a public price",
-   "sub": "$0.8 in, $3.1 out per 1M tokens on OpenRouter",
-   "date": "2026-12-03",
-   "org": "minimax",
-   "slug": "minimax-m4",
+   "model": "Qwen4-35B-A3B",
+   "text": "Qwen4-35B-A3B gets a public price",
+   "sub": "$0.039 in, $0.29 out per 1M tokens on OpenRouter",
+   "date": "2026-12-04",
+   "org": "alibaba",
+   "slug": "qwen4-35b-a3b",
    "source": "openrouter"
   }
  ],
