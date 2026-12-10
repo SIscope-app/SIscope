@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T03:19:57Z",
+ "built_at": "2026-12-10T07:24:45Z",
  "week_to": "2026-11-22",
  "prev": "2026-11-19",
  "changes": [
@@ -61,23 +61,12 @@
   {
    "kind": "new_entry",
    "board": "webdev",
-   "model": "Ernie 5.5 Flash Preview",
-   "text": "Ernie 5.5 Flash Preview joins the coding board at #41",
+   "model": "Muse Ember 1.1 (Max)",
+   "text": "Muse Ember 1.1 joins the coding board at #29",
    "sub": "WebDev arena (building web apps)",
-   "date": "2026-12-04",
-   "org": "baidu",
-   "slug": "ernie-5-5-flash-preview",
-   "source": "arena"
-  },
-  {
-   "kind": "new_entry",
-   "board": "webdev",
-   "model": "Qwen4-35B-A3B",
-   "text": "Qwen4-35B-A3B joins the coding board at #56",
-   "sub": "WebDev arena (building web apps)",
-   "date": "2026-12-04",
-   "org": "alibaba",
-   "slug": "qwen4-35b-a3b",
+   "date": "2026-12-08",
+   "org": "meta",
+   "slug": "muse-ember-1-1-max",
    "source": "arena"
   },
   {
@@ -85,7 +74,7 @@
    "board": "price",
    "model": "Qwen4-35B-A3B",
    "text": "Qwen4-35B-A3B gets a public price",
-   "sub": "$0.06 in, $0.36 out per 1M tokens on OpenRouter",
+   "sub": "$0.024 in, $0.144 out per 1M tokens on OpenRouter",
    "date": "2026-12-04",
    "org": "alibaba",
    "slug": "qwen4-35b-a3b",
@@ -218,7 +207,6 @@
   }
  ],
  "webdev_dates": [
-  "2026-10-23",
   "2026-10-27",
   "2026-10-28",
   "2026-11-06",
@@ -233,6 +221,7 @@
   "2026-11-22",
   "2026-11-23",
   "2026-12-02",
-  "2026-12-04"
+  "2026-12-04",
+  "2026-12-08"
  ]
 }

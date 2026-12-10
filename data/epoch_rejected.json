@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-09T03:19:57Z",
- "count": 261,
+ "built_at": "2026-12-10T07:24:45Z",
+ "count": 258,
  "rows": [
   {
    "model": "Claude 3.5 Sonnet (20240620)",
@@ -978,24 +978,6 @@
    "model": "GPT-5.5 (High, Codex Harness)",
    "benchmark": "simpleqa_verified",
    "epoch_version": "gpt-5.5_xhigh",
-   "reason": "different effort"
-  },
-  {
-   "model": "GPT-5.5 (xHigh)",
-   "benchmark": "mirrorcode",
-   "epoch_version": "gpt-5.5_high",
-   "reason": "different effort"
-  },
-  {
-   "model": "GPT-5.5 (xHigh)",
-   "benchmark": "gpqa_diamond",
-   "epoch_version": "gpt-5.5_low",
-   "reason": "different effort"
-  },
-  {
-   "model": "GPT-5.5 (xHigh)",
-   "benchmark": "gpqa_diamond",
-   "epoch_version": "gpt-5.5_none",
    "reason": "different effort"
   },
   {
