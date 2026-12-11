@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T07:24:45Z",
+ "built_at": "2026-12-11T08:57:50Z",
  "week_to": "2026-11-22",
  "prev": "2026-11-19",
  "changes": [
@@ -61,12 +61,12 @@
   {
    "kind": "new_entry",
    "board": "webdev",
-   "model": "Muse Ember 1.1 (Max)",
-   "text": "Muse Ember 1.1 joins the coding board at #29",
+   "model": "MiniMax-M4",
+   "text": "MiniMax-M4 joins the coding board at #12",
    "sub": "WebDev arena (building web apps)",
-   "date": "2026-12-08",
-   "org": "meta",
-   "slug": "muse-ember-1-1-max",
+   "date": "2026-12-10",
+   "org": "minimax",
+   "slug": "minimax-m4",
    "source": "arena"
   },
   {
@@ -207,7 +207,6 @@
   }
  ],
  "webdev_dates": [
-  "2026-10-27",
   "2026-10-28",
   "2026-11-06",
   "2026-11-08",
@@ -222,6 +221,7 @@
   "2026-11-23",
   "2026-12-02",
   "2026-12-04",
-  "2026-12-08"
+  "2026-12-08",
+  "2026-12-10"
  ]
 }
