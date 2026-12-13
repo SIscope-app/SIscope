@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-12T09:13:54Z",
+ "built_at": "2026-12-13T07:22:11Z",
  "week_to": "2026-11-22",
  "prev": "2026-11-19",
  "changes": [
@@ -72,12 +72,12 @@
   {
    "kind": "price_new",
    "board": "price",
-   "model": "Qwen4-35B-A3B",
-   "text": "Qwen4-35B-A3B gets a public price",
-   "sub": "$0.024 in, $0.144 out per 1M tokens on OpenRouter",
-   "date": "2026-12-04",
-   "org": "alibaba",
-   "slug": "qwen4-35b-a3b",
+   "model": "GPT-6.3 Astra (Max)",
+   "text": "GPT-6.3 Astra gets a public price",
+   "sub": "$8 in, $40 out per 1M tokens on OpenRouter",
+   "date": "2026-12-11",
+   "org": "openai",
+   "slug": "gpt-6-3-astra-max",
    "source": "openrouter"
   },
   {
@@ -85,7 +85,7 @@
    "board": "price",
    "model": "Qwen4-35B-A3B",
    "text": "Qwen4-35B-A3B gets a public price",
-   "sub": "$0.039 in, $0.29 out per 1M tokens on OpenRouter",
+   "sub": "$0.024 in, $0.144 out per 1M tokens on OpenRouter",
    "date": "2026-12-04",
    "org": "alibaba",
    "slug": "qwen4-35b-a3b",
