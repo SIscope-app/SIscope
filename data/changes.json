@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-13T07:22:11Z",
+ "built_at": "2026-12-14T07:25:56Z",
  "week_to": "2026-11-22",
  "prev": "2026-11-19",
  "changes": [
@@ -61,12 +61,23 @@
   {
    "kind": "new_entry",
    "board": "webdev",
-   "model": "MiniMax-M4",
-   "text": "MiniMax-M4 joins the coding board at #12",
+   "model": "GPT-6.3 Astra (Max)",
+   "text": "GPT-6.3 Astra joins the coding board at #1",
    "sub": "WebDev arena (building web apps)",
-   "date": "2026-12-10",
-   "org": "minimax",
-   "slug": "minimax-m4",
+   "date": "2026-12-13",
+   "org": "openai",
+   "slug": "gpt-6-3-astra-max",
+   "source": "arena"
+  },
+  {
+   "kind": "new_entry",
+   "board": "webdev",
+   "model": "MAI-Code-2.1",
+   "text": "MAI-Code-2.1 joins the coding board at #14",
+   "sub": "WebDev arena (building web apps)",
+   "date": "2026-12-13",
+   "org": "microsoft-ai",
+   "slug": "mai-code-2-1",
    "source": "arena"
   },
   {
@@ -207,7 +218,6 @@
   }
  ],
  "webdev_dates": [
-  "2026-10-28",
   "2026-11-06",
   "2026-11-08",
   "2026-11-09",
@@ -222,6 +232,7 @@
   "2026-12-02",
   "2026-12-04",
   "2026-12-08",
-  "2026-12-10"
+  "2026-12-10",
+  "2026-12-13"
  ]
 }
