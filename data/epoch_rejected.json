@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-15T13:45:03Z",
- "count": 259,
+ "built_at": "2026-12-16T08:24:34Z",
+ "count": 258,
  "rows": [
   {
    "model": "Claude 3.5 Sonnet (20240620)",
@@ -532,6 +532,12 @@
   },
   {
    "model": "DeepSeek-V4.1-Flash-20261017 (Max)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "deepseek-v4.1-flash_max",
+   "reason": "Arena entry is one dated snapshot; Epoch run is undated"
+  },
+  {
+   "model": "DeepSeek-V4.1-Flash-20261214 (Max)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "deepseek-v4.1-flash_max",
    "reason": "Arena entry is one dated snapshot; Epoch run is undated"
@@ -1236,18 +1242,6 @@
    "model": "Gemini 3.6 Flash (High)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gemini-3.6-flash_minimal",
-   "reason": "different effort"
-  },
-  {
-   "model": "Gemini 4 Hydrogen (High)",
-   "benchmark": "gpqa_diamond",
-   "epoch_version": "gemini-4-hydrogen_xhigh",
-   "reason": "different effort"
-  },
-  {
-   "model": "Gemini 4 Neon (High)",
-   "benchmark": "gpqa_diamond",
-   "epoch_version": "gemini-4-neon_xhigh",
    "reason": "different effort"
   },
   {
