@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-17T21:51:20Z",
+ "built_at": "2026-12-18T21:40:01Z",
  "week_to": "2026-12-15",
  "prev": "2026-11-22",
  "changes": [
@@ -124,12 +124,12 @@
   {
    "kind": "price_new",
    "board": "price",
-   "model": "GPT-6.3 Astra (Max)",
+   "model": "GPT-6.3 Astra (Medium)",
    "text": "GPT-6.3 Astra gets a public price",
    "sub": "$8 in, $40 out per 1M tokens on OpenRouter",
    "date": "2026-12-11",
    "org": "openai",
-   "slug": "gpt-6-3-astra-max",
+   "slug": "gpt-6-3-astra-medium",
    "source": "openrouter"
   },
   {

@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-17T21:51:20Z",
- "count": 258,
+ "built_at": "2026-12-18T21:40:01Z",
+ "count": 259,
  "rows": [
   {
    "model": "Claude 3.5 Sonnet (20240620)",
@@ -1176,6 +1176,12 @@
    "model": "GPT-6.1 Terra (Medium)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-6.1-terra_max",
+   "reason": "different effort"
+  },
+  {
+   "model": "GPT-6.3 Astra (Medium)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "gpt-6.3-astra_max",
    "reason": "different effort"
   },
   {
