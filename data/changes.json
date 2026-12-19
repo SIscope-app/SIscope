@@ -1,15 +1,15 @@
 {
- "built_at": "2026-12-18T21:40:01Z",
- "week_to": "2026-12-15",
- "prev": "2026-11-22",
+ "built_at": "2026-12-19T20:56:29Z",
+ "week_to": "2026-12-18",
+ "prev": "2026-12-15",
  "changes": [
   {
-   "kind": "new_leader",
+   "kind": "holds_leader",
    "board": "text",
    "model": "GPT-6.3 Astra (Max)",
-   "text": "GPT-6.3 Astra takes #1",
-   "sub": "New #1 in the text arena, ahead of Gemini 4 Carbon",
-   "date": "2026-12-15",
+   "text": "GPT-6.3 Astra holds #1",
+   "sub": "Text arena · #1 in 2 of the last 16 updates",
+   "date": "2026-12-18",
    "org": "openai",
    "slug": "gpt-6-3-astra-max",
    "source": "arena"
@@ -17,67 +17,45 @@
   {
    "kind": "new_entry",
    "board": "text",
-   "model": "Gemini 4 Neon (xHigh)",
-   "text": "Gemini 4 Neon debuts at #4",
+   "model": "Gemini Helium (xHigh)",
+   "text": "Gemini Helium debuts at #10",
    "sub": "New on the text arena",
-   "date": "2026-12-15",
+   "date": "2026-12-18",
    "org": "google",
-   "slug": "gemini-4-neon-xhigh",
+   "slug": "gemini-helium-xhigh",
    "source": "arena"
   },
   {
    "kind": "new_entry",
    "board": "text",
-   "model": "Gemini 4 Hydrogen (xHigh)",
-   "text": "Gemini 4 Hydrogen debuts at #7",
+   "model": "Muse Ember 1.0 (Max)",
+   "text": "Muse Ember 1.0 debuts at #43",
    "sub": "New on the text arena",
-   "date": "2026-12-15",
-   "org": "google",
-   "slug": "gemini-4-hydrogen-xhigh",
-   "source": "arena"
-  },
-  {
-   "kind": "new_entry",
-   "board": "text",
-   "model": "Muse Ember (Max)",
-   "text": "Muse Ember debuts at #40",
-   "sub": "New on the text arena",
-   "date": "2026-12-15",
+   "date": "2026-12-18",
    "org": "meta",
-   "slug": "muse-ember-max",
-   "source": "arena"
-  },
-  {
-   "kind": "new_entry",
-   "board": "text",
-   "model": "MiniMax-M4",
-   "text": "MiniMax-M4 debuts at #67",
-   "sub": "New on the text arena",
-   "date": "2026-12-15",
-   "org": "minimax",
-   "slug": "minimax-m4",
+   "slug": "muse-ember-1-0-max",
    "source": "arena"
   },
   {
    "kind": "up",
    "board": "text",
-   "model": "Claude Fable 5.2 (Max)",
-   "text": "Claude Fable 5.2 climbs 4 places",
-   "sub": "Now #23 in text arena",
-   "date": "2026-12-15",
+   "model": "Claude Sonnet 5.5 (xHigh)",
+   "text": "Claude Sonnet 5.5 climbs 1 place",
+   "sub": "Now #36 in text arena",
+   "date": "2026-12-18",
    "org": "anthropic",
-   "slug": "claude-fable-5-2-max",
+   "slug": "claude-sonnet-5-5-xhigh",
    "source": "arena"
   },
   {
    "kind": "up",
    "board": "text",
-   "model": "GLM-5.3 (Max)",
-   "text": "GLM-5.3 climbs 1 place",
-   "sub": "Now #29 in text arena",
-   "date": "2026-12-15",
-   "org": "zai",
-   "slug": "glm-5-3-max",
+   "model": "Claude Opus 5 (Max)",
+   "text": "Claude Opus 5 climbs 1 place",
+   "sub": "Now #7 in text arena",
+   "date": "2026-12-18",
+   "org": "anthropic",
+   "slug": "claude-opus-5-max",
    "source": "arena"
   },
   {
@@ -85,8 +63,8 @@
    "board": "text",
    "model": "GLM-5.3-Flash",
    "text": "GLM-5.3-Flash slips 3 places",
-   "sub": "Now #35 in text arena",
-   "date": "2026-12-15",
+   "sub": "Now #38 in text arena",
+   "date": "2026-12-18",
    "org": "zai",
    "slug": "glm-5-3-flash",
    "source": "arena"
@@ -94,64 +72,57 @@
   {
    "kind": "gap",
    "board": "text",
-   "text": "Open models 54 points behind",
-   "sub": "Gap between best closed and best open was 46 at the previous update",
-   "date": "2026-12-15",
+   "text": "Open models 53 points behind",
+   "sub": "Gap between best closed and best open was 54 at the previous update",
+   "date": "2026-12-18",
    "source": "arena"
   },
   {
    "kind": "new_entry",
    "board": "webdev",
-   "model": "DeepSeek-V4.1-Flash-20261214 (Max)",
-   "text": "DeepSeek-V4.1-Flash-20261214 joins the coding board at #17",
+   "model": "Gemini Helium (xHigh)",
+   "text": "Gemini Helium joins the coding board at #9",
    "sub": "WebDev arena (building web apps)",
-   "date": "2026-12-15",
-   "org": "deepseek",
-   "slug": "deepseek-v4-1-flash-20261214-max",
+   "date": "2026-12-18",
+   "org": "google",
+   "slug": "gemini-helium-xhigh",
    "source": "arena"
   },
   {
    "kind": "new_entry",
    "board": "webdev",
-   "model": "Hy4 Flash",
-   "text": "Hy4 Flash joins the coding board at #60",
+   "model": "Seed-2.2-turbo",
+   "text": "Seed-2.2-turbo joins the coding board at #26",
    "sub": "WebDev arena (building web apps)",
-   "date": "2026-12-15",
-   "org": "tencent",
-   "slug": "hy4-flash",
+   "date": "2026-12-18",
+   "org": "bytedance",
+   "slug": "seed-2-2-turbo",
    "source": "arena"
   },
   {
    "kind": "price_new",
    "board": "price",
-   "model": "GPT-6.3 Astra (Medium)",
-   "text": "GPT-6.3 Astra gets a public price",
-   "sub": "$8 in, $40 out per 1M tokens on OpenRouter",
-   "date": "2026-12-11",
-   "org": "openai",
-   "slug": "gpt-6-3-astra-medium",
+   "model": "Gemini Helium (xHigh)",
+   "text": "Gemini Helium gets a public price",
+   "sub": "$1.5 in, $7.5 out per 1M tokens on OpenRouter",
+   "date": "2026-12-18",
+   "org": "google",
+   "slug": "gemini-helium-xhigh",
    "source": "openrouter"
   },
   {
    "kind": "price_new",
    "board": "price",
-   "model": "Muse Ember 1.1 (Max)",
-   "text": "Muse Ember 1.1 gets a public price",
-   "sub": "$0.07 in, $0.35 out per 1M tokens on OpenRouter",
-   "date": "2026-12-08",
-   "org": "meta",
-   "slug": "muse-ember-1-1-max",
+   "model": "Mistral 5 Flash (max)",
+   "text": "Mistral 5 Flash gets a public price",
+   "sub": "$0.084 in, $0.24 out per 1M tokens on OpenRouter",
+   "date": "2026-12-17",
+   "org": "mistral",
+   "slug": "mistral-5-flash-max",
    "source": "openrouter"
   }
  ],
  "gap": [
-  {
-   "d": "2026-09-30",
-   "closed": 1533.1,
-   "closed_name": "gemini-4-argon-high",
-   "open": 1490.5,
-   "open_name": "mimo-v2.6-pro"
-  },
   {
    "d": "2026-10-02",
    "closed": 1533.5,
@@ -256,10 +227,16 @@
    "closed_name": "GPT-6.3 Astra (Max)",
    "open": 1491.9,
    "open_name": "MiMo-V2.6-Pro"
+  },
+  {
+   "d": "2026-12-18",
+   "closed": 1545.2,
+   "closed_name": "GPT-6.3 Astra (Max)",
+   "open": 1491.7,
+   "open_name": "MiMo-V2.6-Pro"
   }
  ],
  "webdev_dates": [
-  "2026-11-08",
   "2026-11-09",
   "2026-11-10",
   "2026-11-11",
@@ -274,6 +251,7 @@
   "2026-12-08",
   "2026-12-10",
   "2026-12-13",
-  "2026-12-15"
+  "2026-12-15",
+  "2026-12-18"
  ]
 }
