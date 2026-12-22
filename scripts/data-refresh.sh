@@ -16,6 +16,10 @@ PUBLISH_FILE="${PUBLISH_FILE:-$SITE/data/publish.json}"
 # 2.8 MiB. The free plan hard limit is 3 MiB (3072 KiB). This leaves room for the snapshot to grow.
 WORKER_GZIP_LIMIT_KIB=2867
 LIVE_PATHS=(/ /leaderboard /compare /agents /methodology /state-of-ai /benchmarks /api/v0/models.json /api/v1/models.json /data/siscope-latest.csv /api /open-models /sitemap.xml /robots.txt /og/home.png /og/leaderboard.png /pick /trends /feed.xml)
+# Custom domains plus the workers.dev hostname. workers.dev often updates first
+# and is a useful signal that the new Worker version is actually serving.
+LIVE_HOSTS=(https://siscope.app https://www.siscope.app)
+LIVE_WAIT_HOSTS=(https://siscope.app https://www.siscope.app https://siscope.siscope.workers.dev)
 
 commit_allowed() {
   local deploy="$1" verified="$2" kept="$3"
@@ -115,6 +119,28 @@ if kib >= limit:
 '
 }
 
+assert_deploy_artifacts() {
+  # The cache-header fix only works when Wrangler deploys custom-worker.ts and
+  # the OpenNext asset copy of public/_headers. Fail before upload if either is missing.
+  python3 - <<'PY'
+import json, re, sys
+from pathlib import Path
+text = re.sub(r"^\s*//.*$", "", Path("wrangler.jsonc").read_text(), flags=re.M)
+main = json.loads(text).get("main")
+if main != "custom-worker.ts":
+    raise SystemExit(f"wrangler.jsonc main is {main!r}, expected custom-worker.ts")
+if not Path("custom-worker.ts").is_file():
+    raise SystemExit("custom-worker.ts is missing")
+headers = Path(".open-next/assets/_headers")
+if not headers.is_file():
+    raise SystemExit(".open-next/assets/_headers is missing after the OpenNext build")
+body = headers.read_text()
+if "/_next/static" not in body or "immutable" not in body:
+    raise SystemExit(".open-next/assets/_headers is missing the immutable /_next/static rule")
+print("Deploy artifacts include custom-worker.ts and .open-next/assets/_headers.")
+PY
+}
+
 capture_prev_version() {
   PREV_VERSION=""
   local json status
@@ -192,12 +218,64 @@ header_value() {
   '
 }
 
+expected_success_at() {
+  python3 -c 'import json, os; print(json.load(open(os.environ.get("PUBLISH_FILE", "data/publish.json")))["last_success_at"])'
+}
+
+live_success_at() {
+  local host="$1" api
+  api="$(curl -sS --max-time 30 "${host}/api/v1/models.json" || true)"
+  printf '%s' "$api" | python3 -c 'import json,sys
+try:
+    print(json.load(sys.stdin).get("last_success_at") or "")
+except Exception:
+    print("")
+'
+}
+
+# Cloudflare can take several seconds to serve a newly deployed Worker version.
+# Poll the public API success time before the cache-header checks so a normal
+# propagation delay does not look like a failed deploy.
+wait_for_deploy() {
+  local expected timeout sleep_s start now host got pending
+  expected="$(expected_success_at)"
+  timeout="${SISCOPE_LIVE_WAIT_S:-90}"
+  sleep_s="${SISCOPE_LIVE_WAIT_SLEEP_S:-3}"
+  start="$(date +%s)"
+  echo "Waiting up to ${timeout}s for the new deployment to serve last_success_at=${expected}."
+  while true; do
+    pending=0
+    for host in "${LIVE_WAIT_HOSTS[@]}"; do
+      got="$(live_success_at "$host")"
+      if [ "$got" = "$expected" ]; then
+        echo "  ready  ${host}/api/v1/models.json last_success_at=${got}"
+      else
+        echo "  wait   ${host}/api/v1/models.json last_success_at=${got:-missing} expected ${expected}"
+        # Log workers.dev as a propagation signal. Apex and www must match.
+        case "$host" in
+          https://siscope.app|https://www.siscope.app) pending=1 ;;
+        esac
+      fi
+    done
+    if [ "$pending" = 0 ]; then
+      echo "The new deployment is serving on siscope.app and www.siscope.app."
+      return 0
+    fi
+    now="$(date +%s)"
+    if [ $((now - start)) -ge "$timeout" ]; then
+      echo "Timed out waiting for the new deployment to propagate."
+      return 1
+    fi
+    sleep "$sleep_s"
+  done
+}
+
 # HTTP 200 on the public pages, including the uncached URL a visitor actually opens.
 # Cache-busting query strings hid stale HTML after earlier deploys, so the checks
 # also require a short Cache-Control on HTML and a matching API success time.
 verify_live() {
   local bust="$1" fail=0 p attempt code url headers cc host
-  local hosts=(https://siscope.app https://www.siscope.app)
+  local hosts=("${LIVE_HOSTS[@]}")
   for host in "${hosts[@]}"; do
     for p in "${LIVE_PATHS[@]}"; do
       code=""
@@ -246,15 +324,9 @@ verify_live() {
     done
   done
 
-  local expected got api
-  expected="$(python3 -c 'import json; print(json.load(open("data/publish.json"))["last_success_at"])')"
-  api="$(curl -sS --max-time 30 "https://siscope.app/api/v1/models.json" || true)"
-  got="$(printf '%s' "$api" | python3 -c 'import json,sys
-try:
-    print(json.load(sys.stdin).get("last_success_at") or "")
-except Exception:
-    print("")
-')"
+  local expected got
+  expected="$(expected_success_at)"
+  got="$(live_success_at "https://siscope.app")"
   if [ "$got" != "$expected" ]; then
     echo "  fresh  /api/v1/models.json last_success_at=${got:-missing} expected ${expected}"
     fail=1
@@ -282,6 +354,22 @@ except Exception:
   # Keep the deploy stamp in the log even though the public checks no longer use it.
   echo "  bust   ${bust}"
   [ "$fail" = 0 ]
+}
+
+verify_live_with_retry() {
+  local bust="$1" attempts sleep_s attempt
+  attempts="${SISCOPE_LIVE_CHECK_ATTEMPTS:-3}"
+  sleep_s="${SISCOPE_LIVE_RETRY_SLEEP_S:-5}"
+  for attempt in $(seq 1 "$attempts"); do
+    if verify_live "$bust"; then
+      return 0
+    fi
+    if [ "$attempt" -lt "$attempts" ]; then
+      echo "Live checks failed on attempt ${attempt}/${attempts}. Retrying after ${sleep_s}s in case the new version is still propagating."
+      sleep "$sleep_s"
+    fi
+  done
+  return 1
 }
 
 rollback_deploy() {
@@ -519,6 +607,7 @@ main() {
   fi
   # OpenNext build must finish before any wrangler deploy.
   npx opennextjs-cloudflare build || die "OpenNext build"
+  assert_deploy_artifacts || die "deploy artifacts"
   if [ "$DEPLOY" = 1 ]; then
     assert_worker_size || die "worker size"
   fi
@@ -534,7 +623,13 @@ main() {
     DEPLOYED=1
     echo
     echo "== $(date -u '+%H:%M:%S UTC') 5/5 Checking https://siscope.app"
-    if ! verify_live "$START"; then
+    if ! wait_for_deploy; then
+      if rollback_deploy; then
+        ROLLED_BACK=1
+      fi
+      die "live checks"
+    fi
+    if ! verify_live_with_retry "$START"; then
       if rollback_deploy; then
         ROLLED_BACK=1
       fi
