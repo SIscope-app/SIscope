@@ -21,7 +21,9 @@ export default function Page() {
       </div>
       <section className="prose">
         <h2>v{SCORE_VERSION}</h2>
-        <p>{fmtDate(SCORE_DATE)}. An Epoch or Arena result stays on the effort that was tested. When one effort of a base model is missing a test that a sibling effort measured, the score uses the sibling and the model page says which effort. A different model is never used. A category that nobody in the family measured is the measured average minus 15 points, and never below the reference 25th percentile. A score still needs measured categories covering at least {Math.round(COVERAGE_GATE * 100)}% of the weight.</p>
+        <p>{fmtDate(SCORE_DATE)}. An Arena result stays on the setting Arena published. A missing Epoch run can still be filled from the nearest effort of the same base model, and the model page names that effort. Epoch names that add a host tag, a quantization tag, or a trailing MMDD snapshot date now join the matching Arena release when the dates agree. A different model is never used. A category that nobody in the family measured is the measured average minus 15 points, and never below the reference 25th percentile. A score still needs measured categories covering at least {Math.round(COVERAGE_GATE * 100)}% of the weight.</p>
+        <h2>v0.3.2</h2>
+        <p>Dec 3, 2026. An Epoch or Arena result stayed on the effort that was tested. When one effort of a base model was missing a test that a sibling effort measured, the score used the sibling and the model page named that effort. A different model was never used. A category that nobody in the family measured was the measured average minus 15 points, and never below the reference 25th percentile. A score still needed measured categories covering at least {Math.round(COVERAGE_GATE * 100)}% of the weight.</p>
         <h2>v0.3.1</h2>
         <p>Nov 26, 2026. A measured Arena or Epoch result older than 90 days is averaged halfway toward the reference 25th percentile. A missing test still counts at that percentile, not as zero, and the category weights are unchanged. The Open Agent Leaderboard is not part of the Agents score.</p>
         <h2>v0.3.0</h2>

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-22T04:46:26Z",
+ "built_at": "2026-12-22T05:00:38Z",
  "count": 518,
  "models": [
   {
@@ -120,8 +120,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 90.6,
-     "tested_models": 33
+     "pct": 91.2,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -135,8 +135,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 89.7,
-     "tested_models": 30
+     "pct": 90.3,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -150,8 +150,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 57.1,
-     "tested_models": 36
+     "pct": 56.8,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -165,8 +165,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 96.9,
-     "tested_models": 33
+     "pct": 97.1,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -180,8 +180,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 90.3,
-     "tested_models": 32
+     "pct": 90.9,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -196,7 +196,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 100.0,
-     "tested_models": 34
+     "tested_models": 36
     }
    ],
    "price": {
@@ -390,8 +390,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 90.6,
-     "tested_models": 33
+     "pct": 91.2,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -405,8 +405,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 93.1,
-     "tested_models": 30
+     "pct": 93.5,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -420,8 +420,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 57.1,
-     "tested_models": 36
+     "pct": 56.8,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -435,8 +435,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 71.9,
-     "tested_models": 33
+     "pct": 73.5,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -450,8 +450,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 77.4,
-     "tested_models": 32
+     "pct": 78.8,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -465,8 +465,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 84.8,
-     "tested_models": 34
+     "pct": 85.7,
+     "tested_models": 36
     }
    ],
    "price": {
@@ -756,8 +756,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 87.5,
-     "tested_models": 33
+     "pct": 88.2,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -771,8 +771,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 86.2,
-     "tested_models": 30
+     "pct": 87.1,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -786,8 +786,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 57.1,
-     "tested_models": 36
+     "pct": 56.8,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -801,8 +801,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 56.2,
-     "tested_models": 33
+     "pct": 58.8,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -816,8 +816,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 54.8,
-     "tested_models": 32
+     "pct": 57.6,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -831,8 +831,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 60.6,
-     "tested_models": 34
+     "pct": 62.9,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -846,8 +846,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 44.0,
-     "tested_models": 26
+     "pct": 48.1,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -1152,8 +1152,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 84.4,
-     "tested_models": 33
+     "pct": 85.3,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -1167,8 +1167,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 79.3,
-     "tested_models": 30
+     "pct": 80.6,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -1182,8 +1182,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 57.1,
-     "tested_models": 36
+     "pct": 56.8,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -1197,8 +1197,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 78.1,
-     "tested_models": 33
+     "pct": 79.4,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -1212,8 +1212,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 83.9,
-     "tested_models": 32
+     "pct": 84.8,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -1227,8 +1227,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 97.0,
-     "tested_models": 34
+     "pct": 97.1,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -1242,8 +1242,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 56.0,
-     "tested_models": 26
+     "pct": 59.3,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -1476,8 +1476,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 62.1,
-     "tested_models": 30
+     "pct": 64.5,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -1491,8 +1491,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 57.1,
-     "tested_models": 36
+     "pct": 56.8,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -1506,8 +1506,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 68.8,
-     "tested_models": 33
+     "pct": 70.6,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -1521,8 +1521,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 61.3,
-     "tested_models": 32
+     "pct": 63.6,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -1536,8 +1536,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 51.5,
-     "tested_models": 34
+     "pct": 54.3,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -1551,8 +1551,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 88.0,
-     "tested_models": 26
+     "pct": 88.9,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -1855,8 +1855,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 80.0,
-     "tested_models": 26
+     "pct": 81.5,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -2077,8 +2077,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 96.9,
-     "tested_models": 33
+     "pct": 97.1,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -2092,8 +2092,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 69.0,
-     "tested_models": 30
+     "pct": 71.0,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -2107,8 +2107,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 57.1,
-     "tested_models": 36
+     "pct": 56.8,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -2122,8 +2122,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 59.4,
-     "tested_models": 33
+     "pct": 61.8,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -2137,8 +2137,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 61.3,
-     "tested_models": 32
+     "pct": 63.6,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -2152,8 +2152,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 66.7,
-     "tested_models": 34
+     "pct": 68.6,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -2167,8 +2167,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 44.0,
-     "tested_models": 26
+     "pct": 48.1,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -2388,8 +2388,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 46.9,
-     "tested_models": 33
+     "pct": 47.1,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -2403,8 +2403,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 44.8,
-     "tested_models": 30
+     "pct": 45.2,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -2418,8 +2418,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 37.1,
-     "tested_models": 36
+     "pct": 35.1,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -2433,8 +2433,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 53.1,
-     "tested_models": 33
+     "pct": 55.9,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -2448,8 +2448,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 51.6,
-     "tested_models": 32
+     "pct": 54.5,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -2463,8 +2463,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 39.4,
-     "tested_models": 34
+     "pct": 37.1,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -2478,8 +2478,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 84.0,
-     "tested_models": 26
+     "pct": 85.2,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -3824,8 +3824,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 68.8,
-     "tested_models": 33
+     "pct": 70.6,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -3839,8 +3839,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 58.6,
-     "tested_models": 30
+     "pct": 61.3,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -3854,8 +3854,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 37.1,
-     "tested_models": 36
+     "pct": 35.1,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -3869,8 +3869,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 21.9,
-     "tested_models": 33
+     "pct": 20.6,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -3884,8 +3884,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.2,
-     "tested_models": 32
+     "pct": 3.0,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -3899,8 +3899,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 57.6,
-     "tested_models": 34
+     "pct": 60.0,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -3914,8 +3914,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 12.0,
-     "tested_models": 26
+     "pct": 11.1,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -4536,8 +4536,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 40.6,
-     "tested_models": 33
+     "pct": 41.2,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -4551,8 +4551,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 35.5,
-     "tested_models": 32
+     "pct": 36.4,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -4566,8 +4566,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 24.2,
-     "tested_models": 34
+     "pct": 22.9,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -4581,8 +4581,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 36.0,
-     "tested_models": 26
+     "pct": 40.7,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -5197,7 +5197,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -5211,8 +5211,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 57.1,
-     "tested_models": 36
+     "pct": 56.8,
+     "tested_models": 38
     },
     {
      "benchmark": "chess_puzzles",
@@ -5226,8 +5226,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 45.5,
-     "tested_models": 34
+     "pct": 42.9,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -5241,8 +5241,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 64.0,
-     "tested_models": 26
+     "pct": 66.7,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -5544,8 +5544,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 8.0,
-     "tested_models": 26
+     "pct": 7.4,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -5861,8 +5861,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 65.6,
-     "tested_models": 33
+     "pct": 67.6,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -5876,8 +5876,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 55.2,
-     "tested_models": 30
+     "pct": 58.1,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -5891,8 +5891,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 20.0,
-     "tested_models": 36
+     "pct": 18.9,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -5906,8 +5906,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 31.2,
-     "tested_models": 33
+     "pct": 32.4,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -5921,8 +5921,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 22.6,
-     "tested_models": 32
+     "pct": 21.2,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -5936,8 +5936,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 69.7,
-     "tested_models": 34
+     "pct": 71.4,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -5951,8 +5951,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 20.0,
-     "tested_models": 26
+     "pct": 18.5,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -6542,8 +6542,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 48.3,
-     "tested_models": 30
+     "pct": 48.4,
+     "tested_models": 32
     },
     {
      "benchmark": "chess_puzzles",
@@ -6557,8 +6557,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.1,
-     "tested_models": 34
+     "pct": 5.7,
+     "tested_models": 36
     }
    ],
    "price": {
@@ -7148,8 +7148,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 40.6,
-     "tested_models": 33
+     "pct": 38.2,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -7163,8 +7163,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 55.2,
-     "tested_models": 30
+     "pct": 58.1,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -7178,8 +7178,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 14.3,
-     "tested_models": 36
+     "pct": 13.5,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -7193,8 +7193,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 12.5,
-     "tested_models": 33
+     "pct": 11.8,
+     "tested_models": 35
     },
     {
      "benchmark": "swe_bench_verified",
@@ -7223,8 +7223,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.5,
-     "tested_models": 32
+     "pct": 6.1,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -7238,8 +7238,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 45.5,
-     "tested_models": 34
+     "pct": 42.9,
+     "tested_models": 36
     }
    ],
    "price": {
@@ -7552,8 +7552,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 56.2,
-     "tested_models": 33
+     "pct": 55.9,
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -7567,8 +7567,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 17.1,
-     "tested_models": 36
+     "pct": 16.2,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -7582,8 +7582,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 9.4,
-     "tested_models": 33
+     "pct": 8.8,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -7597,8 +7597,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.5,
-     "tested_models": 32
+     "pct": 6.1,
+     "tested_models": 34
     }
    ],
    "price": {
@@ -7903,8 +7903,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 46.9,
-     "tested_models": 33
+     "pct": 47.1,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -7919,7 +7919,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 100.0,
-     "tested_models": 30
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -7934,7 +7934,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 51.4,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -7949,7 +7949,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 100.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -7963,8 +7963,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 90.3,
-     "tested_models": 32
+     "pct": 90.9,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -7978,8 +7978,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 93.9,
-     "tested_models": 34
+     "pct": 94.3,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -7994,7 +7994,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 100.0,
-     "tested_models": 26
+     "tested_models": 28
     }
    ],
    "price": {
@@ -8432,8 +8432,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 44.8,
-     "tested_models": 30
+     "pct": 45.2,
+     "tested_models": 32
     }
    ],
    "price": {
@@ -8736,8 +8736,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 59.4,
-     "tested_models": 33
+     "pct": 58.8,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -8751,8 +8751,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 55.2,
-     "tested_models": 30
+     "pct": 58.1,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -8766,8 +8766,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 14.3,
-     "tested_models": 36
+     "pct": 13.5,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -8781,8 +8781,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.2,
-     "tested_models": 33
+     "pct": 5.9,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -8796,8 +8796,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.2,
-     "tested_models": 32
+     "pct": 3.0,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -8811,8 +8811,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 33.3,
-     "tested_models": 34
+     "pct": 31.4,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -8826,8 +8826,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 4.0,
-     "tested_models": 26
+     "pct": 3.7,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -9411,8 +9411,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 18.8,
-     "tested_models": 33
+     "pct": 17.6,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -9426,8 +9426,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 13.8,
-     "tested_models": 30
+     "pct": 12.9,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -9441,8 +9441,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 8.6,
-     "tested_models": 36
+     "pct": 8.1,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -9456,8 +9456,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 25.0,
-     "tested_models": 33
+     "pct": 23.5,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -9471,8 +9471,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 9.7,
-     "tested_models": 32
+     "pct": 9.1,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -9486,8 +9486,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 24.2,
-     "tested_models": 34
+     "pct": 22.9,
+     "tested_models": 36
     }
    ],
    "price": {
@@ -9769,8 +9769,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 9.4,
-     "tested_models": 33
+     "pct": 8.8,
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -9784,8 +9784,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 8.6,
-     "tested_models": 36
+     "pct": 8.1,
+     "tested_models": 38
     }
    ],
    "price": null,
@@ -9982,8 +9982,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 40.6,
-     "tested_models": 33
+     "pct": 38.2,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -9997,8 +9997,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 27.6,
-     "tested_models": 30
+     "pct": 29.0,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -10012,8 +10012,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 20.0,
-     "tested_models": 36
+     "pct": 18.9,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -10027,8 +10027,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 34.4,
-     "tested_models": 33
+     "pct": 35.3,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -10042,8 +10042,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 25.8,
-     "tested_models": 32
+     "pct": 24.2,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -10057,8 +10057,23 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 15.2,
-     "tested_models": 34
+     "pct": 14.3,
+     "tested_models": 36
+    },
+    {
+     "benchmark": "mirrorcode",
+     "score": 0.5,
+     "stderr": 0.1079,
+     "tested_as": "kimi-k3-together_max",
+     "approx": false,
+     "run_date": "2026-12-11",
+     "release_date": "2026-07-16",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVaRD3ko8M45YVNCkDE6T32.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 37.0,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -10498,7 +10513,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 26
+     "tested_models": 28
     }
    ],
    "price": {
@@ -11442,8 +11457,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 31.2,
-     "tested_models": 33
+     "pct": 29.4,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -11457,8 +11472,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.4,
-     "tested_models": 30
+     "pct": 3.2,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -11472,8 +11487,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 2.9,
-     "tested_models": 36
+     "pct": 2.7,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -11487,8 +11502,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.2,
-     "tested_models": 33
+     "pct": 5.9,
+     "tested_models": 35
     },
     {
      "benchmark": "swe_bench_verified",
@@ -11517,8 +11532,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 9.7,
-     "tested_models": 32
+     "pct": 9.1,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -11532,8 +11547,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.0,
-     "tested_models": 34
+     "pct": 2.9,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -11547,8 +11562,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 8.0,
-     "tested_models": 26
+     "pct": 7.4,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -11817,83 +11832,7 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [
-    {
-     "benchmark": "gpqa_diamond",
-     "score": 0.899,
-     "stderr": 0.0215,
-     "tested_as": "gpt-5.4-2026-03-05_high",
-     "approx": false,
-     "run_date": "2026-07-15",
-     "release_date": "2026-03-05",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FFbhcT8NnJUntcyNGubJXY6.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 9.4,
-     "tested_models": 33
-    },
-    {
-     "benchmark": "otis_mock_aime",
-     "score": 0.9778,
-     "stderr": 0.0222,
-     "tested_as": "gpt-5.4-2026-03-05_high",
-     "approx": false,
-     "run_date": "2026-07-15",
-     "release_date": "2026-03-05",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDpPahiEawokzgidE3cNZbS.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 34.3,
-     "tested_models": 36
-    },
-    {
-     "benchmark": "swe_bench_verified",
-     "score": 0.7686,
-     "stderr": 0.0192,
-     "tested_as": "gpt-5.4-2026-03-05_high",
-     "approx": false,
-     "run_date": "2026-03-06",
-     "release_date": "2026-03-05",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fi9HTMbAxcwsrTf2w2FuJ6N.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 2
-    },
-    {
-     "benchmark": "chess_puzzles",
-     "score": 0.42,
-     "stderr": 0.0496,
-     "tested_as": "gpt-5.4-2026-03-05_high",
-     "approx": false,
-     "run_date": "2026-10-13",
-     "release_date": "2026-03-05",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FQxrNbLxE4V9iHrUVmVPFHk.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 39.4,
-     "tested_models": 34
-    },
-    {
-     "benchmark": "mirrorcode",
-     "score": 0.1556,
-     "stderr": 0.0771,
-     "tested_as": "gpt-5.4-2026-03-05_high",
-     "approx": false,
-     "run_date": "2026-08-10",
-     "release_date": "2026-03-05",
-     "log_url": null,
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 4.0,
-     "tested_models": 26
-    }
-   ],
+   "epoch": [],
    "price": {
     "openrouter_id": "openai/gpt-5.4",
     "input_per_m": 2.5,
@@ -12244,7 +12183,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -12259,7 +12198,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "chess_puzzles",
@@ -12274,7 +12213,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 34
+     "tested_models": 36
     }
    ],
    "price": {
@@ -12761,8 +12700,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 37.1,
-     "tested_models": 36
+     "pct": 35.1,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -12776,8 +12715,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 37.5,
-     "tested_models": 33
+     "pct": 38.2,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -12791,8 +12730,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 32.3,
-     "tested_models": 32
+     "pct": 30.3,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -12806,8 +12745,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 39.4,
-     "tested_models": 34
+     "pct": 37.1,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -12821,8 +12760,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 16.0,
-     "tested_models": 26
+     "pct": 14.8,
+     "tested_models": 28
     }
    ],
    "price": null,
@@ -13207,8 +13146,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 9.4,
-     "tested_models": 33
+     "pct": 8.8,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -13222,8 +13161,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.4,
-     "tested_models": 30
+     "pct": 3.2,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -13237,8 +13176,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 11.4,
-     "tested_models": 36
+     "pct": 10.8,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -13252,8 +13191,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.1,
-     "tested_models": 33
+     "pct": 2.9,
+     "tested_models": 35
     },
     {
      "benchmark": "swe_bench_verified",
@@ -13282,8 +13221,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.0,
-     "tested_models": 34
+     "pct": 2.9,
+     "tested_models": 36
     }
    ],
    "price": {
@@ -13848,7 +13787,113 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [],
+   "epoch": [
+    {
+     "benchmark": "gpqa_diamond",
+     "score": 0.9419,
+     "stderr": 0.0144,
+     "tested_as": "kimi-k3.1-pro-together_max",
+     "approx": false,
+     "run_date": "2026-11-06",
+     "release_date": "2026-10-23",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F2bhYPjF6VRWc5CeERGq8g5.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 58.8,
+     "tested_models": 35
+    },
+    {
+     "benchmark": "simpleqa_verified",
+     "score": 0.622,
+     "stderr": 0.0153,
+     "tested_as": "kimi-k3.1-pro-together_max",
+     "approx": false,
+     "run_date": "2026-11-06",
+     "release_date": "2026-10-23",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FHumfsXVh5BZWuTo6Z8Gqnf.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 54.8,
+     "tested_models": 32
+    },
+    {
+     "benchmark": "otis_mock_aime",
+     "score": 1.0,
+     "stderr": 0.0,
+     "tested_as": "kimi-k3.1-pro-together_max",
+     "approx": false,
+     "run_date": "2026-11-06",
+     "release_date": "2026-10-23",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F8Qe2qf4Eg77PMfp2Eh7V6K.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 56.8,
+     "tested_models": 38
+    },
+    {
+     "benchmark": "frontiermath",
+     "score": 0.7825,
+     "stderr": 0.0245,
+     "tested_as": "kimi-k3.1-pro-together_max",
+     "approx": false,
+     "run_date": "2026-11-06",
+     "release_date": "2026-10-23",
+     "log_url": null,
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 44.1,
+     "tested_models": 35
+    },
+    {
+     "benchmark": "frontiermath_tier_4",
+     "score": 0.6585,
+     "stderr": 0.075,
+     "tested_as": "kimi-k3.1-pro-together_max",
+     "approx": false,
+     "run_date": "2026-11-06",
+     "release_date": "2026-10-23",
+     "log_url": null,
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 48.5,
+     "tested_models": 34
+    },
+    {
+     "benchmark": "chess_puzzles",
+     "score": 0.45,
+     "stderr": 0.05,
+     "tested_as": "kimi-k3.1-pro-together_max",
+     "approx": false,
+     "run_date": "2026-11-06",
+     "release_date": "2026-10-23",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F8eSYUWwajdBjKiiM9CwnKu.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 42.9,
+     "tested_models": 36
+    },
+    {
+     "benchmark": "mirrorcode",
+     "score": 0.4333,
+     "stderr": 0.1039,
+     "tested_as": "kimi-k3.1-pro-together_max",
+     "approx": false,
+     "run_date": "2026-11-17",
+     "release_date": "2026-10-23",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FS2mVtBattZSe5WZPkXNicA.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 25.9,
+     "tested_models": 28
+    }
+   ],
    "price": {
     "openrouter_id": "moonshotai/kimi-k3.1-pro",
     "input_per_m": 0.2298,
@@ -14416,8 +14461,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.1,
-     "tested_models": 33
+     "pct": 2.9,
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -14431,8 +14476,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 2.9,
-     "tested_models": 36
+     "pct": 2.7,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -14447,7 +14492,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "swe_bench_verified",
@@ -14477,7 +14522,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 32
+     "tested_models": 34
     }
    ],
    "price": null,
@@ -14951,8 +14996,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 18.8,
-     "tested_models": 33
+     "pct": 17.6,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -14966,8 +15011,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.9,
-     "tested_models": 30
+     "pct": 6.5,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -14981,8 +15026,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 20.0,
-     "tested_models": 36
+     "pct": 18.9,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -14996,8 +15041,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.2,
-     "tested_models": 33
+     "pct": 5.9,
+     "tested_models": 35
     },
     {
      "benchmark": "swe_bench_verified",
@@ -15026,8 +15071,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.5,
-     "tested_models": 32
+     "pct": 6.1,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -15041,8 +15086,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.0,
-     "tested_models": 34
+     "pct": 2.9,
+     "tested_models": 36
     }
    ],
    "price": {
@@ -15339,8 +15384,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.2,
-     "tested_models": 33
+     "pct": 5.9,
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -15354,8 +15399,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 11.4,
-     "tested_models": 36
+     "pct": 10.8,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -15370,7 +15415,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     }
    ],
    "price": {
@@ -15584,8 +15629,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.1,
-     "tested_models": 33
+     "pct": 2.9,
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -15599,8 +15644,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 2.9,
-     "tested_models": 36
+     "pct": 2.7,
+     "tested_models": 38
     },
     {
      "benchmark": "chess_puzzles",
@@ -15614,8 +15659,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.0,
-     "tested_models": 34
+     "pct": 2.9,
+     "tested_models": 36
     }
    ],
    "price": {
@@ -15899,53 +15944,7 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [
-    {
-     "benchmark": "gpqa_diamond",
-     "score": 0.7475,
-     "stderr": 0.031,
-     "tested_as": "gpt-5.4-2026-03-05_none",
-     "approx": false,
-     "run_date": "2026-07-15",
-     "release_date": "2026-03-05",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLaBuzZExRqocD4FET6yx26.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 33
-    },
-    {
-     "benchmark": "otis_mock_aime",
-     "score": 0.5778,
-     "stderr": 0.0745,
-     "tested_as": "gpt-5.4-2026-03-05_none",
-     "approx": false,
-     "run_date": "2026-07-15",
-     "release_date": "2026-03-05",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Ffjxs2EWts9GjpuBtFD5BN3.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 36
-    },
-    {
-     "benchmark": "chess_puzzles",
-     "score": 0.03,
-     "stderr": 0.0171,
-     "tested_as": "gpt-5.4-2026-03-05_none",
-     "approx": false,
-     "run_date": "2026-10-13",
-     "release_date": "2026-03-05",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTfUnmjxgDbgUvDAo6JrD9a.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 34
-    }
-   ],
+   "epoch": [],
    "price": {
     "openrouter_id": "openai/gpt-5.4",
     "input_per_m": 2.5,
@@ -16228,7 +16227,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -16243,7 +16242,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "chess_puzzles",
@@ -16258,7 +16257,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 34
+     "tested_models": 36
     }
    ],
    "price": {
@@ -17259,7 +17258,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -17274,7 +17273,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "swe_bench_verified",
@@ -17304,7 +17303,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 34
+     "tested_models": 36
     }
    ],
    "price": null,
@@ -18078,8 +18077,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.2,
-     "tested_models": 33
+     "pct": 5.9,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -18093,8 +18092,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 20.7,
-     "tested_models": 30
+     "pct": 22.6,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -18108,8 +18107,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 2.9,
-     "tested_models": 36
+     "pct": 2.7,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -18124,7 +18123,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -18139,7 +18138,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 32
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -18154,7 +18153,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 34
+     "tested_models": 36
     }
    ],
    "price": null,
@@ -18696,8 +18695,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.2,
-     "tested_models": 33
+     "pct": 5.9,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -18711,8 +18710,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 31.0,
-     "tested_models": 30
+     "pct": 32.3,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -18726,8 +18725,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 8.6,
-     "tested_models": 36
+     "pct": 8.1,
+     "tested_models": 38
     },
     {
      "benchmark": "swe_bench_verified",
@@ -19002,8 +19001,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.2,
-     "tested_models": 33
+     "pct": 5.9,
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -19017,8 +19016,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 2.9,
-     "tested_models": 36
+     "pct": 2.7,
+     "tested_models": 38
     },
     {
      "benchmark": "swe_bench_verified",
@@ -19342,8 +19341,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 68.8,
-     "tested_models": 33
+     "pct": 70.6,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -19357,8 +19356,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 75.9,
-     "tested_models": 30
+     "pct": 77.4,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -19372,8 +19371,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 57.1,
-     "tested_models": 36
+     "pct": 56.8,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -19387,8 +19386,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 90.6,
-     "tested_models": 33
+     "pct": 91.2,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -19402,8 +19401,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 90.3,
-     "tested_models": 32
+     "pct": 90.9,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -19417,8 +19416,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 78.8,
-     "tested_models": 34
+     "pct": 80.0,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -19432,8 +19431,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 56.0,
-     "tested_models": 26
+     "pct": 59.3,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -21183,8 +21182,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 78.1,
-     "tested_models": 33
+     "pct": 79.4,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -21198,8 +21197,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 82.8,
-     "tested_models": 30
+     "pct": 83.9,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -21213,8 +21212,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 57.1,
-     "tested_models": 36
+     "pct": 56.8,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -21228,8 +21227,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 90.6,
-     "tested_models": 33
+     "pct": 91.2,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -21243,8 +21242,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 87.1,
-     "tested_models": 32
+     "pct": 87.9,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -21258,8 +21257,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 81.8,
-     "tested_models": 34
+     "pct": 82.9,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -21273,8 +21272,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 52.0,
-     "tested_models": 26
+     "pct": 55.6,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -22302,83 +22301,7 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [
-    {
-     "benchmark": "gpqa_diamond",
-     "score": 0.8763,
-     "stderr": 0.0188,
-     "tested_as": "gpt-5.1-2025-11-13_high",
-     "approx": false,
-     "run_date": "2025-11-13",
-     "release_date": "2025-11-13",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FCSVtMksEVjBNsGJGjW4GcQ.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.2,
-     "tested_models": 33
-    },
-    {
-     "benchmark": "simpleqa_verified",
-     "score": 0.48,
-     "stderr": 0.0158,
-     "tested_as": "gpt-5.1-2025-11-13_high",
-     "approx": false,
-     "run_date": "2026-08-27",
-     "release_date": "2025-11-13",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FQCLnRy69NBH9ip3VYtQneh.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 24.1,
-     "tested_models": 30
-    },
-    {
-     "benchmark": "otis_mock_aime",
-     "score": 0.8861,
-     "stderr": 0.0405,
-     "tested_as": "gpt-5.1-2025-11-13_high",
-     "approx": false,
-     "run_date": "2025-11-13",
-     "release_date": "2025-11-13",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmYKKTdV27TRJv9FpUg7rkn.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 8.6,
-     "tested_models": 36
-    },
-    {
-     "benchmark": "swe_bench_verified",
-     "score": 0.6798,
-     "stderr": 0.0212,
-     "tested_as": "gpt-5.1-2025-11-13_high",
-     "approx": false,
-     "run_date": "2026-02-18",
-     "release_date": "2025-11-13",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYoHtZpMNdsRE6qdj2K4Ucj.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 2
-    },
-    {
-     "benchmark": "chess_puzzles",
-     "score": 0.42,
-     "stderr": 0.0496,
-     "tested_as": "gpt-5.1-2025-11-13_high",
-     "approx": false,
-     "run_date": "2026-10-13",
-     "release_date": "2025-11-13",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FHKQxqBGokn83tHr5wGJiZX.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 39.4,
-     "tested_models": 34
-    }
-   ],
+   "epoch": [],
    "price": {
     "openrouter_id": "openai/gpt-5.1",
     "input_per_m": 1.25,
@@ -23959,7 +23882,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -23974,7 +23897,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 30
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -23989,7 +23912,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "swe_bench_verified",
@@ -24019,7 +23942,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 34
+     "tested_models": 36
     }
    ],
    "price": {
@@ -24775,8 +24698,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.2,
-     "tested_models": 33
+     "pct": 5.9,
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -24790,8 +24713,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 8.6,
-     "tested_models": 36
+     "pct": 8.1,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -24806,7 +24729,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     }
    ],
    "price": {
@@ -25730,8 +25653,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 9.4,
-     "tested_models": 33
+     "pct": 8.8,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -25745,8 +25668,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 20.7,
-     "tested_models": 30
+     "pct": 22.6,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -25760,8 +25683,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 11.4,
-     "tested_models": 36
+     "pct": 10.8,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -25775,8 +25698,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.1,
-     "tested_models": 33
+     "pct": 2.9,
+     "tested_models": 35
     },
     {
      "benchmark": "swe_bench_verified",
@@ -25806,7 +25729,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 34
+     "tested_models": 36
     }
    ],
    "price": {
@@ -26091,7 +26014,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -26105,8 +26028,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.4,
-     "tested_models": 30
+     "pct": 3.2,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -26120,8 +26043,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 2.9,
-     "tested_models": 36
+     "pct": 2.7,
+     "tested_models": 38
     },
     {
      "benchmark": "chess_puzzles",
@@ -26135,8 +26058,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.0,
-     "tested_models": 34
+     "pct": 2.9,
+     "tested_models": 36
     }
    ],
    "price": {
@@ -26985,7 +26908,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -26999,8 +26922,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 2.9,
-     "tested_models": 36
+     "pct": 2.7,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -27015,7 +26938,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "math_level_5",
@@ -27045,7 +26968,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 32
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -27060,7 +26983,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 34
+     "tested_models": 36
     }
    ],
    "price": {
@@ -27866,8 +27789,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 53.1,
-     "tested_models": 33
+     "pct": 52.9,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -27881,8 +27804,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 27.6,
-     "tested_models": 30
+     "pct": 29.0,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -27896,8 +27819,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 34.3,
-     "tested_models": 36
+     "pct": 32.4,
+     "tested_models": 38
     },
     {
      "benchmark": "chess_puzzles",
@@ -27911,8 +27834,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 12.1,
-     "tested_models": 34
+     "pct": 11.4,
+     "tested_models": 36
     }
    ],
    "price": {
@@ -28999,7 +28922,53 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [],
+   "epoch": [
+    {
+     "benchmark": "gpqa_diamond",
+     "score": 0.7633,
+     "stderr": 0.024,
+     "tested_as": "DeepSeek-R1-0528",
+     "approx": false,
+     "run_date": "2025-05-29",
+     "release_date": "2025-05-28",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLiRiryJsGb3h5UuxX8bmJv.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 0.0,
+     "tested_models": 35
+    },
+    {
+     "benchmark": "otis_mock_aime",
+     "score": 0.6639,
+     "stderr": 0.0491,
+     "tested_as": "DeepSeek-R1-0528",
+     "approx": false,
+     "run_date": "2025-05-29",
+     "release_date": "2025-05-28",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbBV5wCrrZtihrgxEsg9jPD.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 0.0,
+     "tested_models": 38
+    },
+    {
+     "benchmark": "math_level_5",
+     "score": 0.9664,
+     "stderr": 0.0042,
+     "tested_as": "DeepSeek-R1-0528",
+     "approx": false,
+     "run_date": "2025-05-29",
+     "release_date": "2025-05-28",
+     "log_url": null,
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 92.5,
+     "tested_models": 108
+    }
+   ],
    "price": {
     "openrouter_id": "deepseek/deepseek-r1-0528",
     "input_per_m": 0.5,
@@ -29374,8 +29343,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 59.4,
-     "tested_models": 33
+     "pct": 61.8,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -29389,8 +29358,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 41.4,
-     "tested_models": 30
+     "pct": 41.9,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -29404,8 +29373,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 57.1,
-     "tested_models": 36
+     "pct": 56.8,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -29419,8 +29388,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 75.0,
-     "tested_models": 33
+     "pct": 76.5,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -29434,8 +29403,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 71.0,
-     "tested_models": 32
+     "pct": 72.7,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -29449,8 +29418,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 69.7,
-     "tested_models": 34
+     "pct": 71.4,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -29464,8 +29433,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 76.0,
-     "tested_models": 26
+     "pct": 77.8,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -30733,8 +30702,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 18.8,
-     "tested_models": 33
+     "pct": 17.6,
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -30749,7 +30718,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "chess_puzzles",
@@ -30764,7 +30733,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 34
+     "tested_models": 36
     }
    ],
    "price": {
@@ -31361,53 +31330,7 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [
-    {
-     "benchmark": "gpqa_diamond",
-     "score": 0.6667,
-     "stderr": 0.0336,
-     "tested_as": "gpt-5.1-2025-11-13_none",
-     "approx": false,
-     "run_date": "2026-08-07",
-     "release_date": "2025-11-13",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FUT5fVL4EGvSTZBKMTPy9YN.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 33
-    },
-    {
-     "benchmark": "otis_mock_aime",
-     "score": 0.3778,
-     "stderr": 0.0731,
-     "tested_as": "gpt-5.1-2025-11-13_none",
-     "approx": false,
-     "run_date": "2026-08-07",
-     "release_date": "2025-11-13",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FH5NgPXUD57sbusTLp3yKQE.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 36
-    },
-    {
-     "benchmark": "chess_puzzles",
-     "score": 0.06,
-     "stderr": 0.0239,
-     "tested_as": "gpt-5.1-2025-11-13_none",
-     "approx": false,
-     "run_date": "2026-10-13",
-     "release_date": "2025-11-13",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F5HoXvfpXgnMT3mZ2a8ezkC.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 34
-    }
-   ],
+   "epoch": [],
    "price": {
     "openrouter_id": "openai/gpt-5.1",
     "input_per_m": 1.25,
@@ -33440,7 +33363,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -33455,7 +33378,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -33470,7 +33393,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -33485,7 +33408,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 32
+     "tested_models": 34
     }
    ],
    "price": null,
@@ -33801,7 +33724,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -33816,7 +33739,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     }
    ],
    "price": {
@@ -34335,7 +34258,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -34350,7 +34273,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "swe_bench_verified",
@@ -34932,7 +34855,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -34947,7 +34870,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -35806,83 +35729,7 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [
-    {
-     "benchmark": "gpqa_diamond",
-     "score": 0.8819,
-     "stderr": 0.0191,
-     "tested_as": "gpt-5.2-2025-12-11_high",
-     "approx": false,
-     "run_date": "2025-12-11",
-     "release_date": "2025-12-11",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F3Q6osT8EYezayG7yfxkSpr.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 9.4,
-     "tested_models": 33
-    },
-    {
-     "benchmark": "simpleqa_verified",
-     "score": 0.343,
-     "stderr": 0.015,
-     "tested_as": "gpt-5.2-2025-12-11_high",
-     "approx": false,
-     "run_date": "2026-08-27",
-     "release_date": "2025-12-11",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FXp4qkZ32zjDeSYii2eQpnm.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.9,
-     "tested_models": 30
-    },
-    {
-     "benchmark": "otis_mock_aime",
-     "score": 0.9611,
-     "stderr": 0.026,
-     "tested_as": "gpt-5.2-2025-12-11_high",
-     "approx": false,
-     "run_date": "2025-12-11",
-     "release_date": "2025-12-11",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLiUMZyNSM8q93KDubWgYCh.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 20.0,
-     "tested_models": 36
-    },
-    {
-     "benchmark": "swe_bench_verified",
-     "score": 0.7376,
-     "stderr": 0.02,
-     "tested_as": "gpt-5.2-2025-12-11_high",
-     "approx": false,
-     "run_date": "2026-02-12",
-     "release_date": "2025-12-11",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9owdbpnWJ5pkQQC3GWKP5L.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 2
-    },
-    {
-     "benchmark": "chess_puzzles",
-     "score": 0.45,
-     "stderr": 0.05,
-     "tested_as": "gpt-5.2-2025-12-11_high",
-     "approx": false,
-     "run_date": "2026-10-13",
-     "release_date": "2025-12-11",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FY9hzf2ioQTW9ezDvCGzTCu.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 45.5,
-     "tested_models": 34
-    }
-   ],
+   "epoch": [],
    "price": {
     "openrouter_id": "openai/gpt-5.2",
     "input_per_m": 1.75,
@@ -36961,8 +36808,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.1,
-     "tested_models": 33
+     "pct": 2.9,
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -36976,8 +36823,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 2.9,
-     "tested_models": 36
+     "pct": 2.7,
+     "tested_models": 38
     }
    ],
    "price": null,
@@ -37251,8 +37098,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 81.2,
-     "tested_models": 33
+     "pct": 82.4,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -37266,8 +37113,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 62.1,
-     "tested_models": 30
+     "pct": 64.5,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -37281,8 +37128,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 57.1,
-     "tested_models": 36
+     "pct": 56.8,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -37296,8 +37143,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 84.4,
-     "tested_models": 33
+     "pct": 85.3,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -37311,8 +37158,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 77.4,
-     "tested_models": 32
+     "pct": 78.8,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -37326,8 +37173,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 84.8,
-     "tested_models": 34
+     "pct": 85.7,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -37341,8 +37188,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 72.0,
-     "tested_models": 26
+     "pct": 74.1,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -37860,7 +37707,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -37874,8 +37721,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 24.1,
-     "tested_models": 30
+     "pct": 25.8,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -37889,8 +37736,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 2.9,
-     "tested_models": 36
+     "pct": 2.7,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -37905,7 +37752,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "math_level_5",
@@ -38098,53 +37945,7 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [
-    {
-     "benchmark": "gpqa_diamond",
-     "score": 0.7323,
-     "stderr": 0.0315,
-     "tested_as": "gpt-5.2-2025-12-11_none",
-     "approx": false,
-     "run_date": "2026-07-13",
-     "release_date": "2025-12-11",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4sPs53wmM9bvN8JXzsiNCk.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 33
-    },
-    {
-     "benchmark": "otis_mock_aime",
-     "score": 0.6222,
-     "stderr": 0.0731,
-     "tested_as": "gpt-5.2-2025-12-11_none",
-     "approx": false,
-     "run_date": "2026-07-13",
-     "release_date": "2025-12-11",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FUBKiF8QVUmHwqgx4rF7CDA.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 36
-    },
-    {
-     "benchmark": "chess_puzzles",
-     "score": 0.02,
-     "stderr": 0.0141,
-     "tested_as": "gpt-5.2-2025-12-11_none",
-     "approx": false,
-     "run_date": "2026-10-13",
-     "release_date": "2025-12-11",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FMuBMyrNUmTRebT8AA8AY8g.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 34
-    }
-   ],
+   "epoch": [],
    "price": {
     "openrouter_id": "openai/gpt-5.2",
     "input_per_m": 1.75,
@@ -38439,8 +38240,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.1,
-     "tested_models": 33
+     "pct": 2.9,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -38455,7 +38256,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 30
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -38469,8 +38270,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 8.6,
-     "tested_models": 36
+     "pct": 8.1,
+     "tested_models": 38
     },
     {
      "benchmark": "chess_puzzles",
@@ -38484,8 +38285,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.1,
-     "tested_models": 34
+     "pct": 5.7,
+     "tested_models": 36
     }
    ],
    "price": {
@@ -38756,7 +38557,38 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [],
+   "epoch": [
+    {
+     "benchmark": "gpqa_diamond",
+     "score": 0.87,
+     "stderr": 0.02,
+     "tested_as": "grok-4-0709",
+     "approx": false,
+     "run_date": null,
+     "release_date": "2025-07-09",
+     "log_url": null,
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 5.9,
+     "tested_models": 35
+    },
+    {
+     "benchmark": "otis_mock_aime",
+     "score": 0.84,
+     "stderr": 0.05,
+     "tested_as": "grok-4-0709",
+     "approx": false,
+     "run_date": null,
+     "release_date": "2025-07-09",
+     "log_url": null,
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 2.7,
+     "tested_models": 38
+    }
+   ],
    "price": null,
    "history": {
     "text": [
@@ -40289,143 +40121,7 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [
-    {
-     "benchmark": "gpqa_diamond",
-     "score": 0.8617,
-     "stderr": 0.0208,
-     "tested_as": "gpt-5-2025-08-07_high",
-     "approx": false,
-     "run_date": "2025-10-29",
-     "release_date": "2025-08-07",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9nPyNrZxwtoT7eS4DZbQF6.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.2,
-     "tested_models": 33
-    },
-    {
-     "benchmark": "simpleqa_verified",
-     "score": 0.501,
-     "stderr": 0.0158,
-     "tested_as": "gpt-5-2025-08-07_high",
-     "approx": false,
-     "run_date": "2026-08-27",
-     "release_date": "2025-08-07",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgTLurbyKU63i2opsGkJGwh.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 27.6,
-     "tested_models": 30
-    },
-    {
-     "benchmark": "otis_mock_aime",
-     "score": 0.9139,
-     "stderr": 0.0366,
-     "tested_as": "gpt-5-2025-08-07_high",
-     "approx": false,
-     "run_date": "2025-10-29",
-     "release_date": "2025-08-07",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F3D8aaFBLZwQcnWHYKwvnmq.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 11.4,
-     "tested_models": 36
-    },
-    {
-     "benchmark": "frontiermath",
-     "score": 0.5544,
-     "stderr": 0.0295,
-     "tested_as": "gpt-5-2025-08-07_high",
-     "approx": false,
-     "run_date": "2026-06-10",
-     "release_date": "2025-08-07",
-     "log_url": null,
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.2,
-     "tested_models": 33
-    },
-    {
-     "benchmark": "swe_bench_verified",
-     "score": 0.7355,
-     "stderr": 0.0201,
-     "tested_as": "gpt-5-2025-08-07_high",
-     "approx": false,
-     "run_date": "2026-02-06",
-     "release_date": "2025-08-07",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FC85Bnci9xVzq5jmt8zNnbw.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 2
-    },
-    {
-     "benchmark": "math_level_5",
-     "score": 0.9813,
-     "stderr": 0.0032,
-     "tested_as": "gpt-5-2025-08-07_high",
-     "approx": false,
-     "run_date": "2025-10-29",
-     "release_date": "2025-08-07",
-     "log_url": null,
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 100.0,
-     "tested_models": 108
-    },
-    {
-     "benchmark": "frontiermath_tier_4",
-     "score": 0.2195,
-     "stderr": 0.0654,
-     "tested_as": "gpt-5-2025-08-07_high",
-     "approx": false,
-     "run_date": "2026-06-11",
-     "release_date": "2025-08-07",
-     "log_url": null,
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.2,
-     "tested_models": 32
-    },
-    {
-     "benchmark": "chess_puzzles",
-     "score": 0.36,
-     "stderr": 0.0482,
-     "tested_as": "gpt-5-2025-08-07_high",
-     "approx": false,
-     "run_date": "2026-10-13",
-     "release_date": "2025-08-07",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FCxCwksDLsyrgTJ5ievyAoq.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 15.2,
-     "tested_models": 34
-    },
-    {
-     "benchmark": "mirrorcode",
-     "score": 0.0444,
-     "stderr": 0.0344,
-     "tested_as": "gpt-5-2025-08-07_high",
-     "approx": false,
-     "run_date": "2026-10-21",
-     "release_date": "2025-08-07",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTh39ihgvLFnsDGMed7Q55b.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 26
-    }
-   ],
+   "epoch": [],
    "price": {
     "openrouter_id": "openai/gpt-5",
     "input_per_m": 1.25,
@@ -41227,7 +40923,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 100.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -41241,8 +40937,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 96.6,
-     "tested_models": 30
+     "pct": 96.8,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -41256,8 +40952,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 57.1,
-     "tested_models": 36
+     "pct": 56.8,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -41271,8 +40967,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 84.4,
-     "tested_models": 33
+     "pct": 85.3,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -41286,8 +40982,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 90.3,
-     "tested_models": 32
+     "pct": 90.9,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -41301,8 +40997,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 84.8,
-     "tested_models": 34
+     "pct": 85.7,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -41316,8 +41012,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 68.0,
-     "tested_models": 26
+     "pct": 70.4,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -42877,8 +42573,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 59.4,
-     "tested_models": 33
+     "pct": 61.8,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -42892,8 +42588,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 51.7,
-     "tested_models": 30
+     "pct": 51.6,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -42907,8 +42603,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 57.1,
-     "tested_models": 36
+     "pct": 56.8,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -42922,8 +42618,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 65.6,
-     "tested_models": 33
+     "pct": 67.6,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -42937,8 +42633,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 67.7,
-     "tested_models": 32
+     "pct": 69.7,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -42952,8 +42648,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 54.5,
-     "tested_models": 34
+     "pct": 57.1,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -42967,8 +42663,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 32.0,
-     "tested_models": 26
+     "pct": 33.3,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -43266,8 +42962,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 20.0,
-     "tested_models": 36
+     "pct": 18.9,
+     "tested_models": 38
     }
    ],
    "price": {
@@ -43818,8 +43514,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 37.5,
-     "tested_models": 33
+     "pct": 35.3,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -43833,8 +43529,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 37.9,
-     "tested_models": 30
+     "pct": 38.7,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -43848,8 +43544,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 34.3,
-     "tested_models": 36
+     "pct": 32.4,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -43863,8 +43559,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.1,
-     "tested_models": 33
+     "pct": 2.9,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -43879,7 +43575,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 32
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -43893,8 +43589,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 36.4,
-     "tested_models": 34
+     "pct": 34.3,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -43908,8 +43604,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 36.0,
-     "tested_models": 26
+     "pct": 40.7,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -44194,7 +43890,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -44209,7 +43905,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 30
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -44223,8 +43919,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 2.9,
-     "tested_models": 36
+     "pct": 2.7,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -44239,7 +43935,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "chess_puzzles",
@@ -44254,7 +43950,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 34
+     "tested_models": 36
     }
    ],
    "price": {
@@ -44821,7 +44517,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -44836,7 +44532,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -45111,8 +44807,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.1,
-     "tested_models": 33
+     "pct": 2.9,
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -45127,7 +44823,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     }
    ],
    "price": {
@@ -46773,8 +46469,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 9.4,
-     "tested_models": 33
+     "pct": 8.8,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -46788,8 +46484,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 17.2,
-     "tested_models": 30
+     "pct": 16.1,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -46803,8 +46499,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 37.1,
-     "tested_models": 36
+     "pct": 35.1,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -46818,8 +46514,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 46.9,
-     "tested_models": 33
+     "pct": 50.0,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -46833,8 +46529,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 45.2,
-     "tested_models": 32
+     "pct": 45.5,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -46848,8 +46544,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 15.2,
-     "tested_models": 34
+     "pct": 14.3,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -46863,8 +46559,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 4.0,
-     "tested_models": 26
+     "pct": 3.7,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -47752,7 +47448,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -47766,8 +47462,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.4,
-     "tested_models": 30
+     "pct": 3.2,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -47782,7 +47478,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -47797,7 +47493,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "swe_bench_verified",
@@ -47842,7 +47538,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 34
+     "tested_models": 36
     }
    ],
    "price": {
@@ -48658,7 +48354,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -48673,7 +48369,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     }
    ],
    "price": null,
@@ -49006,7 +48702,53 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [],
+   "epoch": [
+    {
+     "benchmark": "gpqa_diamond",
+     "score": 0.6761,
+     "stderr": 0.0268,
+     "tested_as": "DeepSeek-V3-0324",
+     "approx": false,
+     "run_date": "2025-04-01",
+     "release_date": "2025-03-24",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVjfLwKbT6kTprYsMGcz2YT.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 0.0,
+     "tested_models": 35
+    },
+    {
+     "benchmark": "otis_mock_aime",
+     "score": 0.3778,
+     "stderr": 0.0624,
+     "tested_as": "DeepSeek-V3-0324",
+     "approx": false,
+     "run_date": "2025-04-01",
+     "release_date": "2025-03-24",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVpsMexBEhXkPYJBe7v6Fk9.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 0.0,
+     "tested_models": 38
+    },
+    {
+     "benchmark": "math_level_5",
+     "score": 0.7555,
+     "stderr": 0.0086,
+     "tested_as": "DeepSeek-V3-0324",
+     "approx": false,
+     "run_date": "2025-04-01",
+     "release_date": "2025-03-24",
+     "log_url": null,
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 63.6,
+     "tested_models": 108
+    }
+   ],
    "price": null,
    "history": {
     "text": [
@@ -49183,7 +48925,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -49198,7 +48940,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 30
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -49212,8 +48954,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 5.7,
-     "tested_models": 36
+     "pct": 5.4,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -49227,8 +48969,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.1,
-     "tested_models": 33
+     "pct": 2.9,
+     "tested_models": 35
     },
     {
      "benchmark": "math_level_5",
@@ -49258,7 +49000,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 32
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -49272,8 +49014,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.1,
-     "tested_models": 34
+     "pct": 5.7,
+     "tested_models": 36
     }
    ],
    "price": {
@@ -49463,7 +49205,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -49478,7 +49220,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -49672,7 +49414,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -49687,7 +49429,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 30
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -49701,8 +49443,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 8.6,
-     "tested_models": 36
+     "pct": 8.1,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -49716,8 +49458,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.1,
-     "tested_models": 33
+     "pct": 2.9,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -49732,7 +49474,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 32
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -49746,8 +49488,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 15.2,
-     "tested_models": 34
+     "pct": 14.3,
+     "tested_models": 36
     }
    ],
    "price": {
@@ -50863,7 +50605,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "math_level_5",
@@ -51057,7 +50799,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -51072,7 +50814,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "swe_bench_verified",
@@ -52795,7 +52537,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -52810,7 +52552,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -53974,7 +53716,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -53989,7 +53731,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -54198,7 +53940,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -54213,7 +53955,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     }
    ],
    "price": null,
@@ -54379,7 +54121,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -54394,7 +54136,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     }
    ],
    "price": {
@@ -55283,7 +55025,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -55298,7 +55040,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 30
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -55313,7 +55055,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -55328,7 +55070,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "math_level_5",
@@ -55358,7 +55100,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 34
+     "tested_models": 36
     }
    ],
    "price": {
@@ -55793,7 +55535,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -55808,7 +55550,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     }
    ],
    "price": {
@@ -56254,7 +55996,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -56269,7 +56011,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -56899,113 +56641,7 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [
-    {
-     "benchmark": "gpqa_diamond",
-     "score": 0.7702,
-     "stderr": 0.0259,
-     "tested_as": "o3-mini-2025-01-31_high",
-     "approx": false,
-     "run_date": "2025-02-13",
-     "release_date": "2025-01-31",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FMzsTvCEEfEpzn4WvxYdJkX.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 33
-    },
-    {
-     "benchmark": "simpleqa_verified",
-     "score": 0.153,
-     "stderr": 0.0114,
-     "tested_as": "o3-mini-2025-01-31_high",
-     "approx": false,
-     "run_date": "2026-08-31",
-     "release_date": "2025-01-31",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FUCba4H3NNtUiWXMisWnh9g.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 30
-    },
-    {
-     "benchmark": "otis_mock_aime",
-     "score": 0.7694,
-     "stderr": 0.0524,
-     "tested_as": "o3-mini-2025-01-31_high",
-     "approx": false,
-     "run_date": "2025-02-27",
-     "release_date": "2025-01-31",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FMjx6vYbgAb2DHXK8xcupX8.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 2.9,
-     "tested_models": 36
-    },
-    {
-     "benchmark": "frontiermath",
-     "score": 0.186,
-     "stderr": 0.0231,
-     "tested_as": "o3-mini-2025-01-31_high",
-     "approx": false,
-     "run_date": "2026-06-11",
-     "release_date": "2025-01-31",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmRJaJyBY2M2GGdbdMmT6iq.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 33
-    },
-    {
-     "benchmark": "math_level_5",
-     "score": 0.9649,
-     "stderr": 0.0043,
-     "tested_as": "o3-mini-2025-01-31_high",
-     "approx": false,
-     "run_date": "2025-02-13",
-     "release_date": "2025-01-31",
-     "log_url": null,
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 91.6,
-     "tested_models": 108
-    },
-    {
-     "benchmark": "frontiermath_tier_4",
-     "score": 0.0,
-     "stderr": 0.0,
-     "tested_as": "o3-mini-2025-01-31_high",
-     "approx": false,
-     "run_date": "2026-06-11",
-     "release_date": "2025-01-31",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FiR3Ut7aYEtz8dTYQFzq7rG.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 32
-    },
-    {
-     "benchmark": "chess_puzzles",
-     "score": 0.15,
-     "stderr": 0.0359,
-     "tested_as": "o3-mini-2025-01-31_high",
-     "approx": false,
-     "run_date": "2026-10-13",
-     "release_date": "2025-01-31",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F65oGRSHSEY6edS9mqbsCfE.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 34
-    }
-   ],
+   "epoch": [],
    "price": null,
    "history": {
     "text": [
@@ -57332,7 +56968,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -57347,7 +56983,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     }
    ],
    "price": {
@@ -57849,7 +57485,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -57864,7 +57500,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -58702,7 +58338,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -58717,7 +58353,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     }
    ],
    "price": null,
@@ -58883,7 +58519,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -58898,7 +58534,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -59242,7 +58878,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -59257,7 +58893,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 30
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -59271,8 +58907,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 2.9,
-     "tested_models": 36
+     "pct": 2.7,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -59287,7 +58923,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "math_level_5",
@@ -59317,7 +58953,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 32
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -59331,8 +58967,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.0,
-     "tested_models": 34
+     "pct": 2.9,
+     "tested_models": 36
     }
    ],
    "price": {
@@ -60481,7 +60117,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -60496,7 +60132,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     }
    ],
    "price": {
@@ -60697,7 +60333,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -60712,7 +60348,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -61800,7 +61436,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -61815,7 +61451,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -62159,7 +61795,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -62174,7 +61810,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "swe_bench_verified",
@@ -62533,7 +62169,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -62548,7 +62184,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -63418,7 +63054,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -63433,7 +63069,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     }
    ],
    "price": {
@@ -64108,7 +63744,53 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [],
+   "epoch": [
+    {
+     "benchmark": "gpqa_diamond",
+     "score": 0.6698,
+     "stderr": 0.0282,
+     "tested_as": "Llama-4-Maverick-17B-128E-Instruct-FP8",
+     "approx": false,
+     "run_date": "2025-04-08",
+     "release_date": "2025-04-05",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLyHy99ubGCqBhoaksQjkiF.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 0.0,
+     "tested_models": 35
+    },
+    {
+     "benchmark": "otis_mock_aime",
+     "score": 0.2056,
+     "stderr": 0.0495,
+     "tested_as": "Llama-4-Maverick-17B-128E-Instruct-FP8",
+     "approx": false,
+     "run_date": "2025-04-08",
+     "release_date": "2025-04-05",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGJEpPThqUxXJBSbvkuXVnw.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 0.0,
+     "tested_models": 38
+    },
+    {
+     "benchmark": "math_level_5",
+     "score": 0.7302,
+     "stderr": 0.0108,
+     "tested_as": "Llama-4-Maverick-17B-128E-Instruct-FP8",
+     "approx": false,
+     "run_date": "2025-04-08",
+     "release_date": "2025-04-05",
+     "log_url": null,
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 61.7,
+     "tested_models": 108
+    }
+   ],
    "price": null,
    "history": {
     "text": [
@@ -64581,7 +64263,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -64596,7 +64278,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 30
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -64611,7 +64293,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -64626,7 +64308,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "math_level_5",
@@ -64656,7 +64338,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 34
+     "tested_models": 36
     }
    ],
    "price": null,
@@ -64835,7 +64517,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -64850,7 +64532,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 30
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -64865,7 +64547,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -64895,7 +64577,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 34
+     "tested_models": 36
     }
    ],
    "price": {
@@ -65085,7 +64767,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -65100,7 +64782,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -65444,7 +65126,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -65459,7 +65141,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 30
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -65474,7 +65156,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -65489,7 +65171,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "math_level_5",
@@ -65519,7 +65201,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 34
+     "tested_models": 36
     }
    ],
    "price": {
@@ -66003,7 +65685,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -66018,7 +65700,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -66212,7 +65894,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -66227,7 +65909,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -66571,7 +66253,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -66586,7 +66268,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -67103,7 +66785,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -67118,7 +66800,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -67647,7 +67329,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -67662,7 +67344,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -67677,7 +67359,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "math_level_5",
@@ -68158,7 +67840,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -68173,7 +67855,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -69302,7 +68984,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -69317,7 +68999,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 30
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -69332,7 +69014,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -69362,7 +69044,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 34
+     "tested_models": 36
     }
    ],
    "price": null,
@@ -69528,7 +69210,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -69543,7 +69225,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -70072,7 +69754,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -70087,7 +69769,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -71181,7 +70863,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -71196,7 +70878,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -72982,7 +72664,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -72997,7 +72679,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -73478,7 +73160,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -73493,7 +73175,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -73846,7 +73528,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -73861,7 +73543,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -74028,7 +73710,38 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [],
+   "epoch": [
+    {
+     "benchmark": "gpqa_diamond",
+     "score": 0.3573,
+     "stderr": 0.0236,
+     "tested_as": "gpt-4-0314",
+     "approx": false,
+     "run_date": "2025-10-23",
+     "release_date": "2023-03-14",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FFkbLkW5ed8rnZGFJMevDFn.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 0.0,
+     "tested_models": 35
+    },
+    {
+     "benchmark": "otis_mock_aime",
+     "score": 0.0056,
+     "stderr": 0.0039,
+     "tested_as": "gpt-4-0314",
+     "approx": false,
+     "run_date": "2025-10-22",
+     "release_date": "2023-03-14",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FcLTgetxaaTCZoA9vwY4SdL.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 0.0,
+     "tested_models": 38
+    }
+   ],
    "price": null,
    "history": {
     "text": [
@@ -74364,7 +74077,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "math_level_5",
@@ -74708,7 +74421,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -74723,7 +74436,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -75676,7 +75389,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -75691,7 +75404,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -75880,7 +75593,53 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [],
+   "epoch": [
+    {
+     "benchmark": "gpqa_diamond",
+     "score": 0.3065,
+     "stderr": 0.0234,
+     "tested_as": "gpt-4-0613",
+     "approx": false,
+     "run_date": "2025-01-27",
+     "release_date": "2023-06-13",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Ffu7pWqbSC4MUBdwv3GFNa5.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 0.0,
+     "tested_models": 35
+    },
+    {
+     "benchmark": "otis_mock_aime",
+     "score": 0.0111,
+     "stderr": 0.0054,
+     "tested_as": "gpt-4-0613",
+     "approx": false,
+     "run_date": "2025-10-23",
+     "release_date": "2023-06-13",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhGVxg4EhSSJSCdH88m9soq.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 0.0,
+     "tested_models": 38
+    },
+    {
+     "benchmark": "math_level_5",
+     "score": 0.2297,
+     "stderr": 0.0085,
+     "tested_as": "gpt-4-0613",
+     "approx": false,
+     "run_date": "2025-01-27",
+     "release_date": "2023-06-13",
+     "log_url": null,
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 21.5,
+     "tested_models": 108
+    }
+   ],
    "price": null,
    "history": {
     "text": [
@@ -76494,7 +76253,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "math_level_5",
@@ -76825,7 +76584,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     }
    ],
    "price": null,
@@ -78813,7 +78572,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     }
    ],
    "price": null,
@@ -79129,7 +78888,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "math_level_5",
@@ -79454,7 +79213,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "math_level_5",
@@ -79921,7 +79680,68 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [],
+   "epoch": [
+    {
+     "benchmark": "gpqa_diamond",
+     "score": 0.2718,
+     "stderr": 0.0195,
+     "tested_as": "gpt-3.5-turbo-0125",
+     "approx": false,
+     "run_date": "2025-01-27",
+     "release_date": "2024-01-25",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FeZaQhpbhbzbo3sbKGS5Efa.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 0.0,
+     "tested_models": 35
+    },
+    {
+     "benchmark": "otis_mock_aime",
+     "score": 0.0222,
+     "stderr": 0.0222,
+     "tested_as": "gpt-3.5-turbo-0125",
+     "approx": false,
+     "run_date": "2026-08-07",
+     "release_date": "2024-01-25",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7ZVhkukwaRXU2Sx2ttibPF.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 0.0,
+     "tested_models": 38
+    },
+    {
+     "benchmark": "frontiermath",
+     "score": 0.0,
+     "stderr": 0.0,
+     "tested_as": "gpt-3.5-turbo-0125",
+     "approx": false,
+     "run_date": "2026-08-27",
+     "release_date": "2024-01-25",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FFNaBAvmeTiRRFDW63KemZ7.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 0.0,
+     "tested_models": 35
+    },
+    {
+     "benchmark": "math_level_5",
+     "score": 0.1163,
+     "stderr": 0.0055,
+     "tested_as": "gpt-3.5-turbo-0125",
+     "approx": false,
+     "run_date": "2025-01-27",
+     "release_date": "2024-01-25",
+     "log_url": null,
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 9.3,
+     "tested_models": 108
+    }
+   ],
    "price": null,
    "history": {
     "text": [
@@ -81607,7 +81427,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -81622,7 +81442,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -82389,7 +82209,38 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [],
+   "epoch": [
+    {
+     "benchmark": "gpqa_diamond",
+     "score": 0.2803,
+     "stderr": 0.0187,
+     "tested_as": "gpt-3.5-turbo-1106",
+     "approx": false,
+     "run_date": "2025-01-27",
+     "release_date": "2023-11-06",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FenhRcQmfN6RFB2zu7R3Uxr.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 0.0,
+     "tested_models": 35
+    },
+    {
+     "benchmark": "math_level_5",
+     "score": 0.1589,
+     "stderr": 0.007,
+     "tested_as": "gpt-3.5-turbo-1106",
+     "approx": false,
+     "run_date": "2025-01-27",
+     "release_date": "2023-11-06",
+     "log_url": null,
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 15.0,
+     "tested_models": 108
+    }
+   ],
    "price": null,
    "history": {
     "text": [
@@ -85187,7 +85038,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -85202,7 +85053,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     }
    ],
    "price": null,
@@ -89268,8 +89119,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 15.6,
-     "tested_models": 33
+     "pct": 14.7,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -89283,8 +89134,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 72.4,
-     "tested_models": 30
+     "pct": 74.2,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -89298,8 +89149,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 57.1,
-     "tested_models": 36
+     "pct": 56.8,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -89313,8 +89164,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 78.1,
-     "tested_models": 33
+     "pct": 79.4,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -89328,8 +89179,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 74.2,
-     "tested_models": 32
+     "pct": 75.8,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -89343,8 +89194,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 75.8,
-     "tested_models": 34
+     "pct": 77.1,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -89358,8 +89209,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 92.0,
-     "tested_models": 26
+     "pct": 92.6,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -89760,8 +89611,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 53.1,
-     "tested_models": 33
+     "pct": 52.9,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -89775,8 +89626,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 31.0,
-     "tested_models": 30
+     "pct": 32.3,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -89790,8 +89641,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 57.1,
-     "tested_models": 36
+     "pct": 56.8,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -89805,8 +89656,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 43.8,
-     "tested_models": 33
+     "pct": 47.1,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -89820,8 +89671,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 41.9,
-     "tested_models": 32
+     "pct": 42.4,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -89835,8 +89686,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 15.2,
-     "tested_models": 34
+     "pct": 14.3,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -89850,8 +89701,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 28.0,
-     "tested_models": 26
+     "pct": 29.6,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -90354,8 +90205,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 12.5,
-     "tested_models": 33
+     "pct": 11.8,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -90369,8 +90220,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.9,
-     "tested_models": 30
+     "pct": 6.5,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -90384,8 +90235,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 20.0,
-     "tested_models": 36
+     "pct": 18.9,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -90399,8 +90250,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 18.8,
-     "tested_models": 33
+     "pct": 17.6,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -90414,8 +90265,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 29.0,
-     "tested_models": 32
+     "pct": 27.3,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -90429,8 +90280,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 30.3,
-     "tested_models": 34
+     "pct": 28.6,
+     "tested_models": 36
     }
    ],
    "price": {
@@ -90724,7 +90575,98 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [],
+   "epoch": [
+    {
+     "benchmark": "gpqa_diamond",
+     "score": 0.9318,
+     "stderr": 0.0157,
+     "tested_as": "deepseek-v4.1-flash-1017_max",
+     "approx": false,
+     "run_date": "2026-10-19",
+     "release_date": "2026-10-17",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZK85PJtsCSeQJgV8dA4R4G.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 41.2,
+     "tested_models": 35
+    },
+    {
+     "benchmark": "simpleqa_verified",
+     "score": 0.425,
+     "stderr": 0.0156,
+     "tested_as": "deepseek-v4.1-flash-1017_max",
+     "approx": false,
+     "run_date": "2026-10-19",
+     "release_date": "2026-10-17",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FEi4XWaCH5drYUnDRo2MYCW.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 19.4,
+     "tested_models": 32
+    },
+    {
+     "benchmark": "otis_mock_aime",
+     "score": 0.9944,
+     "stderr": 0.0039,
+     "tested_as": "deepseek-v4.1-flash-1017_max",
+     "approx": false,
+     "run_date": "2026-10-19",
+     "release_date": "2026-10-17",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FchayEvHvpt2Wcif7pg64hF.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 48.6,
+     "tested_models": 38
+    },
+    {
+     "benchmark": "frontiermath",
+     "score": 0.7123,
+     "stderr": 0.0269,
+     "tested_as": "deepseek-v4.1-flash-1017_max",
+     "approx": false,
+     "run_date": "2026-10-19",
+     "release_date": "2026-10-17",
+     "log_url": null,
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 29.4,
+     "tested_models": 35
+    },
+    {
+     "benchmark": "frontiermath_tier_4",
+     "score": 0.439,
+     "stderr": 0.0785,
+     "tested_as": "deepseek-v4.1-flash-1017_max",
+     "approx": false,
+     "run_date": "2026-10-19",
+     "release_date": "2026-10-17",
+     "log_url": null,
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 30.3,
+     "tested_models": 34
+    },
+    {
+     "benchmark": "chess_puzzles",
+     "score": 0.46,
+     "stderr": 0.0501,
+     "tested_as": "deepseek-v4.1-flash-1017_max",
+     "approx": false,
+     "run_date": "2026-10-19",
+     "release_date": "2026-10-17",
+     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4sRo7TxavQAsjaEALPZdDy.eval",
+     "source": "epoch",
+     "license": "CC-BY-4.0",
+     "fetched_at": "2026-12-22T04:46:25Z",
+     "pct": 48.6,
+     "tested_models": 36
+    }
+   ],
    "price": {
     "openrouter_id": "deepseek/deepseek-v4.1-flash-1017",
     "input_per_m": 0.098,
@@ -91016,8 +90958,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 34.4,
-     "tested_models": 33
+     "pct": 32.4,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -91032,7 +90974,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 30
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -91047,7 +90989,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 51.4,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -91061,8 +91003,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 50.0,
-     "tested_models": 33
+     "pct": 52.9,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -91076,8 +91018,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 48.4,
-     "tested_models": 32
+     "pct": 48.5,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -91091,8 +91033,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 48.5,
-     "tested_models": 34
+     "pct": 51.4,
+     "tested_models": 36
     }
    ],
    "price": {
@@ -91445,8 +91387,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 48.6,
-     "tested_models": 36
+     "pct": 45.9,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -91460,8 +91402,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 43.8,
-     "tested_models": 33
+     "pct": 44.1,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -91475,8 +91417,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 29.0,
-     "tested_models": 32
+     "pct": 27.3,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -91490,8 +91432,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 15.2,
-     "tested_models": 34
+     "pct": 14.3,
+     "tested_models": 36
     }
    ],
    "price": {
@@ -91881,8 +91823,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 28.1,
-     "tested_models": 33
+     "pct": 26.5,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -91896,8 +91838,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 10.3,
-     "tested_models": 30
+     "pct": 9.7,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -91911,8 +91853,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 20.0,
-     "tested_models": 36
+     "pct": 18.9,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -91926,8 +91868,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 28.1,
-     "tested_models": 33
+     "pct": 26.5,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -91941,8 +91883,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 38.7,
-     "tested_models": 32
+     "pct": 39.4,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -91956,8 +91898,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 33.3,
-     "tested_models": 34
+     "pct": 31.4,
+     "tested_models": 36
     }
    ],
    "price": null,
@@ -93366,8 +93308,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 55.2,
-     "tested_models": 30
+     "pct": 58.1,
+     "tested_models": 32
     },
     {
      "benchmark": "frontiermath",
@@ -93381,8 +93323,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 53.1,
-     "tested_models": 33
+     "pct": 55.9,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -93396,8 +93338,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 51.6,
-     "tested_models": 32
+     "pct": 54.5,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -93411,8 +93353,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 69.7,
-     "tested_models": 34
+     "pct": 71.4,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -93426,8 +93368,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 4.0,
-     "tested_models": 26
+     "pct": 3.7,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -93577,7 +93519,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 26
+     "tested_models": 28
     }
    ],
    "price": {
@@ -93850,8 +93792,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.2,
-     "tested_models": 33
+     "pct": 5.9,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -93865,8 +93807,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.9,
-     "tested_models": 30
+     "pct": 6.5,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -93880,8 +93822,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 14.3,
-     "tested_models": 36
+     "pct": 13.5,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -93895,8 +93837,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.2,
-     "tested_models": 33
+     "pct": 5.9,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -93911,7 +93853,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 32
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -93926,7 +93868,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 34
+     "tested_models": 36
     }
    ],
    "price": {
@@ -94061,83 +94003,7 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [
-    {
-     "benchmark": "gpqa_diamond",
-     "score": 0.899,
-     "stderr": 0.0215,
-     "tested_as": "gpt-5.4-2026-03-05_high",
-     "approx": false,
-     "run_date": "2026-07-15",
-     "release_date": "2026-03-05",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FFbhcT8NnJUntcyNGubJXY6.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 9.4,
-     "tested_models": 33
-    },
-    {
-     "benchmark": "otis_mock_aime",
-     "score": 0.9778,
-     "stderr": 0.0222,
-     "tested_as": "gpt-5.4-2026-03-05_high",
-     "approx": false,
-     "run_date": "2026-07-15",
-     "release_date": "2026-03-05",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDpPahiEawokzgidE3cNZbS.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 34.3,
-     "tested_models": 36
-    },
-    {
-     "benchmark": "swe_bench_verified",
-     "score": 0.7686,
-     "stderr": 0.0192,
-     "tested_as": "gpt-5.4-2026-03-05_high",
-     "approx": false,
-     "run_date": "2026-03-06",
-     "release_date": "2026-03-05",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fi9HTMbAxcwsrTf2w2FuJ6N.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 2
-    },
-    {
-     "benchmark": "chess_puzzles",
-     "score": 0.42,
-     "stderr": 0.0496,
-     "tested_as": "gpt-5.4-2026-03-05_high",
-     "approx": false,
-     "run_date": "2026-10-13",
-     "release_date": "2026-03-05",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FQxrNbLxE4V9iHrUVmVPFHk.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 39.4,
-     "tested_models": 34
-    },
-    {
-     "benchmark": "mirrorcode",
-     "score": 0.1556,
-     "stderr": 0.0771,
-     "tested_as": "gpt-5.4-2026-03-05_high",
-     "approx": false,
-     "run_date": "2026-08-10",
-     "release_date": "2026-03-05",
-     "log_url": null,
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 4.0,
-     "tested_models": 26
-    }
-   ],
+   "epoch": [],
    "price": {
     "openrouter_id": "openai/gpt-5.4",
     "input_per_m": 2.5,
@@ -94405,53 +94271,7 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [
-    {
-     "benchmark": "gpqa_diamond",
-     "score": 0.8889,
-     "stderr": 0.0224,
-     "tested_as": "gpt-5.4-2026-03-05_medium",
-     "approx": false,
-     "run_date": "2026-07-15",
-     "release_date": "2026-03-05",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FManJk43Kf9VuXowNqoDrov.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 9.4,
-     "tested_models": 33
-    },
-    {
-     "benchmark": "otis_mock_aime",
-     "score": 0.9556,
-     "stderr": 0.0311,
-     "tested_as": "gpt-5.4-2026-03-05_medium",
-     "approx": false,
-     "run_date": "2026-07-15",
-     "release_date": "2026-03-05",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FeUJNMJSdLnJWNgRY8D2rYw.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 14.3,
-     "tested_models": 36
-    },
-    {
-     "benchmark": "chess_puzzles",
-     "score": 0.37,
-     "stderr": 0.0485,
-     "tested_as": "gpt-5.4-2026-03-05_medium",
-     "approx": false,
-     "run_date": "2026-10-13",
-     "release_date": "2026-03-05",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYA6uTqem8RwiNreRbaarAz.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 24.2,
-     "tested_models": 34
-    }
-   ],
+   "epoch": [],
    "price": {
     "openrouter_id": "openai/gpt-5.4",
     "input_per_m": 2.5,
@@ -94585,83 +94405,7 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [
-    {
-     "benchmark": "gpqa_diamond",
-     "score": 0.8535,
-     "stderr": 0.0213,
-     "tested_as": "gpt-5-2025-08-07_medium",
-     "approx": false,
-     "run_date": "2025-08-07",
-     "release_date": "2025-08-07",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYQCwJRoGbGAqNCQoaL6cjk.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.1,
-     "tested_models": 33
-    },
-    {
-     "benchmark": "otis_mock_aime",
-     "score": 0.8722,
-     "stderr": 0.0388,
-     "tested_as": "gpt-5-2025-08-07_medium",
-     "approx": false,
-     "run_date": "2025-08-07",
-     "release_date": "2025-08-07",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FctsGxm6WkzCGEqiAbJR3kk.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 8.6,
-     "tested_models": 36
-    },
-    {
-     "benchmark": "swe_bench_verified",
-     "score": 0.7149,
-     "stderr": 0.0205,
-     "tested_as": "gpt-5-2025-08-07_medium",
-     "approx": false,
-     "run_date": "2026-02-05",
-     "release_date": "2025-08-07",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FFCCkMNVHcjLLUDeNFqTGRL.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 0.0,
-     "tested_models": 2
-    },
-    {
-     "benchmark": "math_level_5",
-     "score": 0.9792,
-     "stderr": 0.0034,
-     "tested_as": "gpt-5-2025-08-07_medium",
-     "approx": false,
-     "run_date": "2025-08-20",
-     "release_date": "2025-08-07",
-     "log_url": null,
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 99.1,
-     "tested_models": 108
-    },
-    {
-     "benchmark": "chess_puzzles",
-     "score": 0.32,
-     "stderr": 0.0469,
-     "tested_as": "gpt-5-2025-08-07_medium",
-     "approx": false,
-     "run_date": "2026-10-13",
-     "release_date": "2025-08-07",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4QRM7D5HeCwCvWVZqhJKRS.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 12.1,
-     "tested_models": 34
-    }
-   ],
+   "epoch": [],
    "price": {
     "openrouter_id": "openai/gpt-5",
     "input_per_m": 1.25,
@@ -94795,38 +94539,7 @@
      "fetched_at": "2026-12-22T04:46:23Z"
     }
    },
-   "epoch": [
-    {
-     "benchmark": "gpqa_diamond",
-     "score": 0.8504,
-     "stderr": 0.0213,
-     "tested_as": "gpt-5.1-2025-11-13_medium",
-     "approx": false,
-     "run_date": "2025-11-17",
-     "release_date": "2025-11-13",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FV3YQtSEnQ3TPZEPPgkCKQM.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.1,
-     "tested_models": 33
-    },
-    {
-     "benchmark": "otis_mock_aime",
-     "score": 0.8556,
-     "stderr": 0.0439,
-     "tested_as": "gpt-5.1-2025-11-13_medium",
-     "approx": false,
-     "run_date": "2025-11-17",
-     "release_date": "2025-11-13",
-     "log_url": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fk7inKYrGDT2LFcCiQhGfTP.eval",
-     "source": "epoch",
-     "license": "CC-BY-4.0",
-     "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 2.9,
-     "tested_models": 36
-    }
-   ],
+   "epoch": [],
    "price": {
     "openrouter_id": "openai/gpt-5.1",
     "input_per_m": 1.25,
@@ -96514,7 +96227,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 33
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -96529,7 +96242,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 36
+     "tested_models": 38
     },
     {
      "benchmark": "math_level_5",
@@ -97018,8 +96731,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 75.0,
-     "tested_models": 33
+     "pct": 76.5,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -97033,8 +96746,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 20.7,
-     "tested_models": 30
+     "pct": 22.6,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -97048,8 +96761,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 57.1,
-     "tested_models": 36
+     "pct": 56.8,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -97063,8 +96776,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 62.5,
-     "tested_models": 33
+     "pct": 64.7,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -97078,8 +96791,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 58.1,
-     "tested_models": 32
+     "pct": 60.6,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -97093,8 +96806,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 60.6,
-     "tested_models": 34
+     "pct": 62.9,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -97108,8 +96821,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 96.0,
-     "tested_models": 26
+     "pct": 96.3,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -97280,8 +96993,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 43.8,
-     "tested_models": 33
+     "pct": 41.2,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -97295,8 +97008,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 24.1,
-     "tested_models": 30
+     "pct": 25.8,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -97310,8 +97023,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 48.6,
-     "tested_models": 36
+     "pct": 45.9,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -97325,8 +97038,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 15.6,
-     "tested_models": 33
+     "pct": 14.7,
+     "tested_models": 35
     },
     {
      "benchmark": "frontiermath_tier_4",
@@ -97340,8 +97053,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 16.1,
-     "tested_models": 32
+     "pct": 15.2,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -97355,8 +97068,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 12.1,
-     "tested_models": 34
+     "pct": 11.4,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -97370,8 +97083,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 20.0,
-     "tested_models": 26
+     "pct": 18.5,
+     "tested_models": 28
     }
    ],
    "price": {
@@ -97542,8 +97255,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 18.8,
-     "tested_models": 33
+     "pct": 17.6,
+     "tested_models": 35
     },
     {
      "benchmark": "simpleqa_verified",
@@ -97557,8 +97270,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 34.5,
-     "tested_models": 30
+     "pct": 35.5,
+     "tested_models": 32
     },
     {
      "benchmark": "otis_mock_aime",
@@ -97572,8 +97285,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 14.3,
-     "tested_models": 36
+     "pct": 13.5,
+     "tested_models": 38
     },
     {
      "benchmark": "frontiermath",
@@ -97587,8 +97300,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 12.5,
-     "tested_models": 33
+     "pct": 11.8,
+     "tested_models": 35
     },
     {
      "benchmark": "swe_bench_verified",
@@ -97617,8 +97330,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 19.4,
-     "tested_models": 32
+     "pct": 18.2,
+     "tested_models": 34
     },
     {
      "benchmark": "chess_puzzles",
@@ -97632,8 +97345,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 6.1,
-     "tested_models": 34
+     "pct": 5.7,
+     "tested_models": 36
     },
     {
      "benchmark": "mirrorcode",
@@ -97648,7 +97361,7 @@
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
      "pct": 0.0,
-     "tested_models": 26
+     "tested_models": 28
     }
    ],
    "price": {
@@ -97713,8 +97426,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 3.1,
-     "tested_models": 33
+     "pct": 2.9,
+     "tested_models": 35
     },
     {
      "benchmark": "otis_mock_aime",
@@ -97728,8 +97441,8 @@
      "source": "epoch",
      "license": "CC-BY-4.0",
      "fetched_at": "2026-12-22T04:46:25Z",
-     "pct": 5.7,
-     "tested_models": 36
+     "pct": 5.4,
+     "tested_models": 38
     }
    ],
    "price": {

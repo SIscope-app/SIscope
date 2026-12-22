@@ -14,9 +14,9 @@ import collections
 import datetime as dt
 import re
 
-from epoch_match import accept, pick_latest
+from epoch_match import accept, epoch_parts, pick_latest
 from price_match import match_price
-from common import EFFORTS, assert_no_blocked, base_key, effort_of, now_iso, read_json, slugify, split_name, write_json
+from common import assert_no_blocked, base_key, now_iso, read_json, slugify, split_name, write_json
 
 LADDER = ["none", "minimal", "low", "medium", "high", "xhigh", "max"]
 TEXT_CATS = ["coding", "math", "creative_writing", "instruction_following", "hard_prompts", "multi_turn", "longer_query", "non_english"]
@@ -52,11 +52,8 @@ def gap_change(g1, g0, date):
 
 
 def epoch_key(v):
-    parts = v.rsplit("_", 1)
-    eff = None
-    if len(parts) == 2 and (parts[1].lower() in EFFORTS or re.match(r"^\d+k$", parts[1].lower())):
-        v, eff = parts[0], parts[1].lower()
-    return base_key(v), eff
+    name, eff, _dates = epoch_parts(v)
+    return base_key(name), eff
 
 
 def pct_map(rows, key, cohort=None):

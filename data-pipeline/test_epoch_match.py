@@ -7,7 +7,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 os.environ.setdefault("SISCOPE_RETRY_SLEEP_S", "0")
 
-from epoch_match import accept  # noqa: E402
+from epoch_match import accept, epoch_parts, strip_release_tags  # noqa: E402
+from common import base_key  # noqa: E402
 
 
 class EpochMatchTest(unittest.TestCase):
@@ -30,6 +31,31 @@ class EpochMatchTest(unittest.TestCase):
         ok, why = accept("Plain Model", None, "plain-model_high", True, False)
         self.assertFalse(ok)
         self.assertIn("named effort", why)
+
+    def test_together_host_and_fp8_are_the_same_release(self):
+        name, suf, dates = epoch_parts("kimi-k3.1-pro-together_max")
+        self.assertEqual(base_key(name), base_key("Kimi K3.1 Pro"))
+        self.assertEqual(suf, "max")
+        self.assertEqual(dates, set())
+        name, suf, dates = epoch_parts("Llama-4-Maverick-17B-128E-Instruct-FP8")
+        self.assertEqual(base_key(name), base_key("Llama 4 Maverick 17B 128E Instruct"))
+        self.assertIsNone(suf)
+
+    def test_mmdd_suffix_is_a_snapshot_date_not_part_of_the_key(self):
+        name, suf, dates = epoch_parts("deepseek-v4-pro-0813_max")
+        self.assertEqual(base_key(name), base_key("DeepSeek-V4-Pro"))
+        self.assertEqual(suf, "max")
+        self.assertEqual(dates, {"0813"})
+        kept, dates = strip_release_tags("qwen3-30b-a3b-instruct-2507")
+        self.assertEqual(kept, "qwen3-30b-a3b-instruct-2507")
+        self.assertEqual(dates, set())
+
+    def test_dated_epoch_run_does_not_attach_to_an_undated_arena_sibling(self):
+        ok, why = accept("DeepSeek-V4-Pro", None, "deepseek-v4-pro-0813_none", True, False)
+        self.assertFalse(ok)
+        self.assertIn("dated snapshot", why)
+        ok, why = accept("DeepSeek-V4.1-Flash-20261017 (Max)", "Max", "deepseek-v4.1-flash-1017_max", True, False)
+        self.assertTrue(ok)
 
 
 if __name__ == "__main__":

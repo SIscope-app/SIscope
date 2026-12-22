@@ -75,7 +75,7 @@ export function freshnessNote(checkedAt: string | null | undefined, lastRankChan
     if (checkDay && checkDay > lastRankChange) {
       const since = chicagoShort(lastRankChange);
       const checked = chicagoShort(checkedAt);
-      short = `No rank changes since ${since}; checked ${checked}`;
+      short = `Updated ${checked} · ranks unchanged since ${since}`;
       detail = `${base.detail} Arena ranks last moved ${since}.`;
     }
   }

@@ -1,9 +1,9 @@
 export const SITE = {
   name: "SIscope",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://siscope.app",
-  tagline: "An independent way to choose a model.",
+  tagline: "Choose a model from public votes, written tests, and list prices.",
   description:
-    "Hundreds of AI models. SIscope picks from public votes, written tests, and list prices. The method is published. A missing result is never a zero.",
+    "Compare AI models with a 0–100 SIscope score, Arena Elo, and OpenRouter list prices. The method is published. A missing result is never treated as zero.",
 };
 
 /** Static image written by scripts/build-og.tsx. Pair and model pages have their own file. */

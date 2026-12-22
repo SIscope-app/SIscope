@@ -9,8 +9,8 @@ import { scoreScaleSentence } from "@/lib/score-copy";
 import { SITE, og } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Full ranking",
-  description: "The full list behind the pick. Sort by score, Arena place, price, or context. The method is published.",
+  title: "Leaderboard",
+  description: "Compare AI models by SIscope score, Arena Elo, coding, math, agents, blended price, and context. One row per release by default.",
   alternates: { canonical: "/leaderboard" }, openGraph: og("/leaderboard"),
 };
 
@@ -23,7 +23,7 @@ export default async function Page() {
   const sorted = [...list].sort((a, b) => (b.si ?? -1) - (a.si ?? -1));
   const top = siRanked().slice(0, 10);
   return (
-    <div className="wrap">
+    <div className="wrap wrap-wide">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -52,7 +52,7 @@ export default async function Page() {
         }}
       />
       <div className="page-head">
-        <SectionHeader as="h1" kicker="Ranking" title="The full list behind the pick" sub={<>{scoreScaleSentence(formatScore(top[0]?.si))} Score v{SCORE_VERSION}.</>} />
+        <SectionHeader as="h1" kicker="Leaderboard" title="The models worth considering now" sub={<>{scoreScaleSentence(formatScore(top[0]?.si))} Arena Elo is listed separately. Score v{SCORE_VERSION}.</>} />
       </div>
       <Leaderboard models={sorted.map(slim)} orgs={orgs} />
     </div>

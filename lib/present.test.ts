@@ -30,8 +30,8 @@ const eligibleComp = {
   "arena.text.instruction_following": 70,
 };
 
-test("score v0.3.2 keeps the v0.3.0 weights and coverage gate", () => {
-  assert.equal(SCORE_VERSION, "0.3.2");
+test("score v0.3.3 keeps the v0.3.0 weights and coverage gate", () => {
+  assert.equal(SCORE_VERSION, "0.3.3");
   assert.equal(COVERAGE_GATE, 0.7);
   assert.deepEqual(DEFAULT_WEIGHTS, { coding: 25, agents: 25, reasoning: 20, math: 15, chat: 10, instructions: 5 });
 });
@@ -98,14 +98,14 @@ test("homepage picks are three distinct non-empty settings", () => {
   assert.equal(d.overall.name, "Overall (High)");
   assert.equal(d.open.name, settingLabel(open.base, open.variant));
   assert.equal(d.value.name, settingLabel(value.base, value.variant));
-  assert.equal(d.overall.rankKind, "SIscope score");
-  assert.equal(d.open.rankKind, "SIscope score");
-  assert.equal(d.value.rankKind, "SIscope score");
+  assert.equal(d.overall.rankKind, "SIscope 0–100");
+  assert.equal(d.open.rankKind, "SIscope 0–100");
+  assert.equal(d.value.rankKind, "SIscope 0–100");
   assert.equal(d.value.score, value.si!.toFixed(0));
-  assert.match(d.overall.reason, /Arena text rank is #27/);
-  assert.doesNotMatch(d.overall.reason, /Arena text rank is #1/);
+  assert.match(d.overall.reason, /rank #27/);
+  assert.doesNotMatch(d.overall.reason, /rank #1 of/);
   assert.match(d.value.reason, /SIscope score/);
-  assert.match(d.value.glance, /At or under \$1\/1M/);
+  assert.match(d.value.glance, /At or under \$1\/1M blended/);
   const slugs = [d.overall.slug, d.open.slug, d.value.slug];
   assert.equal(new Set(slugs).size, 3);
   for (const card of [d.overall, d.open, d.value]) {
@@ -124,7 +124,7 @@ test("an empty value card falls back to the next stated cap", () => {
   const d = buildDecisions([overall, pricey, open, value], [overall, pricey, open, value]);
   assert.equal(d.value.slug, value.slug);
   assert.equal(d.value.kicker, "Best value");
-  assert.match(d.value.glance, /At or under \$3\/1M/);
+  assert.match(d.value.glance, /At or under \$3\/1M blended/);
   assert.match(d.value.reason, /Nothing scored 75/);
   assert.equal(new Set([d.overall.slug, d.open.slug, d.value.slug]).size, 3);
   for (const card of [d.overall, d.open, d.value]) assert.ok(card.score);

@@ -7,7 +7,7 @@ import { EPOCH_BENCHMARKS, allModels, ensureData, siRanked, slim } from "@/lib/d
 
 export const metadata: Metadata = {
   title: "Compare models",
-  description: "Set two to four settings side by side. Score, Arena place, written tests, list price, and context. The link keeps the comparison.",
+  description: "Set two to four models side by side. SIscope score, Arena Elo, written tests, blended list price, and context. The link keeps the comparison.",
   alternates: { canonical: "/compare" }, openGraph: og("/compare"),
 };
 
@@ -24,7 +24,7 @@ export default async function Page() {
   return (
     <div className="wrap">
       <div className="page-head">
-        <SectionHeader as="h1" kicker="Compare" title="Compare the settings" sub="Two to four settings, from the same public data. The page opens on the homepage picks. The link keeps your choice." />
+        <SectionHeader as="h1" kicker="Compare" title="Compare models side by side" sub="Two to four models from the same public data. Scores are 0–100. Arena numbers are Elo. The page opens on the homepage picks, and the link keeps your choice." />
       </div>
       <Compare models={list.map(slim)} defaults={defaults} benches={benches} />
     </div>

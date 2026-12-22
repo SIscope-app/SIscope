@@ -60,7 +60,7 @@ export default async function Page() {
         </div>
         {report.gap ? (
           <div className="card" style={{ padding: 18, marginTop: 10 }}>
-            <p className="sub" style={{ marginTop: 0 }}>Arena text vote scores. The gap is the leading closed model minus the leading open model, after each score is rounded.</p>
+            <p className="sub" style={{ marginTop: 0 }}>Arena text Elo. The gap is the leading closed model minus the leading open model, after each rating is rounded.</p>
             <p className="state-title" style={{ margin: "4px 0" }}>{report.gap.now} pts <span style={{ color: "var(--muted)", fontWeight: 550, fontSize: 15 }}>was {report.gap.then} on {fmtDate(report.gap.thenDate)}</span></p>
             <GapChart points={report.gap.series} />
             <p className="state-src">Closed: <Link href="/compare">{report.gap.closedName}</Link> · Open: {report.gap.openName} · {report.gap.source} · {fmtDate(report.gap.date)}</p>
