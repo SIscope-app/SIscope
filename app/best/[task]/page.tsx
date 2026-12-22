@@ -70,7 +70,7 @@ export default async function Page({ params }: PageProps<"/best/[task]">) {
   const w = eligible[0]?.m;
   const bestOpen = eligible.find((x) => x.m.open && x.m !== w)?.m;
   const bestCheap = r.find((x) => x.m.price && x.m.price.blended_per_m <= CHEAP_MAX && x.m !== w)?.m;
-  const disp = (v: number) => (t.scale === "elo" ? Math.round(v).toString() : v.toFixed(0));
+  const disp = (v: number) => (t.scale === "elo" ? `${Math.round(v)} Elo` : v.toFixed(0));
   const vals = top.map((x) => x.v);
   const floor = t.scale === "elo" ? Math.floor((Math.min(...vals) - 30) / 10) * 10 : 50;
   const answer = w ? `${w.name} by ${orgName(w.org)} is the best ${t.label.toLowerCase()} pick right now${bestOpen ? `, and ${bestOpen.name} is the best open option` : ""}.` : "";

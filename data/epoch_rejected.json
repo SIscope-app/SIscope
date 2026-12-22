@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-22T04:46:26Z",
- "count": 258,
+ "built_at": "2026-12-22T05:00:38Z",
+ "count": 284,
  "rows": [
   {
    "model": "Claude 3.5 Sonnet (20240620)",
@@ -483,16 +483,46 @@
    "reason": "different effort"
   },
   {
+   "model": "DeepSeek-R1",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "DeepSeek-R1-0528",
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
+  },
+  {
    "model": "DeepSeek-R1 (0528)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "DeepSeek-R1",
    "reason": "Arena entry is one dated snapshot; Epoch run is undated"
   },
   {
+   "model": "DeepSeek-V3",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "DeepSeek-V3-0324",
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
+  },
+  {
    "model": "DeepSeek-V3 (0324)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "DeepSeek-V3",
    "reason": "Arena entry is one dated snapshot; Epoch run is undated"
+  },
+  {
+   "model": "DeepSeek-V4-Flash",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "deepseek-v4-flash-0731_max",
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
+  },
+  {
+   "model": "DeepSeek-V4-Flash (High)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "deepseek-v4-flash-0731_max",
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
+  },
+  {
+   "model": "DeepSeek-V4-Pro",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "deepseek-v4-pro-0813_max",
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "DeepSeek-V4-Pro",
@@ -505,6 +535,12 @@
    "benchmark": "gpqa_diamond",
    "epoch_version": "deepseek-v4-pro_max",
    "reason": "Epoch ran a named effort; Arena entry has none"
+  },
+  {
+   "model": "DeepSeek-V4-Pro (High, 20260813)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "deepseek-v4-pro-0813_max",
+   "reason": "different effort"
   },
   {
    "model": "DeepSeek-V4-Pro (High, 20260813)",
@@ -529,6 +565,12 @@
    "benchmark": "gpqa_diamond",
    "epoch_version": "deepseek-v4.1-flash_max",
    "reason": "Arena entry is one dated snapshot; Epoch run is undated"
+  },
+  {
+   "model": "DeepSeek-V4.1-Flash-20261214 (Max)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "deepseek-v4.1-flash-1017_max",
+   "reason": "different snapshot date"
   },
   {
    "model": "DeepSeek-V4.1-Flash-20261214 (Max)",
@@ -567,6 +609,30 @@
    "reason": "Epoch ran a named effort; Arena entry has none"
   },
   {
+   "model": "GPT-3.5 Turbo (0125)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "gpt-3.5-turbo-1106",
+   "reason": "different snapshot date"
+  },
+  {
+   "model": "GPT-3.5 Turbo (1106)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "gpt-3.5-turbo-0125",
+   "reason": "different snapshot date"
+  },
+  {
+   "model": "GPT-4 (0314)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "gpt-4-0613",
+   "reason": "different snapshot date"
+  },
+  {
+   "model": "GPT-4 (0613)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "gpt-4-0314",
+   "reason": "different snapshot date"
+  },
+  {
    "model": "GPT-4o (2024-05-13)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-4o-2024-08-06",
@@ -592,39 +658,51 @@
   },
   {
    "model": "GPT-5 (High)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "gpt-5-2025-08-07_high",
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
+  },
+  {
+   "model": "GPT-5 (High)",
    "benchmark": "frontiermath",
    "epoch_version": "gpt-5-2025-08-07_low",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5 (High)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5-2025-08-07_medium",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5 (High)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5-2025-08-07_minimal",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5 (Medium)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5-2025-08-07_high",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5 (Medium)",
    "benchmark": "frontiermath",
    "epoch_version": "gpt-5-2025-08-07_low",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
+  },
+  {
+   "model": "GPT-5 (Medium)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "gpt-5-2025-08-07_medium",
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5 (Medium)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5-2025-08-07_minimal",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5 mini (High)",
@@ -666,103 +744,133 @@
    "model": "GPT-5.1",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.1-2025-11-13_high",
-   "reason": "Epoch ran a named effort; Arena entry has none"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.1",
    "benchmark": "otis_mock_aime",
    "epoch_version": "gpt-5.1-2025-11-13_low",
-   "reason": "Epoch ran a named effort; Arena entry has none"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.1",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.1-2025-11-13_medium",
-   "reason": "Epoch ran a named effort; Arena entry has none"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
+  },
+  {
+   "model": "GPT-5.1",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "gpt-5.1-2025-11-13_none",
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
+  },
+  {
+   "model": "GPT-5.1 (High)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "gpt-5.1-2025-11-13_high",
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.1 (High)",
    "benchmark": "otis_mock_aime",
    "epoch_version": "gpt-5.1-2025-11-13_low",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.1 (High)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.1-2025-11-13_medium",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.1 (High)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.1-2025-11-13_none",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.1 (Medium)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.1-2025-11-13_high",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.1 (Medium)",
    "benchmark": "otis_mock_aime",
    "epoch_version": "gpt-5.1-2025-11-13_low",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
+  },
+  {
+   "model": "GPT-5.1 (Medium)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "gpt-5.1-2025-11-13_medium",
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.1 (Medium)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.1-2025-11-13_none",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.2",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.2-2025-12-11_high",
-   "reason": "Epoch ran a named effort; Arena entry has none"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.2",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.2-2025-12-11_low",
-   "reason": "Epoch ran a named effort; Arena entry has none"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.2",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.2-2025-12-11_medium",
-   "reason": "Epoch ran a named effort; Arena entry has none"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
+  },
+  {
+   "model": "GPT-5.2",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "gpt-5.2-2025-12-11_none",
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.2",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.2-2025-12-11_xhigh",
-   "reason": "Epoch ran a named effort; Arena entry has none"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
+  },
+  {
+   "model": "GPT-5.2 (High)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "gpt-5.2-2025-12-11_high",
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.2 (High)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.2-2025-12-11_low",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.2 (High)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.2-2025-12-11_medium",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.2 (High)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.2-2025-12-11_none",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.2 (High)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.2-2025-12-11_xhigh",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.3-Codex (Codex Harness)",
@@ -774,97 +882,121 @@
    "model": "GPT-5.4",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.4-2026-03-05_high",
-   "reason": "Epoch ran a named effort; Arena entry has none"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.4",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.4-2026-03-05_low",
-   "reason": "Epoch ran a named effort; Arena entry has none"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.4",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.4-2026-03-05_medium",
-   "reason": "Epoch ran a named effort; Arena entry has none"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
+  },
+  {
+   "model": "GPT-5.4",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "gpt-5.4-2026-03-05_none",
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.4",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.4-2026-03-05_xhigh",
-   "reason": "Epoch ran a named effort; Arena entry has none"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
+  },
+  {
+   "model": "GPT-5.4 (High)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "gpt-5.4-2026-03-05_high",
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.4 (High)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.4-2026-03-05_low",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.4 (High)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.4-2026-03-05_medium",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.4 (High)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.4-2026-03-05_none",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.4 (High)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.4-2026-03-05_xhigh",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
+  },
+  {
+   "model": "GPT-5.4 (High, Codex Harness)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "gpt-5.4-2026-03-05_high",
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.4 (High, Codex Harness)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.4-2026-03-05_low",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.4 (High, Codex Harness)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.4-2026-03-05_medium",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.4 (High, Codex Harness)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.4-2026-03-05_none",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.4 (High, Codex Harness)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.4-2026-03-05_xhigh",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.4 (Medium, Codex Harness)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.4-2026-03-05_high",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.4 (Medium, Codex Harness)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.4-2026-03-05_low",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
+  },
+  {
+   "model": "GPT-5.4 (Medium, Codex Harness)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "gpt-5.4-2026-03-05_medium",
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.4 (Medium, Codex Harness)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.4-2026-03-05_none",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.4 (Medium, Codex Harness)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "gpt-5.4-2026-03-05_xhigh",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "GPT-5.4 mini (High)",
@@ -1245,6 +1377,12 @@
    "reason": "different effort"
   },
   {
+   "model": "Grok 2 (2024-08-13)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "grok-2-1212",
+   "reason": "different snapshot date"
+  },
+  {
    "model": "Grok 3 Mini Beta",
    "benchmark": "gpqa_diamond",
    "epoch_version": "grok-3-mini-beta_high",
@@ -1415,7 +1553,19 @@
   {
    "model": "Qwen3.8-Max",
    "benchmark": "gpqa_diamond",
+   "epoch_version": "qwen3.8-max-0902_xhigh",
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
+  },
+  {
+   "model": "Qwen3.8-Max",
+   "benchmark": "gpqa_diamond",
    "epoch_version": "qwen3.8-max_xhigh",
+   "reason": "Epoch ran a named effort; Arena entry has none"
+  },
+  {
+   "model": "Qwen3.8-Max (0902)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "qwen3.8-max-0902_xhigh",
    "reason": "Epoch ran a named effort; Arena entry has none"
   },
   {
@@ -1506,31 +1656,37 @@
    "model": "o3-mini",
    "benchmark": "gpqa_diamond",
    "epoch_version": "o3-mini-2025-01-31_high",
-   "reason": "Epoch ran a named effort; Arena entry has none"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "o3-mini",
    "benchmark": "gpqa_diamond",
    "epoch_version": "o3-mini-2025-01-31_low",
-   "reason": "Epoch ran a named effort; Arena entry has none"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "o3-mini",
    "benchmark": "gpqa_diamond",
    "epoch_version": "o3-mini-2025-01-31_medium",
-   "reason": "Epoch ran a named effort; Arena entry has none"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
+  },
+  {
+   "model": "o3-mini (High)",
+   "benchmark": "gpqa_diamond",
+   "epoch_version": "o3-mini-2025-01-31_high",
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "o3-mini (High)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "o3-mini-2025-01-31_low",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "o3-mini (High)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "o3-mini-2025-01-31_medium",
-   "reason": "different effort"
+   "reason": "Epoch run is a dated snapshot; Arena entry is undated"
   },
   {
    "model": "o4-mini (2025-04-16)",

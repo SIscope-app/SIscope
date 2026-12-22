@@ -119,7 +119,7 @@ test("homepage glances stay short and keep SIscope separate from Arena", () => {
   assert.equal(d.overall.glance, "#1 of 3 · Arena text #27");
   assert.ok(d.overall.glance.length < 48);
   assert.ok(d.open.glance.length < 48);
-  assert.equal(d.value.glance, "At or under $1/1M");
+  assert.equal(d.value.glance, "At or under $1/1M blended");
   assert.ok(d.value.glance.length < 48);
   assert.equal(d.coding?.slug, "coder-max");
   assert.match(d.overall.whyLine, /Highest SIscope score/);

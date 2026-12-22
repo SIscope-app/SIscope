@@ -39,7 +39,7 @@ export default async function Page() {
                       <Avatar org={m.org} size={20} />
                       <span className="n">{m.name}</span>
                       <OpenTag open={m.open} />
-                      <span className="tnum" style={{ color: "var(--muted)" }} title={t.unit}>{t.scale === "elo" ? Math.round(v).toString() : v.toFixed(0)}</span>
+                      <span className="tnum" style={{ color: "var(--muted)" }} title={t.unit}>{t.scale === "elo" ? `${Math.round(v)} Elo` : v.toFixed(0)}</span>
                     </li>
                   ))}
                 </ol>

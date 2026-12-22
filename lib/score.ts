@@ -1,5 +1,5 @@
 /**
- * SIscope score v0.3.2, pure functions shared by server and browser.
+ * SIscope score v0.3.3, pure functions shared by server and browser.
  *
  * Every component is a percentile against one reference cohort (models with an
  * Arena agent result), not against each board's own population. A category
@@ -9,8 +9,8 @@
  * that 25th percentile, and only counts once 70% of the weight is measured.
  */
 
-export const SCORE_VERSION = "0.3.2";
-export const SCORE_DATE = "2026-12-03";
+export const SCORE_VERSION = "0.3.3";
+export const SCORE_DATE = "2026-12-22";
 export const COVERAGE_GATE = 0.7;
 /** Reference-cohort percentile used wherever a measured result is missing. */
 export const MISSING_PERCENTILE = 25;

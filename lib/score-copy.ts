@@ -26,5 +26,5 @@ export function higherThanLine(rank: number | null | undefined, total: number): 
  * 100 is the ceiling of the percentile average, not a score anyone has posted.
  */
 export function scoreScaleSentence(leader: string): string {
-  return `The SIscope score averages how a model ranks on each benchmark against today's leading models. 100 would mean first on every test, which no model achieves; the current leader scores ${leader}.`;
+  return `The SIscope score is a 0–100 composite of how a model ranks on public votes and Epoch tests against today's leading models. 100 would mean first on every test, which no model achieves; the current leader scores ${leader}. Arena Elo is a separate rating and is never mixed into this number.`;
 }

@@ -124,39 +124,39 @@ export function buildDecisions(ranked: Enriched[] = siRanked(), pool: Enriched[]
   const valueCap = valued?.cap ?? null;
   const valueFloor = valued?.floor ?? 0;
 
-  const overallBits = [`SIscope Score ${formatScore(overallM.si)}, a percentile composite, #${overallM.siRank} of ${n} scored models.`];
-  if (overallM.arena.text) overallBits.push(`Arena text rank is #${overallM.arena.text.rank} of ${overallM.arena.text.board_size}, a separate chat-vote board.`);
-  else overallBits.push("This setting has no Arena text rank.");
+  const overallBits = [`SIscope score ${formatScore(overallM.si)} out of 100, ranked #${overallM.siRank} of ${n}.`];
+  if (overallM.arena.text) overallBits.push(`Arena text Elo is ${Math.round(overallM.arena.text.rating ?? 0)}, rank #${overallM.arena.text.rank} of ${overallM.arena.text.board_size}. Elo is a separate human-vote rating.`);
+  else overallBits.push("This setting is not on the Arena text board.");
 
-  const openKicker = opened.role === "best" ? "Best open-weight" : opened.role === "next" ? "Next open-weight" : "Next scored setting";
+  const openKicker = opened.role === "best" ? "Best open weights" : opened.role === "next" ? "Next open weights" : "Next scored model";
   const openReason = opened.role === "fallback"
-    ? `No separate open-weight model cleared the headline rule, so this card is the next scored setting: ${formatScore(openM.si)}.`
+    ? `No other open-weight model cleared the headline rule, so this card shows the next scored model at ${formatScore(openM.si)}.`
     : opened.role === "next"
-      ? `The overall card is already the best open-weight score, so this is the next open-weight setting: ${formatScore(openM.si)}.`
-      : `Highest open-weight SIscope Score: ${formatScore(openM.si)}.`;
+      ? `The overall pick is already open-weight, so this is the next open-weight model at ${formatScore(openM.si)}.`
+      : `Highest open-weight SIscope score: ${formatScore(openM.si)}.`;
 
   const primary = valueCap === CHEAP_MAX && valueFloor === VALUE_MIN_SI;
-  const capLabel = valueCap == null ? "Lowest list price" : `At or under $${capText(valueCap)}/1M`;
+  const capLabel = valueCap == null ? "Lowest list price" : `At or under $${capText(valueCap)}/1M blended`;
   const valueReason = primary
-    ? `Highest SIscope score (${valueM.si!.toFixed(0)}) listed at or under $${CHEAP_MAX} per 1M with a score of at least ${VALUE_MIN_SI}.`
-    : `Nothing scored ${VALUE_MIN_SI} or higher is listed at $${CHEAP_MAX} or less per 1M, so this card uses ${valueCap == null ? "the lowest list price among scored models" : `a cap of $${capText(valueCap)} per 1M`}${valueFloor ? ` and a score of at least ${valueFloor}` : ""}.`;
-  const priceBit = valueM.price ? ` Listed at ${fmtPrice(valueM.price.blended_per_m)} per 1M.` : "";
+    ? `Highest SIscope score (${valueM.si!.toFixed(0)}) listed at or under $${CHEAP_MAX} blended per 1M, with a score of at least ${VALUE_MIN_SI}.`
+    : `Nothing scored ${VALUE_MIN_SI} or higher is listed at $${CHEAP_MAX} or less blended per 1M, so this card uses ${valueCap == null ? "the lowest list price among scored models" : `a cap of $${capText(valueCap)} blended per 1M`}${valueFloor ? ` and a score of at least ${valueFloor}` : ""}.`;
+  const priceBit = valueM.price ? ` Listed at ${fmtPrice(valueM.price.blended_per_m)} blended per 1M (${fmtPrice(valueM.price.input_per_m)} in / ${fmtPrice(valueM.price.output_per_m)} out).` : "";
 
   const codingM = pickCoding(list) ?? pickCoding(ranked);
   const codingReason = codingM
-    ? `Highest coding score: ${formatScore(codingM.cats.coding)}. That score is Arena WebDev, Arena coding prompts, and Epoch SWE-bench Verified. It is not the overall SIscope score.`
+    ? `Highest coding score: ${formatScore(codingM.cats.coding)} out of 100. That score combines Arena WebDev, Arena coding prompts, and Epoch SWE-bench Verified. It is not the overall SIscope score.`
     : "";
   const compareSlugs = compareDefaultSlugs([overallM.slug, openM.slug, valueM.slug]);
   return {
-    overall: cardBase("overall", overallM, "Best overall", "SIscope score", formatScore(overallM.si), "", "Highest SIscope score in this snapshot.", overallGlance(overallM, n), overallBits.join(" "), gapLimit(overallM), overallM.arena.text ? `Arena text through ${fmtDate(overallM.arena.text.date, { year: false })}` : ""),
+    overall: cardBase("overall", overallM, "Best overall", "SIscope 0–100", formatScore(overallM.si), "", "Highest SIscope score in this snapshot.", overallGlance(overallM, n), overallBits.join(" "), gapLimit(overallM), overallM.arena.text ? `Arena text through ${fmtDate(overallM.arena.text.date, { year: false })}` : ""),
     value: cardBase(
       "value",
       valueM,
       "Best value",
-      "SIscope score",
+      "SIscope 0–100",
       formatScore(valueM.si),
       "",
-      valueCap == null ? "Lowest listed price among scored models." : `Highest score at or under $${capText(valueCap)} per 1M.`,
+      valueCap == null ? "Lowest listed price among scored models." : `Best score at or under $${capText(valueCap)} blended per 1M.`,
       capLabel,
       `${valueReason}${priceBit}`,
       gapLimit(valueM),
@@ -166,17 +166,17 @@ export function buildDecisions(ranked: Enriched[] = siRanked(), pool: Enriched[]
       "open",
       openM,
       openKicker,
-      "SIscope score",
+      "SIscope 0–100",
       formatScore(openM.si),
       "",
-      opened.role === "best" ? "Highest open-weight SIscope score." : opened.role === "next" ? "Next open-weight score. The overall pick is already open." : "Next scored setting. No separate open-weight model cleared the rule.",
-      opened.role === "fallback" ? `Next score · #${openM.siRank}` : `Open-weight · #${openM.siRank}`,
+      opened.role === "best" ? "Strongest open-weight model on the SIscope score." : opened.role === "next" ? "Next open-weight score. The overall pick is already open." : "Next scored setting. No separate open-weight model cleared the rule.",
+      opened.role === "fallback" ? `Next score · #${openM.siRank}` : `Open weights · #${openM.siRank}`,
       openReason,
       gapLimit(openM),
       openM.arena.text ? `Arena text through ${fmtDate(openM.arena.text.date, { year: false })}` : "",
     ),
     coding: codingM
-      ? cardBase("coding", codingM, "Best for coding", "Coding score", formatScore(codingM.cats.coding), "", "Highest coding score. Separate from the overall score.", codingM.si == null ? "No overall score" : `Overall score ${formatScore(codingM.si)}`, codingReason, gapLimit(codingM), codingM.arena.webdev ? `Arena WebDev through ${fmtDate(codingM.arena.webdev.date, { year: false })}` : "")
+      ? cardBase("coding", codingM, "Best for coding", "Coding 0–100", formatScore(codingM.cats.coding), "", "Highest coding score, separate from the overall ranking.", codingM.si == null ? "No overall score" : `Overall score ${formatScore(codingM.si)}`, codingReason, gapLimit(codingM), codingM.arena.webdev ? `Arena WebDev through ${fmtDate(codingM.arena.webdev.date, { year: false })}` : "")
       : null,
     compareSlugs,
     compareHref: `/compare?m=${compareSlugs.join(",")}`,

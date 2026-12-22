@@ -1,6 +1,8 @@
 /**
- * Same-base variants may lend a measured component the sibling does not have.
- * A different base never qualifies. The variant's own measured value always wins.
+ * Same-base variants may lend a missing Epoch result from the nearest effort.
+ * Arena rows stay on the setting Arena published: a Max text rating is not
+ * copied onto Medium. A different base never qualifies. The variant's own
+ * measured value always wins.
  */
 import { CATEGORIES, type CategoryId, type Components } from "./score";
 
@@ -52,6 +54,7 @@ export function borrowMissing(rows: FamilyRow[]): Map<string, BorrowedComponent[
     const borrowed: BorrowedComponent[] = [];
     const keys = new Set(siblings.flatMap((s) => Object.keys(s.comp)));
     for (const id of [...keys].sort()) {
+      if (!id.startsWith("epoch.")) continue;
       if (typeof row.comp[id] === "number") continue;
       const donors = siblings.filter((s) => typeof s.comp[id] === "number");
       const donor = nearest(row, donors);

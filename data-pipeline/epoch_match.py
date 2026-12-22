@@ -16,6 +16,11 @@ from __future__ import annotations
 import re
 
 EFF = ["none", "minimal", "low", "medium", "high", "xhigh", "max"]
+# Hosting and quantization tags are not a different model. Together and Fireworks
+# are where Epoch often ran an open-weight release; FP8/GGUF are the same weights.
+_HOST = re.compile(r"[-_](together|fireworks)$", re.I)
+_QUANT = re.compile(r"[-_](fp8|bf16|fp16|gguf)$", re.I)
+_MMDD = re.compile(r"[-_](\d{4})$")
 
 
 def arena_dates(name: str) -> set[str]:
@@ -29,15 +34,51 @@ def arena_dates(name: str) -> set[str]:
     return out
 
 
+def _mmdd(token: str) -> str | None:
+    if len(token) != 4 or not token.isdigit():
+        return None
+    month, day = int(token[:2]), int(token[2:])
+    if 1 <= month <= 12 and 1 <= day <= 31:
+        return token
+    return None
+
+
+def strip_release_tags(name: str) -> tuple[str, set[str]]:
+    """Drop hosting and quantization tags. A trailing MMDD is a snapshot date, not part of the model key.
+
+    YYMM stamps such as 2507 stay in the name: month 25 is not a calendar date.
+    """
+    v = name.split("/")[-1]
+    dates: set[str] = set()
+    changed = True
+    while changed:
+        changed = False
+        for rx in (_HOST, _QUANT):
+            m = rx.search(v)
+            if m:
+                v = v[: m.start()]
+                changed = True
+                break
+        else:
+            m = _MMDD.search(v)
+            if m and _mmdd(m.group(1)):
+                dates.add(m.group(1))
+                v = v[: m.start()]
+                changed = True
+    return v, dates
+
+
 def epoch_parts(version: str):
-    """(name_without_suffix, suffix_lower_or_None, dates as YYYYMMDD set)."""
+    """(name_without_suffix, suffix_lower_or_None, dates as YYYYMMDD or MMDD)."""
     v = version.split("/")[-1]
     suf = None
     if "_" in v:
         head, tail = v.rsplit("_", 1)
         if tail.lower() in EFF or re.fullmatch(r"\d+k", tail.lower()):
             v, suf = head, tail.lower()
+    v, tag_dates = strip_release_tags(v)
     dates = {f"{y}{m}{d}" for y, m, d in re.findall(r"(20\d{2})-?(\d{2})-?(\d{2})", v)}
+    dates |= tag_dates
     return v, suf, dates
 
 
@@ -46,7 +87,11 @@ def dates_agree(a: set[str], e: set[str]) -> bool:
         return True
     for x in a:
         for y in e:
-            if x == y or (len(x) == 4 and y[4:] == x):
+            if x == y:
+                return True
+            if len(x) == 4 and len(y) == 8 and y[4:] == x:
+                return True
+            if len(y) == 4 and len(x) == 8 and x[4:] == y:
                 return True
     return False
 
@@ -88,6 +133,8 @@ def accept(arena_name: str, variant: str | None, version: str, dated_siblings: b
         return False, "different snapshot date"
     if adates and not edates and dated_siblings:
         return False, "Arena entry is one dated snapshot; Epoch run is undated"
+    if edates and not adates and dated_siblings:
+        return False, "Epoch run is a dated snapshot; Arena entry is undated"
     if think is not None and not bud:
         return False, "thinking on/off not stated by Epoch"
     if bud or (suf and suf.endswith("k")):

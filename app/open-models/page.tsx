@@ -33,7 +33,7 @@ export default async function Page() {
   const jobs = LIVE_TASKS.map((t) => {
     const rows = taskRanking(t).filter((x) => x.m.open);
     const lead = rows.find((x) => headlineEligible(x.m.comp)) ?? rows[0];
-    return { task: t, lead, value: lead ? (t.scale === "elo" ? Math.round(lead.v).toString() : lead.v.toFixed(0)) : null };
+    return { task: t, lead, value: lead ? (t.scale === "elo" ? `${Math.round(lead.v)} Elo` : lead.v.toFixed(0)) : null };
   });
   const best = jobs.find((j) => j.task.slug === "open")?.lead?.m ?? ranked.find((m) => m.si != null) ?? null;
   const faqs = [

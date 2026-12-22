@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { fmtPrice } from "@/lib/format";
-import { orgName } from "@/lib/orgs";
+import { orgColor, orgName } from "@/lib/orgs";
 
 /** Two decimal places so the server attribute and the hydrated number stringify the same. */
 function px(v: number): number {
@@ -34,7 +34,8 @@ export function Scatter({ pts, filter, yLabel = "SIscope score" }: { pts: Scatte
   const ymin = Math.floor((Math.min(...yv) - 2) / 5) * 5,
     ymax = 100;
   const ly = (v: number) => px(m.t + (1 - (v - ymin) / (ymax - ymin)) * (H - m.t - m.b));
-  const sorted = [...pts].sort((a, b) => a.x - b.x);
+  const show = (p: ScatterPt) => filter === "all" || (filter === "open" ? p.open : !p.open);
+  const sorted = [...pts].filter(show).sort((a, b) => a.x - b.x);
   const fr: ScatterPt[] = [];
   let best = -1;
   for (const p of sorted)
@@ -42,12 +43,12 @@ export function Scatter({ pts, filter, yLabel = "SIscope score" }: { pts: Scatte
       best = p.y;
       fr.push(p);
     }
-  const show = (p: ScatterPt) => filter === "all" || (filter === "open" ? p.open : !p.open);
   const allTicks = [0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10, 20, 50];
   const ticks = allTicks.filter((t) => t >= xmin && t <= xmax).filter((_, i) => !narrow || i % 2 === 0);
   const yt: number[] = [];
   for (let v = ymin; v <= ymax; v += narrow ? 10 : 5) yt.push(v);
-  const cands = [fr[fr.length - 1], pts.filter((p) => p.open).sort((a, b) => b.y - a.y)[0], fr[0], ...(narrow ? [] : [fr[Math.floor(fr.length / 2)]])].filter(Boolean) as ScatterPt[];
+  const visible = pts.filter(show);
+  const cands = [fr[fr.length - 1], visible.filter((p) => p.open).sort((a, b) => b.y - a.y)[0], fr[0], ...(narrow ? [] : [fr[Math.floor(fr.length / 2)]])].filter(Boolean) as ScatterPt[];
   const placed: { x: number; y: number }[] = [];
   const labelSet = new Set<string>();
   for (const p of cands) {
@@ -87,7 +88,7 @@ export function Scatter({ pts, filter, yLabel = "SIscope score" }: { pts: Scatte
             r = on ? 7.5 : 6;
           const side = px(r * 1.6);
           const inset = px(r * 0.8);
-          const c = p.open ? "var(--c-open)" : "var(--c-closed)";
+          const c = orgColor(p.org);
           return (
             <g
               key={p.slug}
@@ -106,7 +107,7 @@ export function Scatter({ pts, filter, yLabel = "SIscope score" }: { pts: Scatte
           );
         })}
         {pts
-          .filter((p) => labelSet.has(p.slug))
+          .filter((p) => show(p) && labelSet.has(p.slug))
           .map((p) => {
             const x = lx(p.x),
               y = ly(p.y);
@@ -126,10 +127,12 @@ export function Scatter({ pts, filter, yLabel = "SIscope score" }: { pts: Scatte
             {orgName(tip.p.org)} · {tip.p.open ? "Open weights" : "Closed"}
           </span>
           <br />
-          {yLabel} <b>{tip.p.y.toFixed(0)}</b>
+          {yLabel} <b>{tip.p.y.toFixed(0)}</b> / 100
+          <br />
+          {fmtPrice(tip.p.x)} blended / 1M
           <br />
           {fmtPrice(tip.p.xin)} in · {fmtPrice(tip.p.xout)} out per 1M tokens
-          <div style={{ color: "var(--faint)", fontSize: 12, marginTop: 4 }}>Price: OpenRouter list price</div>
+          <div style={{ color: "var(--faint)", fontSize: 12, marginTop: 4 }}>OpenRouter list price, 3 input : 1 output</div>
         </div>
       )}
     </div>

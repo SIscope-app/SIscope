@@ -185,7 +185,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
               <div className="card stat" role="listitem">
                 <div className="k">Arena text rank</div>
                 <div className="v">{a ? `#${textMargin && textMargin.to !== textMargin.from ? `${textMargin.from}–${textMargin.to}` : a.rank}` : <span className="nodata" style={{ fontSize: 17 }}>Not on board</span>}</div>
-                <div className="d">{a ? `of ${a.board_size}${textMargin?.tied ? " · tied within margin" : ""} · vote score ${Math.round(a.rating!)}` : "Not on this board. That is not a zero."}</div>
+                <div className="d">{a ? `of ${a.board_size}${textMargin?.tied ? " · tied within margin" : ""} · ${Math.round(a.rating!)} Elo` : "Not on this board. That is not a zero."}</div>
               </div>
             );
           })()}
@@ -202,13 +202,13 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
               <div className="card stat" role="listitem">
                 <div className="k">Arena WebDev rank</div>
                 <div className="v">{a ? `#${a.rank}` : <span className="nodata" style={{ fontSize: 17 }}>Not on board</span>}</div>
-                <div className="d">{a ? `of ${a.board_size} · vote score ${Math.round(a.rating!)}` : "Not on this board. That is not a zero."}</div>
+                <div className="d">{a ? `of ${a.board_size} · ${Math.round(a.rating!)} Elo` : "Not on this board. That is not a zero."}</div>
               </div>
             );
           })()}
           <div className="card stat" role="listitem">
             <div className="k">Weights</div>
-            <div className="v" style={{ color: m.open ? "var(--open-ink)" : undefined }}>{weightClassLabel(weightClass(m.open, m.model_license))}</div>
+            <div className="v" style={{ color: m.open ? "var(--open-ink)" : undefined, whiteSpace: "nowrap" }}>{weightClassLabel(weightClass(m.open, m.model_license))}</div>
             <div className="d">{(() => { const line = commercialLine(m.open, m.model_license, m.org); const named = m.model_license && m.model_license !== "-" && m.model_license !== "Other" ? `${m.model_license}. ` : ""; return <>{named}{line.href ? <a href={line.href} rel="noopener">{line.text}</a> : line.text}</>; })()}</div>
           </div>
           <div className="card stat" role="listitem">
@@ -432,7 +432,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
               <tr>
                 <th>Arena</th>
                 <th>Rank</th>
-                <th>Score</th>
+                <th>Elo / agent score</th>
                 <th>Range (95%)</th>
                 <th>Votes</th>
                 <th>Updated</th>
@@ -450,7 +450,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
                     {a ? (
                       <>
                         <td className="tnum">#{a.rank} of {a.board_size}</td>
-                        <td className="tnum">{b.k === "agent" ? `${((a.score ?? 0) * 100).toFixed(1)}%` : Math.round(a.rating!)}</td>
+                        <td className="tnum">{b.k === "agent" ? `${((a.score ?? 0) * 100).toFixed(1)}%` : `${Math.round(a.rating!)} Elo`}</td>
                         <td className="tnum" style={{ color: "var(--muted)" }}>{b.k === "agent" ? `${(a.lo * 100).toFixed(1)}–${(a.hi * 100).toFixed(1)}%` : `${Math.round(a.lo)}–${Math.round(a.hi)}`}</td>
                         <td className="tnum" style={{ color: "var(--muted)" }}>{fmtInt(a.votes ?? a.sessions)}</td>
                         <td style={{ color: "var(--muted)" }}>{fmtDate(a.date)}</td>

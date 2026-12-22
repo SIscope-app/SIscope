@@ -44,7 +44,7 @@ export function weightClass(open: boolean, license: string | null | undefined): 
 }
 
 export function weightClassLabel(state: WeightClass): string {
-  if (state === "closed") return "Closed-weight";
+  if (state === "closed") return "Closed weights";
   if (state === "open-weight") return "Open-weight";
   if (state === "open-source") return "Open-source";
   return "Unknown";

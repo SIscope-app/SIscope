@@ -64,7 +64,7 @@ test("the header date is the Chicago success day, and sources stay attributed", 
   assert.match(header, /dateTime=\{updatedAt\}/);
   assert.match(layout, /freshnessNote\(PUBLISH\.last_success_at/);
   const quiet = freshnessNote("2026-11-15T12:38:47Z", "2026-11-11");
-  assert.equal(quiet.short, "No rank changes since Nov 11; checked Nov 15");
+  assert.equal(quiet.short, "Updated Nov 15 · ranks unchanged since Nov 11");
   assert.equal(freshnessNote("2026-11-11T18:00:00Z", "2026-11-11").short, "Updated Nov 11");
   assert.doesNotMatch(layout, /<Freshness/);
   assert.match(footer, /id="sources"/);
