@@ -53,5 +53,12 @@ set -e
 [ -z "$(git -C "$repo" diff --cached --name-only)" ] || fail "refused commit left files staged"
 
 grep -q 'check-snapshot.mjs' "$ROOT/scripts/data-refresh.sh" || fail "refresh must sanity-check the snapshot before deploy"
+grep -q 'https://www.siscope.app' "$ROOT/scripts/data-refresh.sh" || fail "live checks must cover www as well as the apex"
+grep -q 's-maxage=31536000' "$ROOT/scripts/data-refresh.sh" || fail "live checks must reject a year-long HTML cache"
+grep -q 'last_success_at' "$ROOT/scripts/data-refresh.sh" || fail "live checks must confirm the public API success time"
+grep -q 'immutable' "$ROOT/scripts/data-refresh.sh" || fail "live checks must confirm hashed assets stay immutable"
+grep -q 'Every source failed' "$ROOT/data-pipeline/run_all.sh" || fail "a refresh where every source failed must stop"
+grep -q 'custom-worker.ts' "$ROOT/wrangler.jsonc" || fail "the worker entry must rewrite OpenNext HTML cache headers"
+grep -q '/_next/static' "$ROOT/public/_headers" || fail "hashed static assets need an immutable Cache-Control rule"
 
 echo "data-refresh guards passed"

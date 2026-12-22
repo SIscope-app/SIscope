@@ -17,4 +17,11 @@ if [ "${#failed[@]}" -gt 0 ]; then
   echo "These sources kept their last good snapshot: ${failed[*]}"
 fi
 
+# A partial miss still ships the sources that updated. If every source failed,
+# the files on disk are yesterday's snapshot and must not be treated as a new refresh.
+if [ "${#failed[@]}" -eq 4 ]; then
+  echo "Every source failed or came back empty. The last good snapshot was kept. Stopping before rebuild."
+  exit 1
+fi
+
 python3 "$SITE_ROOT/data-pipeline/build.py"

@@ -179,31 +179,108 @@ deploy_worker() {
   return 1
 }
 
-# HTTP 200 on the public pages. The success time is the header "Updated {Chicago date}"
-# linking to #sources. It is not a full-width banner, and this check does not scrape that text.
+header_value() {
+  local headers="$1" name="$2"
+  printf '%s\n' "$headers" | awk -v n="$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]')" '
+    BEGIN { IGNORECASE=1 }
+    tolower($0) ~ "^" n ":" {
+      sub(/^[^:]+:[[:space:]]*/, "")
+      sub(/\r$/, "")
+      print
+      exit
+    }
+  '
+}
+
+# HTTP 200 on the public pages, including the uncached URL a visitor actually opens.
+# Cache-busting query strings hid stale HTML after earlier deploys, so the checks
+# also require a short Cache-Control on HTML and a matching API success time.
 verify_live() {
-  local bust="$1" fail=0 p attempt code url
-  for p in "${LIVE_PATHS[@]}"; do
-    code=""
-    for attempt in 1 2 3; do
-      url="https://siscope.app${p}?r=${bust}-${attempt}"
-      code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "$url" || true)"
-      [ -n "$code" ] || code="000"
-      if [ "$code" = "200" ]; then
+  local bust="$1" fail=0 p attempt code url headers cc host
+  local hosts=(https://siscope.app https://www.siscope.app)
+  for host in "${hosts[@]}"; do
+    for p in "${LIVE_PATHS[@]}"; do
+      code=""
+      headers=""
+      for attempt in 1 2 3; do
+        url="${host}${p}"
+        headers="$(curl -sS -D - -o /dev/null --max-time 30 "$url" || true)"
+        code="$(printf '%s\n' "$headers" | awk 'BEGIN{c="000"} /^HTTP\//{c=$2} END{print c}')"
+        [ -n "$code" ] || code="000"
+        if [ "$code" = "200" ]; then
+          break
+        fi
+        if is_transient_status "$code" && [ "$attempt" -lt 3 ]; then
+          echo "  ${code}  ${host}${p} (attempt ${attempt}/3, retrying)"
+          sleep $((attempt * 5))
+          continue
+        fi
         break
-      fi
-      if is_transient_status "$code" && [ "$attempt" -lt 3 ]; then
-        echo "  ${code}  ${p} (attempt ${attempt}/3, retrying)"
-        sleep $((attempt * 5))
+      done
+      echo "  ${code}  ${host}${p}"
+      if [ "$code" != "200" ]; then
+        fail=1
         continue
       fi
-      break
+      cc="$(header_value "$headers" "cache-control")"
+      case "$p" in
+        /api/*|/data/*)
+          if printf '%s' "$cc" | grep -Eq 's-maxage=31536000|stale-while-revalidate=2592000'; then
+            echo "  cache  ${host}${p} still allows a long edge cache: ${cc}"
+            fail=1
+          fi
+          ;;
+        /feed.xml|/og/*|/robots.txt|/sitemap.xml)
+          ;;
+        *)
+          if printf '%s' "$cc" | grep -Eq 's-maxage=31536000|stale-while-revalidate=2592000'; then
+            echo "  cache  ${host}${p} still allows a long edge cache: ${cc}"
+            fail=1
+          fi
+          if ! printf '%s' "$cc" | grep -Eq 'max-age=0'; then
+            echo "  cache  ${host}${p} is missing max-age=0: ${cc}"
+            fail=1
+          fi
+          ;;
+      esac
     done
-    echo "  ${code}  ${p}"
-    if [ "$code" != "200" ]; then
-      fail=1
-    fi
   done
+
+  local expected got api
+  expected="$(python3 -c 'import json; print(json.load(open("data/publish.json"))["last_success_at"])')"
+  api="$(curl -sS --max-time 30 "https://siscope.app/api/v1/models.json" || true)"
+  got="$(printf '%s' "$api" | python3 -c 'import json,sys
+try:
+    print(json.load(sys.stdin).get("last_success_at") or "")
+except Exception:
+    print("")
+')"
+  if [ "$got" != "$expected" ]; then
+    echo "  fresh  /api/v1/models.json last_success_at=${got:-missing} expected ${expected}"
+    fail=1
+  else
+    echo "  fresh  /api/v1/models.json last_success_at=${got}"
+  fi
+
+  local home asset asset_headers asset_cc
+  home="$(curl -sS --max-time 30 "https://siscope.app/" || true)"
+  asset="$(printf '%s' "$home" | grep -oE '/_next/static/[^"[:space:]]+' | head -n 1 || true)"
+  if [ -z "$asset" ]; then
+    echo "  cache  homepage HTML did not name a hashed /_next/static asset"
+    fail=1
+  else
+    asset_headers="$(curl -sS -D - -o /dev/null --max-time 30 "https://siscope.app${asset}" || true)"
+    asset_cc="$(header_value "$asset_headers" "cache-control")"
+    if ! printf '%s' "$asset_cc" | grep -Eq 'max-age=31536000' || ! printf '%s' "$asset_cc" | grep -qi 'immutable'; then
+      echo "  cache  ${asset} is not immutable: ${asset_cc}"
+      fail=1
+    else
+      echo "  cache  ${asset} ${asset_cc}"
+    fi
+  fi
+
+  # Keep the deploy stamp in the log even though the public checks no longer use it.
+  echo "  bust   ${bust}"
   [ "$fail" = 0 ]
 }
 
