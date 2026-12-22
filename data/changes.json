@@ -1,15 +1,15 @@
 {
- "built_at": "2026-12-22T00:07:36Z",
- "week_to": "2026-12-18",
- "prev": "2026-12-15",
+ "built_at": "2026-12-22T04:46:26Z",
+ "week_to": "2026-12-20",
+ "prev": "2026-12-18",
  "changes": [
   {
    "kind": "holds_leader",
    "board": "text",
    "model": "GPT-6.3 Astra (Max)",
    "text": "GPT-6.3 Astra holds #1",
-   "sub": "Text arena · #1 in 2 of the last 16 updates",
-   "date": "2026-12-18",
+   "sub": "Text arena · #1 in 3 of the last 16 updates",
+   "date": "2026-12-20",
    "org": "openai",
    "slug": "gpt-6-3-astra-max",
    "source": "arena"
@@ -17,86 +17,75 @@
   {
    "kind": "new_entry",
    "board": "text",
-   "model": "Gemini Helium (xHigh)",
-   "text": "Gemini Helium debuts at #10",
+   "model": "Mistral 5 Flash (max)",
+   "text": "Mistral 5 Flash debuts at #161",
    "sub": "New on the text arena",
-   "date": "2026-12-18",
-   "org": "google",
-   "slug": "gemini-helium-xhigh",
+   "date": "2026-12-20",
+   "org": "mistral",
+   "slug": "mistral-5-flash-max",
    "source": "arena"
   },
   {
    "kind": "new_entry",
    "board": "text",
-   "model": "Muse Ember 1.0 (Max)",
-   "text": "Muse Ember 1.0 debuts at #43",
+   "model": "Mistral 5 Nano (max)",
+   "text": "Mistral 5 Nano debuts at #210",
    "sub": "New on the text arena",
-   "date": "2026-12-18",
+   "date": "2026-12-20",
+   "org": "mistral",
+   "slug": "mistral-5-nano-max",
+   "source": "arena"
+  },
+  {
+   "kind": "up",
+   "board": "text",
+   "model": "Muse Spark",
+   "text": "Muse Spark climbs 1 place",
+   "sub": "Now #31 in text arena",
+   "date": "2026-12-20",
    "org": "meta",
-   "slug": "muse-ember-1-0-max",
+   "slug": "muse-spark",
    "source": "arena"
   },
   {
    "kind": "up",
    "board": "text",
-   "model": "Claude Sonnet 5.5 (xHigh)",
-   "text": "Claude Sonnet 5.5 climbs 1 place",
-   "sub": "Now #36 in text arena",
-   "date": "2026-12-18",
-   "org": "anthropic",
-   "slug": "claude-sonnet-5-5-xhigh",
-   "source": "arena"
-  },
-  {
-   "kind": "up",
-   "board": "text",
-   "model": "Claude Opus 5 (Max)",
-   "text": "Claude Opus 5 climbs 1 place",
+   "model": "Gemini 4 Hydrogen (xHigh)",
+   "text": "Gemini 4 Hydrogen climbs 1 place",
    "sub": "Now #7 in text arena",
-   "date": "2026-12-18",
-   "org": "anthropic",
-   "slug": "claude-opus-5-max",
+   "date": "2026-12-20",
+   "org": "google",
+   "slug": "gemini-4-hydrogen-xhigh",
    "source": "arena"
   },
   {
    "kind": "down",
    "board": "text",
-   "model": "GLM-5.3-Flash",
-   "text": "GLM-5.3-Flash slips 3 places",
-   "sub": "Now #38 in text arena",
-   "date": "2026-12-18",
-   "org": "zai",
-   "slug": "glm-5-3-flash",
+   "model": "Claude Fable 5.2 (Max)",
+   "text": "Claude Fable 5.2 slips 1 place",
+   "sub": "Now #25 in text arena",
+   "date": "2026-12-20",
+   "org": "anthropic",
+   "slug": "claude-fable-5-2-max",
    "source": "arena"
   },
   {
    "kind": "gap",
    "board": "text",
-   "text": "Open models 53 points behind",
-   "sub": "Gap between best closed and best open was 54 at the previous update",
-   "date": "2026-12-18",
+   "text": "Open models 56 points behind",
+   "sub": "Gap between best closed and best open was 53 at the previous update",
+   "date": "2026-12-20",
    "source": "arena"
   },
   {
    "kind": "new_entry",
    "board": "webdev",
-   "model": "Gemini Helium (xHigh)",
-   "text": "Gemini Helium joins the coding board at #9",
+   "model": "Kimi K3.2 Flash (Max)",
+   "text": "Kimi K3.2 Flash joins the coding board at #5",
    "sub": "WebDev arena (building web apps)",
-   "date": "2026-12-18",
-   "org": "google",
-   "slug": "gemini-helium-xhigh",
-   "source": "arena"
-  },
-  {
-   "kind": "new_entry",
-   "board": "webdev",
-   "model": "Seed-2.2-turbo",
-   "text": "Seed-2.2-turbo joins the coding board at #26",
-   "sub": "WebDev arena (building web apps)",
-   "date": "2026-12-18",
-   "org": "bytedance",
-   "slug": "seed-2-2-turbo",
+   "date": "2026-12-21",
+   "org": "moonshot",
+   "slug": "kimi-k3-2-flash-max",
    "source": "arena"
   },
   {
@@ -123,13 +112,6 @@
   }
  ],
  "gap": [
-  {
-   "d": "2026-10-02",
-   "closed": 1533.5,
-   "closed_name": "gemini-4-argon-high",
-   "open": 1491.0,
-   "open_name": "mimo-v2.6-pro"
-  },
   {
    "d": "2026-10-08",
    "closed": 1533.9,
@@ -234,11 +216,16 @@
    "closed_name": "GPT-6.3 Astra (Max)",
    "open": 1491.7,
    "open_name": "MiMo-V2.6-Pro"
+  },
+  {
+   "d": "2026-12-20",
+   "closed": 1547.5,
+   "closed_name": "GPT-6.3 Astra (Max)",
+   "open": 1492.2,
+   "open_name": "MiMo-V2.6-Pro"
   }
  ],
  "webdev_dates": [
-  "2026-11-09",
-  "2026-11-10",
   "2026-11-11",
   "2026-11-15",
   "2026-11-18",
@@ -252,6 +239,8 @@
   "2026-12-10",
   "2026-12-13",
   "2026-12-15",
-  "2026-12-18"
+  "2026-12-18",
+  "2026-12-20",
+  "2026-12-21"
  ]
 }

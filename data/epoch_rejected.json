@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-22T00:07:36Z",
- "count": 259,
+ "built_at": "2026-12-22T04:46:26Z",
+ "count": 258,
  "rows": [
   {
    "model": "Claude 3.5 Sonnet (20240620)",
@@ -522,12 +522,6 @@
    "model": "DeepSeek-V4-Pro (High, 20260813)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "deepseek-v4-pro_none",
-   "reason": "Arena entry is one dated snapshot; Epoch run is undated"
-  },
-  {
-   "model": "DeepSeek-V4.1-Flash-20260910 (Max)",
-   "benchmark": "gpqa_diamond",
-   "epoch_version": "deepseek-v4.1-flash_max",
    "reason": "Arena entry is one dated snapshot; Epoch run is undated"
   },
   {
