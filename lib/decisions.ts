@@ -136,7 +136,7 @@ export function buildDecisions(ranked: Enriched[] = siRanked(), pool: Enriched[]
       : `Highest open-weight SIscope Score: ${formatScore(openM.si)}.`;
 
   const primary = valueCap === CHEAP_MAX && valueFloor === VALUE_MIN_SI;
-  const capLabel = valueCap == null ? "Lowest list price" : `Under $${capText(valueCap)}/1M`;
+  const capLabel = valueCap == null ? "Lowest list price" : `At or under $${capText(valueCap)}/1M`;
   const valueReason = primary
     ? `Highest SIscope score (${valueM.si!.toFixed(0)}) listed at or under $${CHEAP_MAX} per 1M with a score of at least ${VALUE_MIN_SI}.`
     : `Nothing scored ${VALUE_MIN_SI} or higher is listed at $${CHEAP_MAX} or less per 1M, so this card uses ${valueCap == null ? "the lowest list price among scored models" : `a cap of $${capText(valueCap)} per 1M`}${valueFloor ? ` and a score of at least ${valueFloor}` : ""}.`;

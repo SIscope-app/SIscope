@@ -13,7 +13,7 @@ import { commercialLine, weightClass, weightClassLabel } from "@/lib/license";
 import { ScoreHint } from "@/components/ScoreHint";
 import { formatAsOf, formatContext, formatListPrice, formatRank, formatScore } from "@/lib/facts";
 import { categoryBorrowedFrom } from "@/lib/family";
-import { higherThanLine, scoreWithRank } from "@/lib/score-copy";
+import { higherThanLine } from "@/lib/score-copy";
 import { modelProfile } from "@/lib/profile";
 import { ScoreNote } from "@/components/ScoreNote";
 import { changeNatureLabel } from "@/lib/home-layout";
@@ -171,29 +171,41 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
         <div className="kf" role="list" aria-label="Key facts">
           <div className="card stat lead" role="listitem">
             <div className="k">SIscope score <ScoreHint leader={formatScore(ranked[0]?.si)} /></div>
-            <div className="v">{m.si != null ? <>{scoreWithRank(m.si, m.siRank, ranked.length)}{missingCats ? <small> provisional</small> : null}</> : provisional != null ? <>{formatScore(provisional)}<small> provisional</small></> : <span className="nodata" style={{ fontSize: 17 }}>No score yet</span>}</div>
-            <div className="d">{m.si != null ? `${higherThanLine(m.siRank, ranked.length) ?? formatRank(m.siRank, ranked.length)} Not an Arena rank.` : provisional != null ? `Provisional. ${Math.round(m.coverage * 100)}% of the weight is measured, under the ${COVERAGE_GATE * 100}% gate, so this is not in the main ranking.` : `${Math.round(m.coverage * 100)}% of the weight is measured. A score needs ${COVERAGE_GATE * 100}%.`}</div>
+            <div className="v">{m.si != null ? <>{formatScore(m.si)}{missingCats ? <small> provisional</small> : null}</> : provisional != null ? <>{formatScore(provisional)}<small> provisional</small></> : <span className="nodata" style={{ fontSize: 17 }}>No score yet</span>}</div>
+            <div className="d">{m.si != null ? `${formatRank(m.siRank, ranked.length)}. ${higherThanLine(m.siRank, ranked.length) ?? ""} Not an Arena rank.` : provisional != null ? `Provisional. ${Math.round(m.coverage * 100)}% of the weight is measured, under the ${COVERAGE_GATE * 100}% gate, so this is not in the main ranking.` : `${Math.round(m.coverage * 100)}% of the weight is measured. A score needs ${COVERAGE_GATE * 100}%.`}</div>
           </div>
-          {(["text", "webdev"] as const).map((b) => {
-            const a = m.arena[b];
-            return (
-              <div key={b} className="card stat" role="listitem">
-                <div className="k">{b === "text" ? "Arena text rank" : "Arena WebDev rank"}</div>
-                <div className="v">{a ? `#${b === "text" && textMargin && textMargin.to !== textMargin.from ? `${textMargin.from}–${textMargin.to}` : a.rank}` : <span className="nodata" style={{ fontSize: 17 }}>Not on board</span>}</div>
-                <div className="d">{a ? `of ${a.board_size}${b === "text" && textMargin?.tied ? " · tied within margin" : ""} · vote score ${Math.round(a.rating!)}` : "Not on this board. That is not a zero."}</div>
-              </div>
-            );
-          })}
           <div className="card stat" role="listitem">
             <div className="k">List price</div>
             <div className="v">{price.kind === "unknown" ? <span className="nodata" style={{ fontSize: 17 }}>{price.short}</span> : <>{formatListPrice(m.price)}</>}</div>
-            <div className="d">{m.price ? `Blended ${fmtPrice(m.price.blended_per_m)} per 1M at three input tokens per output token, from OpenRouter.` : "No public list price. That is unknown, not free."}</div>
+            <div className="d">{m.price ? `Blended ${fmtPrice(m.price.blended_per_m)} per 1M, from OpenRouter.` : "No public list price. That is unknown, not free."}</div>
           </div>
+          {(() => {
+            const a = m.arena.text;
+            return (
+              <div className="card stat" role="listitem">
+                <div className="k">Arena text rank</div>
+                <div className="v">{a ? `#${textMargin && textMargin.to !== textMargin.from ? `${textMargin.from}–${textMargin.to}` : a.rank}` : <span className="nodata" style={{ fontSize: 17 }}>Not on board</span>}</div>
+                <div className="d">{a ? `of ${a.board_size}${textMargin?.tied ? " · tied within margin" : ""} · vote score ${Math.round(a.rating!)}` : "Not on this board. That is not a zero."}</div>
+              </div>
+            );
+          })()}
           <div className="card stat" role="listitem">
             <div className="k">Context window</div>
             <div className="v">{m.price?.context_length ? formatContext(m.price.context_length) : <span className="nodata" style={{ fontSize: 17 }}>{formatContext(null)}</span>}</div>
             <div className="d">{m.price?.context_length ? `${fmtInt(m.price.context_length)} tokens` : "Not on the OpenRouter listing"}</div>
           </div>
+        </div>
+        <div className="kf kf-more" role="list" aria-label="More facts">
+          {(() => {
+            const a = m.arena.webdev;
+            return (
+              <div className="card stat" role="listitem">
+                <div className="k">Arena WebDev rank</div>
+                <div className="v">{a ? `#${a.rank}` : <span className="nodata" style={{ fontSize: 17 }}>Not on board</span>}</div>
+                <div className="d">{a ? `of ${a.board_size} · vote score ${Math.round(a.rating!)}` : "Not on this board. That is not a zero."}</div>
+              </div>
+            );
+          })()}
           <div className="card stat" role="listitem">
             <div className="k">Weights</div>
             <div className="v" style={{ color: m.open ? "var(--open-ink)" : undefined }}>{weightClassLabel(weightClass(m.open, m.model_license))}</div>
@@ -210,7 +222,6 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
             <div className="d">{dates.arenaBoard ? `Ranking published${dates.arenaFetched ? ` · fetched ${fmtDate(dates.arenaFetched)}` : ""}` : dates.epochRuns.length ? "When the test was run, not when we fetched it" : "OpenRouter list price"}</div>
           </div>
         </div>
-        {profile.bestUses.length ? <p className="tag-row">{profile.bestUses.map((use) => <span className="chip" key={use}>Best for {use}</span>)}</p> : null}
         <ScoreNote coverage={`${cov.n} of ${cov.total} categories measured.`} />
         <section className="section">
           <h2 className="h2">Where it fits</h2>

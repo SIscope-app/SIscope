@@ -31,7 +31,7 @@ function ValueBands() {
       <ul>
         {bands.map((b) => (
           <li key={b.cap}>
-            <Link href={`/models/${b.model.slug}`}>Under ${b.cap < 1 ? b.cap.toFixed(2) : b.cap}/1M: {b.model.name}</Link>
+            <Link href={`/models/${b.model.slug}`}>At or under ${b.cap < 1 ? b.cap.toFixed(2) : b.cap}/1M: {b.model.name}</Link>
             {` · score ${formatScore(b.model.si)} · $${b.model.price.toFixed(2)} blended`}
           </li>
         ))}

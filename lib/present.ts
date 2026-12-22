@@ -175,18 +175,19 @@ export function compareSummary(rows: ScoreRow[]): { summary: string; limits: str
   const parts: string[] = [];
   const limits: string[] = [];
 
+  const siText = (n: number) => n.toFixed(0);
   const scoreText = (n: number) => n.toFixed(1);
   const siVals = rows.map((r) => r.si);
-  const siWin = displayedWinners(siVals, "hi", scoreText);
+  const siWin = displayedWinners(siVals, "hi", siText);
   const siKnown = rows.filter((r) => r.si != null);
   if (siKnown.length === 0) parts.push("None of these models have a SIscope score.");
   else if (siKnown.length === 1) parts.push(`Only ${siKnown[0].name} has a SIscope score (${siKnown[0].si!.toFixed(0)}).`);
   else if (siWin.tie) {
     const names = rows.filter((_, i) => siWin.win[i]).map((r) => r.name);
-    parts.push(`${joinNames(names)} tie on SIscope score (${scoreText(rows.find((_, i) => siWin.win[i])!.si!)}).`);
+    parts.push(`${joinNames(names)} tie on SIscope score (${siText(rows.find((_, i) => siWin.win[i])!.si!)}).`);
   } else {
     const i = siWin.win.indexOf(true);
-    parts.push(`${rows[i].name} leads on SIscope score (${scoreText(rows[i].si!)}).`);
+    parts.push(`${rows[i].name} leads on SIscope score (${siText(rows[i].si!)}).`);
   }
 
   const catBits: string[] = [];

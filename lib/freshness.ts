@@ -64,7 +64,7 @@ export function staleSources(sources: { id: string; name?: string }[], asOf: (id
 /**
  * Header label. A check newer than the last rank move says so, instead of looking like the ranks changed that day.
  * `lastRankChange` is a civil date (YYYY-MM-DD) of the newest rank item, or null.
- * Late sources are named on the same small line. Nothing else on the page changes.
+ * Late sources are named in the detail popover, not on the short header line.
  */
 export function freshnessNote(checkedAt: string | null | undefined, lastRankChange: string | null, late: string[] = []): { short: string; detail: string } {
   const base = updatedLabel(checkedAt);
@@ -81,7 +81,6 @@ export function freshnessNote(checkedAt: string | null | undefined, lastRankChan
   }
   if (late.length) {
     const names = late.join(", ");
-    short = `${short} · ${names} late`;
     detail = `${detail} ${names} ${late.length === 1 ? "is" : "are"} more than a week past the usual update.`;
   }
   return { short, detail };

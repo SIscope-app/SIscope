@@ -6,17 +6,17 @@ import { Logo } from "./Logo";
 import { QuickSearch } from "./Search";
 
 const LINKS = [
-  { href: "/state-of-ai", label: "State" },
   { href: "/leaderboard", label: "Ranking" },
-  { href: "/compare", label: "Compare" },
   { href: "/best", label: "Best for" },
+  { href: "/compare", label: "Compare" },
   { href: "/pick", label: "Pick a model" },
   { href: "/tools/cost", label: "Cost" },
-  { href: "/agents", label: "Agents" },
-  { href: "/methodology", label: "Methodology" },
 ];
 // The mobile menu also carries the reference pages. The bottom tab bar stays at five items.
 const MORE = [
+  { href: "/state-of-ai", label: "State of AI" },
+  { href: "/agents", label: "Agents" },
+  { href: "/methodology", label: "Methodology" },
   { href: "/benchmarks", label: "How to read benchmarks" },
   { href: "/about", label: "About" },
 ];
