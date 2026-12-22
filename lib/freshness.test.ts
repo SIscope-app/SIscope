@@ -27,8 +27,8 @@ test("a source is late only after its usual gap plus a week", () => {
   assert.ok((sourceAgeDays("2026-11-10", now) ?? 0) > 8);
   assert.deepEqual(staleSources(sources, asOf, now), ["Arena", "OpenRouter prices"]);
   const quiet = freshnessNote("2026-11-15T12:38:47Z", "2026-11-11", ["Arena"]);
-  assert.match(quiet.short, /Arena late/);
-  assert.match(quiet.detail, /more than a week/);
+  assert.doesNotMatch(quiet.short, /late/);
+  assert.match(quiet.detail, /Arena is more than a week/);
 });
 
 test("a failed fetch, build, deploy, or live check does not advance the success time", () => {

@@ -39,10 +39,10 @@ const PAGE = 40;
 
 const PRICES = [
   { id: "", label: "Any list price" },
-  { id: "0.5", label: "Under $0.50 per 1M" },
-  { id: "1", label: "Under $1 per 1M" },
-  { id: "3", label: "Under $3 per 1M" },
-  { id: "10", label: "Under $10 per 1M" },
+  { id: "0.5", label: "At or under $0.50 per 1M" },
+  { id: "1", label: "At or under $1 per 1M" },
+  { id: "3", label: "At or under $3 per 1M" },
+  { id: "10", label: "At or under $10 per 1M" },
 ];
 const CTXS = [
   { id: "", label: "Any context" },
@@ -169,7 +169,7 @@ export function Leaderboard({ models, orgs }: { models: Slim[]; orgs: { id: stri
         (f === "all" || (f === "open" ? m.open : !m.open)) &&
         (!org || m.org === org) &&
         (!words.length || words.every((x) => `${m.name} ${orgName(m.org)}`.toLowerCase().includes(x))) &&
-        (maxP == null || (m.price != null && m.price < maxP)) &&
+        (maxP == null || (m.price != null && m.price <= maxP)) &&
         (minC == null || (m.ctx != null && m.ctx >= minC)) &&
         (!mod || (m.mods ?? []).includes(mod)) &&
         (!cap || m[cap as "tools" | "structured" | "reasoning"] === true) &&
@@ -182,7 +182,6 @@ export function Leaderboard({ models, orgs }: { models: Slim[]; orgs: { id: stri
   }, [models, f, org, q, sort, w, custom, price, ctx, mod, cap, cov, prov]);
 
   const S = SORTS.find((s) => s.id === sort)!;
-  const scoredCount = models.filter((m) => m.rank != null).length;
   const vals = rows.has.map((r) => r.v);
   const hi = Math.max(...vals, 1),
     lo = sort === "text" ? Math.min(...vals) - 20 : 0;
@@ -365,7 +364,7 @@ export function Leaderboard({ models, orgs }: { models: Slim[]; orgs: { id: stri
                 <CoverageDots cats={m.cats} label />
                 {sort === "si" && m.si == null && m.provisional != null ? <span className="soon">Provisional</span> : null}
                 <span className="lb-extra tnum">
-                  {m.textRank != null ? `Text #${m.textSpan ?? m.textRank}${m.textTied ? " · tied within margin" : ""}` : "No text rank"}
+                  {m.textRank != null ? `Text #${m.textSpan ?? m.textRank}` : "No text rank"}
                 </span>
                 <span className="lb-extra tnum">
                   {formatContext(m.ctx)}
@@ -375,7 +374,7 @@ export function Leaderboard({ models, orgs }: { models: Slim[]; orgs: { id: stri
                 </span>
               </span>
             </span>
-            <span className="sc">{sort === "si" && !custom && m.rank != null ? `${formatScore(m.si)} · #${m.rank} of ${scoredCount}` : disp(v)}</span>
+            <span className="sc">{disp(v)}</span>
           </Link>
         ))}
         {rows.has.length === 0 && (

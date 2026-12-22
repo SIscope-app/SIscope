@@ -199,7 +199,7 @@ export default async function Page() {
           </li>
         </ul>
         <p>
-          Raw data is free to use: <a href="/api/v0/models.json">/api/v0/models.json</a>. Please keep the source attributions.
+          Raw data is free to use: <a href="/api/v1/models.json">/api/v1/models.json</a>. Please keep the source attributions.
         </p>
       </section>
     </div>

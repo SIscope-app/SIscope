@@ -31,7 +31,7 @@ export default function Page() {
         </p>
         <h2>Download the snapshot</h2>
         <p>
-          The current snapshot is JSON at <a href="/api/v0/models.json">/api/v0/models.json</a>. Credit SIscope and the original sources.
+          The current snapshot is JSON at <a href="/api/v1/models.json">/api/v1/models.json</a>. The previous file at <a href="/api/v0/models.json">/api/v0/models.json</a> is still updated. Credit SIscope and the original sources.
         </p>
         <h2>Not on the site yet</h2>
         <p>There is no speed or latency number until our own tests are running. We do not fill that gap from another site.</p>

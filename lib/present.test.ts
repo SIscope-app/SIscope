@@ -105,7 +105,7 @@ test("homepage picks are three distinct non-empty settings", () => {
   assert.match(d.overall.reason, /Arena text rank is #27/);
   assert.doesNotMatch(d.overall.reason, /Arena text rank is #1/);
   assert.match(d.value.reason, /SIscope score/);
-  assert.match(d.value.glance, /Under \$1\/1M/);
+  assert.match(d.value.glance, /At or under \$1\/1M/);
   const slugs = [d.overall.slug, d.open.slug, d.value.slug];
   assert.equal(new Set(slugs).size, 3);
   for (const card of [d.overall, d.open, d.value]) {
@@ -124,7 +124,7 @@ test("an empty value card falls back to the next stated cap", () => {
   const d = buildDecisions([overall, pricey, open, value], [overall, pricey, open, value]);
   assert.equal(d.value.slug, value.slug);
   assert.equal(d.value.kicker, "Best value");
-  assert.match(d.value.glance, /Under \$3\/1M/);
+  assert.match(d.value.glance, /At or under \$3\/1M/);
   assert.match(d.value.reason, /Nothing scored 75/);
   assert.equal(new Set([d.overall.slug, d.open.slug, d.value.slug]).size, 3);
   for (const card of [d.overall, d.open, d.value]) assert.ok(card.score);
@@ -209,7 +209,7 @@ test("compare summary states ties, supported savings, and unknown prices", () =>
     { slug: "value", name: "Value (Pro)", si: 90, cats: { coding: 70 }, price: 0.5 },
   ];
   const { summary, limits } = compareSummary(rows);
-  assert.match(summary, /Opus \(High\) leads on SIscope score \(99\.0\)/);
+  assert.match(summary, /Opus \(High\) leads on SIscope score \(99\)/);
   assert.match(summary, /Opus \(Max\) leads Coding \(100\.0\)/);
   assert.match(summary, /tie on Chat|Chat/);
   assert.match(summary, /only Opus \(Max\) has Agents/);
@@ -231,7 +231,7 @@ test("compare summary states ties, supported savings, and unknown prices", () =>
     { slug: "a", name: "A (High)", si: 88.21, cats: { math: 70.01 }, price: 2 },
     { slug: "b", name: "B (High)", si: 88.24, cats: { math: 70.04 }, price: 2 },
   ]);
-  assert.match(tied.summary, /tie on SIscope score \(88\.2\)/);
+  assert.match(tied.summary, /tie on SIscope score \(88\)/);
   assert.match(tied.summary, /tie on Math/);
   const near = compareSummary([
     { slug: "h", name: "Opus (High)", si: 99, cats: { coding: 99.8 }, price: 8 },

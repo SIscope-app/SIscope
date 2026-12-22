@@ -13,7 +13,7 @@ function ranked(): Enriched[] {
   ];
 }
 
-test("budget caps name the strongest score under the cap, without repeating a model", () => {
+test("budget caps name the strongest score at or under the cap, without repeating a model", () => {
   const picks = budgetPicks(ranked());
   assert.deepEqual(
     picks.map((p) => [p.cap, p.slug, p.score]),
@@ -22,6 +22,10 @@ test("budget caps name the strongest score under the cap, without repeating a mo
       [10, "mid", "90"],
     ],
   );
+  const exact = budgetPicks([
+    fixtureModel({ slug: "cap", base: "Cap", si: 80, siRank: 1, price: fixturePrice(3) }),
+  ]);
+  assert.equal(exact.some((p) => p.cap === 3 && p.slug === "cap"), true);
   const slugs = picks.map((p) => p.slug);
   assert.equal(new Set(slugs).size, slugs.length);
   for (const p of picks) {

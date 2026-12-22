@@ -13,7 +13,7 @@ import { formatScore } from "@/lib/facts";
 import { fmtDate, fmtInOut, shownGap } from "@/lib/format";
 import { changeNatureLabel, materialChanges, priceChangeCopy } from "@/lib/home-layout";
 import { orgName } from "@/lib/orgs";
-import { scoreScaleSentence, scoreWithRank } from "@/lib/score-copy";
+import { scoreScaleSentence } from "@/lib/score-copy";
 import { LIVE_TASKS, taskRanking } from "@/lib/tasks";
 import { SITE, og } from "@/lib/site";
 
@@ -37,20 +37,17 @@ function Decision({ card, place }: { card: DecisionCard; place: string | null })
       <Link href={card.href} className="decide-name">
         <span>{card.name}</span>
       </Link>
-      <div className="decide-mid">
-        <p className="decide-org">
-          <Avatar org={card.org} size={16} />
-          <span>{orgName(card.org)}</span>
-          <span className="decide-kind">{card.rankKind}</span>
-        </p>
-        <p className="decide-score">
-          <b>{card.score}</b>
-          {place && card.kind !== "coding" ? <span className="decide-place"> · {place}</span> : null}
-        </p>
-      </div>
+      <p className="decide-org">
+        <Avatar org={card.org} size={16} />
+        <span>{orgName(card.org)}</span>
+      </p>
+      <p className="decide-score">
+        <b>{card.score}</b>
+        <small>{card.rankKind}</small>
+      </p>
+      {place && card.kind !== "coding" ? <p className="decide-place">{place}</p> : null}
       <p className="decide-whyline">{card.whyLine}</p>
-      <p className="decide-glance">{card.glance}</p>
-      {card.asof ? <p className="decide-asof">{card.asof}</p> : null}
+      {card.kind === "coding" ? <p className="decide-glance">{card.glance}</p> : null}
     </article>
   );
 }
@@ -64,11 +61,9 @@ export default async function Home() {
     const m = ranked.find((x) => x.slug === slug);
     return m?.siRank ? `#${m.siRank} of ${picks.rankedCount}` : null;
   };
-  const answers = [picks.overall, picks.value, picks.open, picks.coding].filter((card): card is DecisionCard => !!card);
+  const answers = [picks.value, picks.open, picks.coding].filter((card): card is DecisionCard => !!card);
   const seen = new Set<string>();
   const preview = ranked.filter((m) => (seen.has(m.base) ? false : (seen.add(m.base), true))).slice(0, 10);
-  const openSeen = new Set<string>();
-  const openPreview = ranked.filter((m) => m.open && (openSeen.has(m.base) ? false : (openSeen.add(m.base), true))).slice(0, 3);
   const gap = CHANGES.gap;
   const g1 = gap[gap.length - 1];
   const lastDate = g1.d;
@@ -94,7 +89,8 @@ export default async function Home() {
           <Link href={picks.overall.href}>{picks.overall.name}</Link>
         </h1>
         <div className="hero-score tnum">
-          <span>{scoreWithRank(ranked.find((m) => m.slug === picks.overall.slug)?.si, ranked.find((m) => m.slug === picks.overall.slug)?.siRank, picks.rankedCount)}</span>
+          <span>{formatScore(ranked.find((m) => m.slug === picks.overall.slug)?.si)}</span>
+          <span className="hero-rank">{placeOf(picks.overall.slug)}</span>
           <ScoreHint leader={leader} />
         </div>
         <p className="lede">{picks.overall.whyLine} {orgName(picks.overall.org)}.</p>
@@ -105,18 +101,18 @@ export default async function Home() {
         </div>
       </section>
 
-      <Section label="Top picks">
-        <SectionHeader title="Top picks" sub="Overall, value, open weights, and coding. The number is the SIscope score, with its place." href="/compare" link="Compare" />
-        <div className="decisions">
+      <Section label="Other picks">
+        <SectionHeader title="If the job is different" sub="Value, open weights, and coding. Each number is that pick’s own score." href="/compare" link="Compare" />
+        <div className="decisions decisions-3">
           {answers.map((card) => (
             <Decision key={card.kind} card={card} place={placeOf(card.slug)} />
           ))}
         </div>
         <div className="budgets">
-          <span className="budgets-l">Highest score under a cap</span>
+          <span className="budgets-l">Highest score at or under a cap</span>
           {budgetPicks(ranked).map((b) => (
             <Link key={b.cap} href={b.href} className="budget">
-              <b>Under ${b.cap < 1 ? b.cap.toFixed(2) : b.cap}</b>
+              <b>At or under ${b.cap < 1 ? b.cap.toFixed(2) : b.cap}</b>
               <span>{b.name}</span>
               <span className="tnum">{b.score}</span>
             </Link>
@@ -154,18 +150,24 @@ export default async function Home() {
       </Section>
 
       <Section label="Leaderboard preview">
-        <SectionHeader title="Leaderboard" sub="One setting per model. The bar starts at 50 so gaps near the top stay visible." href="/leaderboard" link="Full table" />
+        <SectionHeader title="Leaderboard" sub="One setting per model family. Bars start at 50 so gaps near the top stay visible." href="/leaderboard" link="Full table" />
         <ol className="preview">
-          {preview.map((m) => (
-            <li key={m.slug}>
-              <Link href={`/models/${m.slug}`} className="preview-row">
-                <span className="rk">{m.siRank}</span>
-                <Avatar org={m.org} />
-                <span className="n">{m.name}</span>
-                <span className="preview-score tnum">{scoreWithRank(m.si, m.siRank, picks.rankedCount)}</span>
-              </Link>
-            </li>
-          ))}
+          {preview.map((m, i) => {
+            const width = m.si == null ? 0 : Math.max(2, Math.min(100, ((m.si - 50) / 50) * 100));
+            return (
+              <li key={m.slug}>
+                <Link href={`/models/${m.slug}`} className="preview-row">
+                  <span className={`rk ${i === 0 ? "top" : ""}`}>{i + 1}</span>
+                  <Avatar org={m.org} />
+                  <span className="n">{m.name}</span>
+                  <span className="barw preview-bar" aria-hidden="true">
+                    <span className={`bar ${m.open ? "open" : ""}`} style={{ width: `${width.toFixed(1)}%` }} />
+                  </span>
+                  <span className="preview-score tnum">{formatScore(m.si)}</span>
+                </Link>
+              </li>
+            );
+          })}
         </ol>
       </Section>
 
@@ -196,22 +198,6 @@ export default async function Home() {
         </div>
       </Section>
 
-      <Section label="Open models">
-        <SectionHeader title="Open models" sub="Highest SIscope scores among weights you can download. Parameter counts are unknown." href="/open-models" link="See all" />
-        <div className="pick-row">
-          {openPreview.map((m) => (
-            <Link key={m.slug} href={`/models/${m.slug}`} className="card open-card">
-              <span className="nm">
-                <Avatar org={m.org} size={22} />
-                <span className="n">{m.name}</span>
-              </span>
-              <span className="preview-score tnum">{scoreWithRank(m.si, m.siRank, picks.rankedCount)}</span>
-              <span className="alt">{orgName(m.org)}</span>
-            </Link>
-          ))}
-        </div>
-      </Section>
-
       <Section label="Methods and data">
         <SectionHeader title="Methods and data" sub={scoreScaleSentence(leader)} href="/methodology" link="Method" />
         <p className="quiet-stats">
@@ -222,7 +208,7 @@ export default async function Home() {
         <div className="link-row">
           <Link className="btn" href="/methodology">How the score is built</Link>
           <Link className="btn" href="/api">Download the data</Link>
-          <Link className="btn" href="/benchmarks">How to read a benchmark</Link>
+          <Link className="btn" href="/open-models">Open models</Link>
           <Link className="btn" href="/state-of-ai">State of AI</Link>
         </div>
         <ScoreNote coverage={`${picks.rankedCount} models have a listed score.`} />
