@@ -57,7 +57,7 @@ export default function Page() {
         <p>Prefer the raw result and its date when you can check them. A rank without the size of the board is incomplete: fifth of ten is not fifth of four hundred. A score without a date can be from a different model snapshot than the one on sale today.</p>
         <p>When a table leaves a cell blank, read the blank as &quot;not measured.&quot; Do not treat it as a failure, and do not average it in as a zero. A model that skipped a hard test should not rank above a model that took the test and did worse than its other scores.</p>
         <p>Prices are list prices for tokens, not a bill. Check input and output separately. A blended figure hides a workload that is mostly output. Unknown is not free.</p>
-        <p>The current SIscope recipe, including which tests are in the score, is on the <Link href="/methodology">methodology page</Link>. This guide stays the same when that recipe changes.</p>
+        <p>The current Overall Index recipe, including which tests are in the composite, is on the <Link href="/methodology">methodology page</Link>. This guide stays the same when that recipe changes.</p>
         <h2>Glossary</h2>
         <dl className="glossary">
           {GLOSSARY.map((item) => (

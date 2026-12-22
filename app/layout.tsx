@@ -12,7 +12,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "sw
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: "SIscope · Which model should you use?", template: "%s · SIscope" },
+  title: { default: "SIscope · Independent AI Model Rankings", template: "%s · SIscope" },
   description: SITE.description,
   applicationName: "SIscope",
   twitter: { card: "summary_large_image" },

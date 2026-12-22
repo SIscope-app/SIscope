@@ -8,7 +8,7 @@ import { og } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Trends",
-  description: "How the Arena text gap between open and closed models moved. These charts are not the SIscope score.",
+  description: "How the Arena text gap between open and closed models moved. These charts are not the Overall Index.",
   alternates: { canonical: "/trends" },
   openGraph: og("/trends"),
 };
@@ -33,7 +33,7 @@ export default async function Page() {
       <div className="page-head">
         <div className="eyebrow">Trends</div>
         <h1 className="h1" style={{ marginTop: 8 }}>How the boards moved</h1>
-        <p className="lede">Two Arena text charts. They are not the SIscope score. <Link href="/">Back to the picks</Link></p>
+        <p className="lede">Two Arena text charts. They are not the Overall Index. <Link href="/">Back to the rankings</Link></p>
       </div>
       <section className="section" style={{ marginTop: 8 }}>
         <div className="card" style={{ padding: 20 }}>
@@ -49,7 +49,7 @@ export default async function Page() {
             <span className="lg">Top open in votes: {g1.open_name.replace(/ \(.*\)$/, "")} ({Math.round(g1.open)})</span>
           </div>
           <p className="note">
-            The displayed gap is {Math.round(g1.closed)} minus {Math.round(g1.open)}. A job page’s open pick uses that job’s measure. The homepage’s highest open-weight score uses the full SIscope score.
+            The displayed gap is {Math.round(g1.closed)} minus {Math.round(g1.open)}. A task page’s open leader uses that task’s measure. The homepage’s highest open-weight model uses the Overall Index.
           </p>
         </div>
       </section>

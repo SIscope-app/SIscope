@@ -30,7 +30,7 @@ export default async function Page() {
         <pre className="card" style={{ padding: 16, overflow: "auto" }}>{`curl -s https://siscope.app/api/v1/models.json | head -c 400`}</pre>
         <h2>Score and method</h2>
         <p>
-          Score version <Link href="/methodology">v{SCORE_VERSION}</Link>. The number is a percentile composite of public votes and written tests. The <Link href="/methodology">method page</Link> is the definition. Arena rank is a different number and is stored separately.
+          Index version <Link href="/methodology">v{SCORE_VERSION}</Link>. The Overall Index is a percentile composite of public votes and written tests, stored as <code>siscope.score</code> so existing downloads keep working. The <Link href="/methodology">method page</Link> is the definition. Arena rank is a different number and is stored separately.
         </p>
         <h2>Licence and attribution</h2>
         <p>Credit SIscope and the upstream sources. Republish only with those attributions. Do not present the numbers as your own measurement.</p>

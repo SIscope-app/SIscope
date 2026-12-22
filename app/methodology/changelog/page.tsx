@@ -6,7 +6,7 @@ import { og } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Score changelog",
-  description: "What changed in each SIscope score version. The current version is still the one on the methodology page.",
+  description: "What changed in each Overall Index version. The current version is still the one on the methodology page.",
   alternates: { canonical: "/methodology/changelog" },
   openGraph: og("/methodology/changelog"),
 };

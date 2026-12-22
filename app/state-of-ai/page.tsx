@@ -74,7 +74,7 @@ export default async function Page() {
           <div className="state-grid">
             <Fact fact={report.nearTop} />
           </div>
-          <p className="note">Lowest OpenRouter list price among models within 5 SIscope points of the leader. There is no stored price history, so this is today&apos;s list, not a trend.</p>
+          <p className="note">Lowest OpenRouter list price among models within 5 Overall Index points of the leader. There is no stored price history, so this is today&apos;s list, not a trend.</p>
         </section>
       ) : null}
 
@@ -88,7 +88,7 @@ export default async function Page() {
           {report.lab ? <Fact fact={report.lab} /> : null}
         </div>
         {report.releases.length === 0 ? <p className="note">No scored model first shows up in the last 30 days of Arena history.</p> : null}
-        <p className="note">A release is the first Arena history date for a model that has a SIscope score. A move is the change in Arena text place versus about 30 days earlier.</p>
+        <p className="note">A release is the first Arena history date for a model that has an Overall Index. A move is the change in Arena text place versus about 30 days earlier.</p>
       </section>
 
       <section className="section">

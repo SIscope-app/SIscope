@@ -55,7 +55,7 @@ function modelCard(slug: string) {
       <div style={{ display: "flex", gap: 48, marginTop: 40, alignItems: "flex-end" }}>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 120, fontWeight: 800, lineHeight: 1, color: c }}>{m.si != null ? m.si.toFixed(0) : "n/a"}</div>
-          <div style={{ display: "flex", fontSize: 24, color: "#a3afbd" }}>{m.si != null ? "SIscope score" : "Score coming"}</div>
+          <div style={{ display: "flex", fontSize: 24, color: "#a3afbd" }}>{m.si != null ? (m.siRank != null ? `#${m.siRank} overall` : "Overall Index") : "Index coming"}</div>
         </div>
         <div style={{ display: "flex", flex: 1, gap: 18, alignItems: "flex-end", height: 200 }}>
           {CATEGORIES.map((k) => {
@@ -98,7 +98,7 @@ function leaderboardCard() {
   return (
     <OgFrame kicker="Leaderboard">
       <div style={{ display: "flex", fontSize: 64, fontWeight: 800, marginTop: 36, letterSpacing: -1.5 }}>The full ranking</div>
-      <div style={{ display: "flex", fontSize: 28, color: "#a3afbd", marginTop: 12 }}>SIscope score. A missing result is not zero.</div>
+      <div style={{ display: "flex", fontSize: 28, color: "#a3afbd", marginTop: 12 }}>Overall rank. A missing result is not zero.</div>
       <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 36 }}>
         {top.map((m, i) => (
           <div key={m.slug} style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 26 }}>

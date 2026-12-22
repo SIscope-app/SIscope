@@ -308,7 +308,7 @@ export type Slim = {
   org: string;
   open: boolean;
   si: number | null;
-  /** Place among models with a SIscope score. Null when this setting has no score. */
+  /** Place among models with an Overall Index. Null when this setting has no index. */
   rank: number | null;
   /** Floor-formula score under the coverage gate. Null when an official score exists. */
   provisional: number | null;

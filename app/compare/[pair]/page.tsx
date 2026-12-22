@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ pair: str
   if (!hit) return { title: "Comparison not found", robots: { index: false, follow: true } };
   const a = modelBySlug(hit.left)!;
   const b = modelBySlug(hit.right)!;
-  const score = (m: NonNullable<typeof a>) => (m.si == null ? "no SIscope score" : `score ${m.si.toFixed(0)}`);
+  const score = (m: NonNullable<typeof a>) => (m.si == null ? "no Overall Index" : `Overall Index ${m.si.toFixed(0)}`);
   return {
     title: `${a.name} vs ${b.name}`,
     description: `${a.name} (${score(a)}) against ${b.name} (${score(b)}). Unmeasured results are shown as unmeasured, never as zero.`,
@@ -44,7 +44,7 @@ export default async function Page({ params }: { params: Promise<{ pair: string 
   const card = (m: typeof a) => (
     <article className="card" style={{ padding: 18 }}>
       <Link href={`/models/${m.slug}`} className="decide-name">{m.name}</Link>
-      <p className="sub">{m.si == null ? "No SIscope score yet." : `SIscope score ${m.si.toFixed(0)}.`} {m.price ? `${fmtInOut(m.price.input_per_m, m.price.output_per_m)}.` : "No list price."}</p>
+      <p className="sub">{m.siRank ? `#${m.siRank} overall. ` : ""}{m.si == null ? "No Overall Index yet." : `Overall Index ${m.si.toFixed(0)}.`} {m.arena.text?.rating != null ? `${Math.round(m.arena.text.rating).toLocaleString("en-US")} Elo. ` : ""}{m.price ? `${fmtInOut(m.price.input_per_m, m.price.output_per_m)}.` : "No list price."}</p>
     </article>
   );
   return (

@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "SIscope is an independent way to choose a model from public votes, written tests, and list prices. No account and no paid placement.",
+  description: "SIscope publishes independent AI model rankings from public benchmarks, human votes, and list prices. No account and no paid placement.",
   alternates: { canonical: "/about" }, openGraph: og("/about"),
 };
 
@@ -13,13 +13,13 @@ export default function Page() {
     <div className="wrap">
       <div className="page-head">
         <div className="eyebrow">About</div>
-        <h1 className="h1" style={{ marginTop: 8 }}>An independent way to choose a model</h1>
-        <p className="lede">Public votes, written tests, and list prices. The method is published. No account and no paid placement.</p>
+        <h1 className="h1" style={{ marginTop: 8 }}>Independent AI model rankings</h1>
+        <p className="lede">Real benchmarks, human preference, and API pricing from open data. The method is published. No account and no paid placement.</p>
       </div>
       <div className="prose">
         <h2>What you can do here</h2>
         <ul>
-          <li><b>Start from a job.</b> Coding, writing, math, agents, open weights, or a price cap.</li>
+          <li><b>Start from a ranking.</b> Overall rank, coding, writing, math, agents, open weights, or a price cap.</li>
           <li><b>Check the source.</b> Votes, written tests and list prices each link back. A missing result stays missing.</li>
           <li><b>See open weights beside closed models.</b> The gap is measured, not assumed.</li>
           <li><b>No account.</b> Nothing on the page is a paid placement.</li>

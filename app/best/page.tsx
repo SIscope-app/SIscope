@@ -8,8 +8,8 @@ import { ensureData } from "@/lib/data";
 import { TASKS, taskRanking } from "@/lib/tasks";
 
 export const metadata: Metadata = {
-  title: "Best for a job",
-  description: "Which model to use for coding, writing, math, images, agents, open weights, or a low list price.",
+  title: "Best for a task",
+  description: "The leading model for coding, writing, math, images, agents, open weights, or a low list price.",
   alternates: { canonical: "/best" }, openGraph: og("/best"),
 };
 
@@ -18,7 +18,7 @@ export default async function Page() {
   return (
     <div className="wrap">
       <div className="page-head">
-        <SectionHeader as="h1" kicker="Best for" title="A model for each job" sub="The leading setting for the job, the next two, and the leading open-weight option." href="/pick" link="Pick a job" />
+        <SectionHeader as="h1" kicker="Best for" title="Leaders by task" sub="The leading setting for each task, the next two, and the leading open-weight option." href="/pick" link="Find a model" />
       </div>
       <div className="task-grid">
         {TASKS.map((t) => {

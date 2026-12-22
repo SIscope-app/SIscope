@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-// [slug, name, provider, SIscope score or null, open 1/0], built by scripts/build-api.ts
+// [slug, name, provider, Overall Index or null, open 1/0], built by scripts/build-api.ts
 type Entry = [string, string, string, number | null, 0 | 1];
 
 let cache: Promise<Entry[]> | null = null;
@@ -24,7 +24,7 @@ function find(idx: Entry[], q: string): Entry[] {
     if (!toks.every((t) => hay.includes(t))) continue;
     hits.push({ e, s: name.startsWith(n) ? 0 : name.includes(n) ? 1 : 2 });
   }
-  // Stable sort keeps the index order (best SIscope score first) within each match tier.
+  // Stable sort keeps the index order (best Overall Index first) within each match tier.
   return hits.sort((a, b) => a.s - b.s).slice(0, 8).map((h) => h.e);
 }
 
@@ -162,13 +162,13 @@ export function QuickSearch() {
                     <span className="n" title={e[1]}>{e[1]}</span>
                     {e[4] ? <span className="tag-open">OPEN</span> : null}
                     <span className="p">{e[2]}</span>
-                    <span className="s" title={e[3] != null ? `SIscope score ${e[3]}` : "No SIscope score yet"}>{e[3] != null ? e[3] : "n/a"}</span>
+                    <span className="s" title={e[3] != null ? `Overall Index ${e[3]}` : "No Overall Index yet"}>{e[3] != null ? e[3] : "n/a"}</span>
                   </div>
                 ))
               )}
             </div>
             <div className="qs-foot">
-              {q ? "↑ ↓ to move, Enter to open. Names include the exact setting." : "Top models by SIscope score, exact setting in the name. n/a means no score yet, not zero."}
+              {q ? "↑ ↓ to move, Enter to open. Names include the exact setting." : "Top models by Overall Index, exact setting in the name. n/a means no index yet, not zero."}
             </div>
           </div>
         </div>

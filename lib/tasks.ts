@@ -12,8 +12,8 @@ export function taskRanking(t: Task, models: Enriched[] = allModels()): { m: Enr
     .sort((a, b) => b.v - a.v || (b.m.si ?? 0) - (a.m.si ?? 0));
 }
 
-/** Best value: highest SIscope score among models with a snapshot-matched list price at or under CHEAP_MAX
- * and a SIscope score of at least VALUE_MIN_SI. `ranked` must be sorted by SIscope score. */
+/** Best value: highest Overall Index among models with a snapshot-matched list price at or under CHEAP_MAX
+ * and an Overall Index of at least VALUE_MIN_SI. `ranked` must be sorted by Overall Index. */
 export function bestValue(ranked: Enriched[], exclude: string[] = []): Enriched | undefined {
   return ranked.find((m) => m.price && m.price.blended_per_m <= CHEAP_MAX && (m.si ?? 0) >= VALUE_MIN_SI && !exclude.includes(m.base));
 }

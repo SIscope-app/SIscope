@@ -1,6 +1,9 @@
 import { formatScore } from "./facts";
 
-/** Headline score with its place among models that have a score. The number itself is unchanged. */
+/** User-facing name for the 0–100 composite. The JSON field remains `siscope.score`. */
+export const INDEX_LABEL = "Overall Index";
+
+/** Headline index with its place among models that have a score. The number itself is unchanged. */
 export function scoreWithRank(score: number | null | undefined, rank: number | null | undefined, total: number): string {
   const shown = formatScore(score);
   if (score == null || rank == null || total < 1) return shown;
@@ -22,9 +25,9 @@ export function higherThanLine(rank: number | null | undefined, total: number): 
 }
 
 /**
- * One explanation for the scale. `leader` is the live top score, already formatted.
+ * One explanation for the scale. `leader` is the live top index, already formatted.
  * 100 is the ceiling of the percentile average, not a score anyone has posted.
  */
 export function scoreScaleSentence(leader: string): string {
-  return `The SIscope score is a 0–100 composite of how a model ranks on public votes and Epoch tests against today's leading models. 100 would mean first on every test, which no model achieves; the current leader scores ${leader}. Arena Elo is a separate rating and is never mixed into this number.`;
+  return `The Overall Index is a 0–100 composite of coding, agents, reasoning, math, chat, and instruction following, measured against today's leading models. 100 would mean first on every test; the current leader is ${leader}. Arena Elo is a separate human-preference rating and is not mixed into this number.`;
 }

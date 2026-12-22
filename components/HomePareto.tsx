@@ -14,15 +14,15 @@ export function HomePareto({ pts, scored, priced }: { pts: ScatterPt[]; scored: 
     <div className="card pareto-card">
       <div className="pareto-head">
         <div>
-          <h2 className="h2">Intelligence vs price</h2>
-          <p className="sub">Higher is smarter. Left is cheaper. The line is the Pareto frontier: the best SIscope score at each blended price.</p>
+          <h2 className="h2">Overall Index versus price</h2>
+          <p className="sub">Y-axis: Overall Index (0–100), a composite of coding, agents, reasoning, math, chat, and instructions. X-axis: blended API price in dollars per 1M tokens. The line is the Pareto frontier: the highest index at each price.</p>
         </div>
         <FilterSeg value={f} onChange={setF} size="sm" />
       </div>
       <div className="legend" style={{ marginBottom: 8 }}>
         <span className="lg"><i className="swatch closed" /> Closed</span>
         <span className="lg"><i className="swatch open" /> Open weights</span>
-        <span className="lg"><i className="swatch line" /> Best score at that price</span>
+        <span className="lg"><i className="swatch line" /> Highest index at that price</span>
       </div>
       {shown.length >= 2 ? <Scatter pts={pts} filter={f} /> : <p className="note">Not enough priced models in this filter to draw the chart.</p>}
       <p className="note">
@@ -33,7 +33,7 @@ export function HomePareto({ pts, scored, priced }: { pts: ScatterPt[]; scored: 
         <summary>Same models as a table</summary>
         <table>
           <thead>
-            <tr><th>Model</th><th>Weights</th><th>Score</th><th>Blended $/1M</th></tr>
+            <tr><th>Model</th><th>Weights</th><th>Overall Index</th><th>Blended $/1M</th></tr>
           </thead>
           <tbody>
             {shown.map((p) => (

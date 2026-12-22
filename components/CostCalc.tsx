@@ -188,7 +188,7 @@ export function CostCalc({ models, defaults }: { models: Slim[]; defaults: strin
                 <OpenTag open={m.open} />
               </Link>
               <span style={{ fontSize: 12.5, color: "var(--faint)" }}>
-                {m.si != null ? `SIscope ${m.si.toFixed(0)} · ` : "No SIscope score · "}
+                {m.si != null ? `Overall Index ${m.si.toFixed(0)} · ` : "No Overall Index · "}
                 <a href={openrouterUrl(m.orId!)} rel="noopener" target="_blank" style={{ textDecoration: "underline dotted", textUnderlineOffset: 3 }}>
                   {fmtPriceExact(m.priceIn)} in · {fmtPriceExact(m.priceOut)} out per 1M
                 </a>
