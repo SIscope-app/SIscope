@@ -120,7 +120,7 @@ export function buildState(models: StateModel[], gap: GapPoint[], asOf: string, 
   const ranked = models.filter((m) => m.si != null).sort((a, b) => b.si! - a.si! || (a.siRank ?? 999) - (b.siRank ?? 999));
   const top = ranked[0] ?? null;
   const overall = top
-    ? fact({ id: "overall", kicker: "Overall", title: top.name, href: `/models/${top.slug}`, source: "SIscope score", date: asOf })
+    ? fact({ id: "overall", kicker: "Overall", title: top.name, href: `/models/${top.slug}`, source: "Overall Index", date: asOf })
     : null;
 
   const jobs = JOBS.flatMap((id) => {
@@ -129,12 +129,12 @@ export function buildState(models: StateModel[], gap: GapPoint[], asOf: string, 
       .filter((m) => measured(m, id) && m.cats[id] != null)
       .sort((a, b) => b.cats[id]! - a.cats[id]! || (b.si ?? 0) - (a.si ?? 0))[0];
     if (!leader) return [];
-    return [fact({ id, kicker: cat.short, title: leader.name, href: `/models/${leader.slug}`, source: "SIscope score", date: leader.textDate || asOf })];
+    return [fact({ id, kicker: cat.short, title: leader.name, href: `/models/${leader.slug}`, source: "Overall Index", date: leader.textDate || asOf })];
   });
 
   const open = ranked.filter((m) => m.open)[0] ?? null;
   const openModel = open
-    ? fact({ id: "open", kicker: "Best open", title: open.name, href: `/models/${open.slug}`, source: "SIscope score", date: open.textDate || asOf })
+    ? fact({ id: "open", kicker: "Best open", title: open.name, href: `/models/${open.slug}`, source: "Overall Index", date: open.textDate || asOf })
     : null;
 
   const series = gap.filter((g) => Number.isFinite(g.closed) && Number.isFinite(g.open));
@@ -215,7 +215,7 @@ export function buildState(models: StateModel[], gap: GapPoint[], asOf: string, 
         kicker: "Top 10",
         title: `${labRow.n} from ${orgLabel(labRow.org)}`,
         href: "/leaderboard",
-        source: "SIscope score",
+        source: "Overall Index",
         date: asOf,
       })
     : null;
@@ -230,12 +230,12 @@ export function buildState(models: StateModel[], gap: GapPoint[], asOf: string, 
 
 export function stateFaqs(report: StateReport, labName: string | null): { q: string; a: string }[] {
   const faqs: { q: string; a: string }[] = [];
-  if (report.overall) faqs.push({ q: "Which AI model is ranked first overall?", a: `${report.overall.title} leads the SIscope score in this snapshot (${report.overall.date}).` });
+  if (report.overall) faqs.push({ q: "Which AI model is ranked first overall?", a: `${report.overall.title} leads the Overall Index in this snapshot (${report.overall.date}).` });
   for (const job of report.jobs) faqs.push({ q: `Which model leads ${job.kicker.toLowerCase()}?`, a: `${job.title} has the highest ${job.kicker.toLowerCase()} score (${job.date}).` });
-  if (report.openModel) faqs.push({ q: "What is the best open-weight model?", a: `${report.openModel.title} has the highest SIscope score among models with downloadable weights.` });
-  if (report.gap) faqs.push({ q: "How far behind are open-weight models?", a: `On Arena text, the leading closed model leads the leading open model by ${report.gap.now} points as of ${report.gap.date}. That is a vote-score gap, not the SIscope score.` });
-  if (report.nearTop) faqs.push({ q: "What is the cheapest model close to the top?", a: `${report.nearTop.title} is the lowest list price among models within 5 SIscope points of the leader.` });
-  if (labName && report.lab) faqs.push({ q: "Which lab has the most models in the top 10?", a: `${labName} has ${report.lab.title.split(" ")[0]} of the ten highest SIscope scores.` });
+  if (report.openModel) faqs.push({ q: "What is the best open-weight model?", a: `${report.openModel.title} has the highest Overall Index among models with downloadable weights.` });
+  if (report.gap) faqs.push({ q: "How far behind are open-weight models?", a: `On Arena text, the leading closed model leads the leading open model by ${report.gap.now} Elo as of ${report.gap.date}. That is a vote-rating gap, not the Overall Index.` });
+  if (report.nearTop) faqs.push({ q: "What is the cheapest model close to the top?", a: `${report.nearTop.title} is the lowest list price among models within 5 Overall Index points of the leader.` });
+  if (labName && report.lab) faqs.push({ q: "Which lab has the most models in the top 10?", a: `${labName} has ${report.lab.title.split(" ")[0]} of the ten highest Overall Index ranks.` });
   faqs.push(
     { q: "What is an Arena Elo?", a: "An Arena Elo is a rating from blind pairwise votes. A higher number means people preferred that model's answers more often. It is not a percent, and two ratings a few points apart can be a tie once the uncertainty range is included." },
     { q: "What is a percentile?", a: "A percentile says how many results in a comparison group were lower. A 90 means better than about 90 percent of that group. It is not the raw test score." },

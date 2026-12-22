@@ -7,7 +7,7 @@ import { CATEGORIES, COVERAGE_GATE, type CategoryId, type CategoryScores } from 
 import type { EpochResult, Model } from "./types";
 
 export const RANK_NOTE =
-  "SIscope overall blends the categories we measured. Arena text, WebDev and agent ranks are separate boards, so two settings of the same model can lead different lists. A missing test is left out, not scored as zero.";
+  "The Overall Index blends the categories we measured. Arena text, WebDev and agent ranks are separate boards, so two settings of the same model can lead different lists. A missing test is left out, not scored as zero.";
 
 export function settingLabel(base: string, variant: string | null | undefined): string {
   const b = base.trim();
@@ -21,11 +21,11 @@ export function measuredAndMissing(cats: CategoryScores): { measured: string[]; 
   return { measured, missing };
 }
 
-/** One line under a SIscope score. States the floor rule only when a score is actually shown. */
+/** One line under an Overall Index. States the floor rule only when an index is actually shown. */
 export function scoreFootnote(cats: CategoryScores, coverage: number, si: number | null): string {
   const { measured, missing } = measuredAndMissing(cats);
   if (si == null) {
-    return `No SIscope score yet: measured categories cover ${Math.round(coverage * 100)}% of the weight, and ${Math.round(COVERAGE_GATE * 100)}% is required. Missing results are not zeros.`;
+    return `No Overall Index yet: measured categories cover ${Math.round(coverage * 100)}% of the weight, and ${Math.round(COVERAGE_GATE * 100)}% is required. Missing results are not zeros.`;
   }
   if (!missing.length) return "All six categories have a measured result.";
   return `Measured: ${measured.join(", ")}. Not measured: ${missing.join(", ")}. A missing result is not a zero. Each missing category is the measured average minus 15 points, and never below the reference 25th percentile, so the gap cannot raise the score. This score is provisional.`;
@@ -97,9 +97,9 @@ export function verdictParagraph(m: {
   const { measured, missing } = measuredAndMissing(m.cats);
   const parts: string[] = [];
   if (m.si != null && m.siRank) {
-    parts.push(`${m.name} is #${m.siRank} of ${m.rankedTotal} by SIscope score (${m.si.toFixed(0)}/100).`);
+    parts.push(`${m.name} is #${m.siRank} of ${m.rankedTotal} overall (Overall Index ${m.si.toFixed(0)}/100).`);
   } else {
-    parts.push(`${m.name} does not have an overall SIscope score yet (${Math.round(m.coverage * 100)}% of the weight is measured; ${Math.round(COVERAGE_GATE * 100)}% is required).`);
+    parts.push(`${m.name} does not have an Overall Index yet (${Math.round(m.coverage * 100)}% of the weight is measured; ${Math.round(COVERAGE_GATE * 100)}% is required).`);
   }
   if (missing.length) {
     parts.push(`Measured: ${measured.join(", ")}. Not measured: ${missing.join(", ")}. Those gaps are not zeros.`);
@@ -180,14 +180,14 @@ export function compareSummary(rows: ScoreRow[]): { summary: string; limits: str
   const siVals = rows.map((r) => r.si);
   const siWin = displayedWinners(siVals, "hi", siText);
   const siKnown = rows.filter((r) => r.si != null);
-  if (siKnown.length === 0) parts.push("None of these models have a SIscope score.");
-  else if (siKnown.length === 1) parts.push(`Only ${siKnown[0].name} has a SIscope score (${siKnown[0].si!.toFixed(0)}).`);
+  if (siKnown.length === 0) parts.push("None of these models have an Overall Index.");
+  else if (siKnown.length === 1) parts.push(`Only ${siKnown[0].name} has an Overall Index (${siKnown[0].si!.toFixed(0)}).`);
   else if (siWin.tie) {
     const names = rows.filter((_, i) => siWin.win[i]).map((r) => r.name);
-    parts.push(`${joinNames(names)} tie on SIscope score (${siText(rows.find((_, i) => siWin.win[i])!.si!)}).`);
+    parts.push(`${joinNames(names)} tie on Overall Index (${siText(rows.find((_, i) => siWin.win[i])!.si!)}).`);
   } else {
     const i = siWin.win.indexOf(true);
-    parts.push(`${rows[i].name} leads on SIscope score (${siText(rows[i].si!)}).`);
+    parts.push(`${rows[i].name} leads on Overall Index (${siText(rows[i].si!)}).`);
   }
 
   const catBits: string[] = [];

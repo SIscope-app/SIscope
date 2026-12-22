@@ -27,7 +27,7 @@ export function PickCard({ icon, label, m, big, bigLabel, visual, visualNote, wh
       {visualNote && <div className="tn">{visualNote}</div>}
       {use && (
         <div className="use">
-          <b>Use this if</b> {use}
+          <b>A fit when</b> {use}
         </div>
       )}
       <div className="why">{why}</div>

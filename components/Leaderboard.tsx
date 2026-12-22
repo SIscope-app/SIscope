@@ -16,7 +16,7 @@ import { coverageOf } from "./Coverage";
 type F = "all" | "open" | "closed";
 type SortKey = "si" | "text" | "coding" | "agents" | "reasoning" | "math" | "price" | "ctx";
 const SORTS: { id: SortKey; label: string }[] = [
-  { id: "si", label: "SIscope score" },
+  { id: "si", label: "Overall Index" },
   { id: "text", label: "Arena text Elo" },
   { id: "coding", label: "Coding" },
   { id: "agents", label: "Agents" },
@@ -160,7 +160,7 @@ export function Leaderboard({ models, orgs }: { models: Slim[]; orgs: { id: stri
             <input className="input" placeholder="Search models or labs" value={q} onChange={(e) => (setQ(e.target.value), setLimit(PAGE))} aria-label="Search models" />
           </div>
           <button type="button" className={`btn ${family ? "primary" : ""}`} aria-pressed={family} onClick={() => (setFamily((v) => !v), setLimit(PAGE))}>
-            {family ? "Best effort only" : "All efforts"}
+            {family ? "One per model" : "All settings"}
           </button>
           <button type="button" className={`btn ${filters ? "primary" : ""}`} onClick={() => setFilters((x) => !x)} aria-expanded={filters}>
             Filters
@@ -205,7 +205,7 @@ export function Leaderboard({ models, orgs }: { models: Slim[]; orgs: { id: stri
               <th> </th>
               <th>#</th>
               <th>Model</th>
-              <th>Score</th>
+              <th>Overall Index</th>
               <th>Coding</th>
               <th>Math</th>
               <th>Agents</th>
@@ -236,7 +236,7 @@ export function Leaderboard({ models, orgs }: { models: Slim[]; orgs: { id: stri
                 <td className="tnum">{m.cats.coding == null ? "—" : formatScore(m.cats.coding)}</td>
                 <td className="tnum">{m.cats.math == null ? "—" : formatScore(m.cats.math)}</td>
                 <td className="tnum">{m.cats.agents == null ? "—" : formatScore(m.cats.agents)}</td>
-                <td className="tnum">{m.text == null ? "No Elo" : Math.round(m.text)}</td>
+                <td className="tnum">{m.text == null ? "No Elo" : Math.round(m.text).toLocaleString("en-US")}</td>
                 <td className="tnum">
                   {m.price == null ? "No price" : (
                     <>
@@ -265,10 +265,11 @@ export function Leaderboard({ models, orgs }: { models: Slim[]; orgs: { id: stri
                     <span className="lb-lab">{orgName(m.org)} <OpenTag open={m.open} showClosed /></span>
                   </span>
                 </Link>
-                <b className="tnum">{formatScore(m.si)}</b>
+                <b className="tnum">{m.si == null ? "—" : formatScore(m.si)}</b>
               </div>
               <dl className="lb-card-grid">
-                <div><dt>Arena Elo</dt><dd className="tnum">{m.text == null ? "No Elo" : Math.round(m.text)}</dd></div>
+                <div><dt>Overall Index</dt><dd className="tnum">{m.si == null ? "—" : formatScore(m.si)}</dd></div>
+                <div><dt>Arena Elo</dt><dd className="tnum">{m.text == null ? "No Elo" : Math.round(m.text).toLocaleString("en-US")}</dd></div>
                 <div><dt>Coding</dt><dd className="tnum">{m.cats.coding == null ? "—" : formatScore(m.cats.coding)}</dd></div>
                 <div><dt>Math</dt><dd className="tnum">{m.cats.math == null ? "—" : formatScore(m.cats.math)}</dd></div>
                 <div><dt>Agents</dt><dd className="tnum">{m.cats.agents == null ? "—" : formatScore(m.cats.agents)}</dd></div>
@@ -288,7 +289,7 @@ export function Leaderboard({ models, orgs }: { models: Slim[]; orgs: { id: stri
       </div>
       <ScoreNote />
       <p className="note">
-        Score, coding, math, and agents are 0–100. Arena Elo is a separate human-vote rating, usually between 1000 and 1600.
+        Overall Index, coding, math, and agents are 0–100. Arena Elo is a separate human-vote rating, usually between 1,000 and 1,600.
         Blended price is 3 input tokens per 1 output token. A missing value is unknown, not zero.
         {family ? " One row per release keeps the highest-scoring effort. Turn that off to see every setting." : " Every effort setting is listed."}
       </p>

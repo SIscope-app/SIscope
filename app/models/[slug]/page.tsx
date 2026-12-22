@@ -155,7 +155,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
       />
       <div className="page-head">
         <div className="crumbs">
-          <Link href="/leaderboard">Ranking</Link> / {orgName(m.org)}
+          <Link href="/leaderboard">Leaderboard</Link> / {orgName(m.org)}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
           <Avatar org={m.org} size={48} />
@@ -170,25 +170,25 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
         </div>
         <div className="kf" role="list" aria-label="Key facts">
           <div className="card stat lead" role="listitem">
-            <div className="k">SIscope score <ScoreHint leader={formatScore(ranked[0]?.si)} /></div>
-            <div className="v">{m.si != null ? <>{formatScore(m.si)}{missingCats ? <small> provisional</small> : null}</> : provisional != null ? <>{formatScore(provisional)}<small> provisional</small></> : <span className="nodata" style={{ fontSize: 17 }}>No score yet</span>}</div>
-            <div className="d">{m.si != null ? `${formatRank(m.siRank, ranked.length)}. ${higherThanLine(m.siRank, ranked.length) ?? ""} Not an Arena rank.` : provisional != null ? `Provisional. ${Math.round(m.coverage * 100)}% of the weight is measured, under the ${COVERAGE_GATE * 100}% gate, so this is not in the main ranking.` : `${Math.round(m.coverage * 100)}% of the weight is measured. A score needs ${COVERAGE_GATE * 100}%.`}</div>
-          </div>
-          <div className="card stat" role="listitem">
-            <div className="k">List price</div>
-            <div className="v">{price.kind === "unknown" ? <span className="nodata" style={{ fontSize: 17 }}>{price.short}</span> : <>{formatListPrice(m.price)}</>}</div>
-            <div className="d">{m.price ? `Blended ${fmtPrice(m.price.blended_per_m)} per 1M, from OpenRouter.` : "No public list price. That is unknown, not free."}</div>
+            <div className="k">Overall rank</div>
+            <div className="v">{m.siRank != null ? `#${m.siRank}` : <span className="nodata" style={{ fontSize: 17 }}>Unranked</span>}</div>
+            <div className="d">{m.si != null ? `${formatRank(m.siRank, ranked.length)}. ${higherThanLine(m.siRank, ranked.length) ?? ""}` : provisional != null ? `Provisional. ${Math.round(m.coverage * 100)}% of the weight is measured, under the ${COVERAGE_GATE * 100}% gate, so this is not in the main ranking.` : `${Math.round(m.coverage * 100)}% of the weight is measured. An index needs ${COVERAGE_GATE * 100}%.`}</div>
           </div>
           {(() => {
             const a = m.arena.text;
             return (
               <div className="card stat" role="listitem">
-                <div className="k">Arena text rank</div>
-                <div className="v">{a ? `#${textMargin && textMargin.to !== textMargin.from ? `${textMargin.from}–${textMargin.to}` : a.rank}` : <span className="nodata" style={{ fontSize: 17 }}>Not on board</span>}</div>
-                <div className="d">{a ? `of ${a.board_size}${textMargin?.tied ? " · tied within margin" : ""} · ${Math.round(a.rating!)} Elo` : "Not on this board. That is not a zero."}</div>
+                <div className="k">Arena Elo</div>
+                <div className="v">{a?.rating != null ? `${Math.round(a.rating).toLocaleString("en-US")} Elo` : <span className="nodata" style={{ fontSize: 17 }}>Not on board</span>}</div>
+                <div className="d">{a ? `Arena text #${textMargin && textMargin.to !== textMargin.from ? `${textMargin.from}–${textMargin.to}` : a.rank} of ${a.board_size}${textMargin?.tied ? " · tied within margin" : ""}` : "Not on this board. That is not a zero."}</div>
               </div>
             );
           })()}
+          <div className="card stat" role="listitem">
+            <div className="k">Blended price</div>
+            <div className="v">{price.kind === "unknown" ? <span className="nodata" style={{ fontSize: 17 }}>{price.short}</span> : <>{m.price ? fmtPrice(m.price.blended_per_m) : price.short}</>}</div>
+            <div className="d">{m.price ? `${formatListPrice(m.price)} per 1M, from OpenRouter.` : "No public list price. That is unknown, not free."}</div>
+          </div>
           <div className="card stat" role="listitem">
             <div className="k">Context window</div>
             <div className="v">{m.price?.context_length ? formatContext(m.price.context_length) : <span className="nodata" style={{ fontSize: 17 }}>{formatContext(null)}</span>}</div>
@@ -221,6 +221,11 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
             <div className="v" style={{ fontSize: 20, paddingBlock: 4 }}>{formatAsOf(dates.arenaBoard ?? dates.epochRuns[0] ?? dates.priceAsOf)}</div>
             <div className="d">{dates.arenaBoard ? `Ranking published${dates.arenaFetched ? ` · fetched ${fmtDate(dates.arenaFetched)}` : ""}` : dates.epochRuns.length ? "When the test was run, not when we fetched it" : "OpenRouter list price"}</div>
           </div>
+        </div>
+        <div className="card stat" role="listitem" style={{ marginTop: 12 }}>
+          <div className="k">Overall Index <ScoreHint leader={formatScore(ranked[0]?.si)} /></div>
+          <div className="v">{m.si != null ? <>{formatScore(m.si)}<small> / 100</small>{missingCats ? <small> provisional</small> : null}</> : provisional != null ? <>{formatScore(provisional)}<small> provisional</small></> : <span className="nodata" style={{ fontSize: 17 }}>No index yet</span>}</div>
+          <div className="d">Composite of coding, agents, reasoning, math, chat, and instructions. Not an Arena rank.</div>
         </div>
         <ScoreNote coverage={`${cov.n} of ${cov.total} categories measured.`} />
         <section className="section">
@@ -301,14 +306,14 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
             {siblings.slice(0, 6).map((s) => (
               <Link key={s.slug} href={`/models/${s.slug}`} className="src">
                 {s.variant ?? "Default"}
-                {s.si != null ? ` · ${s.si.toFixed(0)}` : provisionalScore(s.cats) != null ? ` · ${provisionalScore(s.cats)!.toFixed(0)} provisional` : " · no score yet"}
+                {s.siRank != null ? ` · #${s.siRank}` : s.si != null ? ` · index ${s.si.toFixed(0)}` : provisionalScore(s.cats) != null ? ` · ${provisionalScore(s.cats)!.toFixed(0)} provisional` : " · unranked"}
               </Link>
             ))}
           </div>
         )}
         <p className="score-note">{scoreFootnote(m.cats, m.coverage, m.si)}</p>
         {when ? <p className="score-note">{when}</p> : null}
-        <p className="score-note">The SIscope score is not an Arena rank. A board with no result is missing data, not a zero.</p>
+        <p className="score-note">The Overall Index is not an Arena rank. A board with no result is missing data, not a zero.</p>
         <details className="score-note">
           <summary>Arena text rank by prompt type</summary>
           <ul style={{ margin: "8px 0 0", padding: 0, listStyle: "none", display: "grid", gap: 4 }}>
@@ -401,7 +406,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
                   <span className="barw">
                     <span className={`bar ${m.open ? "open" : ""}`} style={{ width: `${Math.max(2, e.score * 100)}%` }} />
                   </span>
-                  <div style={{ fontSize: 13.5, color: "var(--muted)" }}>{b?.description}{b?.in_score === false ? " Shown here. Not part of the SIscope score." : ""}</div>
+                  <div style={{ fontSize: 13.5, color: "var(--muted)" }}>{b?.description}{b?.in_score === false ? " Shown here. Not part of the Overall Index." : ""}</div>
                   <div style={{ fontSize: 13, color: "var(--faint)" }}>
                     {e.pct != null ? `Better than ${Math.round(e.pct)}% of the reference cohort. ` : ""}
                     {e.approx ? `Tested with a different setting (${e.tested_as}). ` : ""}

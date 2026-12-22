@@ -103,7 +103,7 @@ export function Compare({ models, defaults, benches }: { models: Slim[]; default
   });
 
   const tiles: Tile[] = [
-    { k: "si", title: "SIscope score", desc: "Place among models with a score. Not an Arena rank, and not a percentage.", src: { href: "/methodology", label: "How it works", internal: true }, get: (m) => m.si, fmt: (v, m) => scoreWithRank(v, m.rank, models.filter((x) => x.rank != null).length), best: "hi", width: pctW, empty: "No score yet" },
+    { k: "si", title: "Overall Index", desc: "0–100 composite of coding, agents, reasoning, math, chat, and instructions. Place among ranked models. Not an Arena rank, and not a percentage.", src: { href: "/methodology", label: "How it works", internal: true }, get: (m) => m.si, fmt: (v, m) => scoreWithRank(v, m.rank, models.filter((x) => x.rank != null).length), best: "hi", width: pctW, empty: "No index yet" },
     arenaTile("text", "Arena text Elo", "Blind human votes on chat answers. Elo, not a 0–100 score.", (m) => m.textRank),
     arenaTile("webdev", "Arena WebDev Elo", "Human votes on web apps the models build. Elo, not a 0–100 score.", (m) => m.webdevRank),
     arenaTile("vision", "Arena vision Elo", "Human votes on questions about images. Elo, not a 0–100 score.", (m) => m.visionRank),

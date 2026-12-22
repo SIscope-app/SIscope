@@ -7,7 +7,7 @@ import { headlineEligible } from "@/lib/score";
 import { og } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Pick a model",
+  title: "Find a model",
   description: "One recommendation for the job, plus a cheaper option, an open-weight option, and the runner-up. The choice stays in the link.",
   alternates: { canonical: "/pick" },
   openGraph: og("/pick"),
@@ -31,7 +31,7 @@ export default async function Page() {
   return (
     <div className="wrap">
       <div className="page-head">
-        <SectionHeader as="h1" kicker="Pick" title="Pick a model for the job" sub="Choose the job and how much cost matters. One recommendation from this snapshot, with the reason. Nothing is sent anywhere." />
+        <SectionHeader as="h1" kicker="Find a model" title="Match a model to the task" sub="Choose the task and how much cost matters. One recommendation from this snapshot, with the reason. Nothing is sent anywhere." />
       </div>
       <Suspense fallback={<p className="note">Loading the picker.</p>}>
         <Picker models={models} />

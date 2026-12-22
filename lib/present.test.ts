@@ -98,13 +98,14 @@ test("homepage picks are three distinct non-empty settings", () => {
   assert.equal(d.overall.name, "Overall (High)");
   assert.equal(d.open.name, settingLabel(open.base, open.variant));
   assert.equal(d.value.name, settingLabel(value.base, value.variant));
-  assert.equal(d.overall.rankKind, "SIscope 0–100");
-  assert.equal(d.open.rankKind, "SIscope 0–100");
-  assert.equal(d.value.rankKind, "SIscope 0–100");
+  assert.equal(d.overall.rankKind, "#1 of 4");
+  assert.equal(d.open.rankKind, "#20 overall");
+  assert.equal(d.value.rankKind, "#12 overall");
   assert.equal(d.value.score, value.si!.toFixed(0));
   assert.match(d.overall.reason, /rank #27/);
   assert.doesNotMatch(d.overall.reason, /rank #1 of/);
-  assert.match(d.value.reason, /SIscope score/);
+  assert.match(d.value.reason, /Overall Index/);
+  assert.match(d.overall.metrics, /Arena #27/);
   assert.match(d.value.glance, /At or under \$1\/1M blended/);
   const slugs = [d.overall.slug, d.open.slug, d.value.slug];
   assert.equal(new Set(slugs).size, 3);
@@ -123,9 +124,9 @@ test("an empty value card falls back to the next stated cap", () => {
   const value = fixtureModel({ slug: "value-3", base: "Value", si: 66, siRank: 4, price: fixturePrice(2.4), comp: eligibleComp, open: false });
   const d = buildDecisions([overall, pricey, open, value], [overall, pricey, open, value]);
   assert.equal(d.value.slug, value.slug);
-  assert.equal(d.value.kicker, "Best value");
+  assert.equal(d.value.kicker, "Best value (≤ $3/1M)");
   assert.match(d.value.glance, /At or under \$3\/1M blended/);
-  assert.match(d.value.reason, /Nothing scored 75/);
+  assert.match(d.value.reason, /Overall Index of 75/);
   assert.equal(new Set([d.overall.slug, d.open.slug, d.value.slug]).size, 3);
   for (const card of [d.overall, d.open, d.value]) assert.ok(card.score);
 });
@@ -209,7 +210,7 @@ test("compare summary states ties, supported savings, and unknown prices", () =>
     { slug: "value", name: "Value (Pro)", si: 90, cats: { coding: 70 }, price: 0.5 },
   ];
   const { summary, limits } = compareSummary(rows);
-  assert.match(summary, /Opus \(High\) leads on SIscope score \(99\)/);
+  assert.match(summary, /Opus \(High\) leads on Overall Index \(99\)/);
   assert.match(summary, /Opus \(Max\) leads Coding \(100\.0\)/);
   assert.match(summary, /tie on Chat|Chat/);
   assert.match(summary, /only Opus \(Max\) has Agents/);
@@ -231,7 +232,7 @@ test("compare summary states ties, supported savings, and unknown prices", () =>
     { slug: "a", name: "A (High)", si: 88.21, cats: { math: 70.01 }, price: 2 },
     { slug: "b", name: "B (High)", si: 88.24, cats: { math: 70.04 }, price: 2 },
   ]);
-  assert.match(tied.summary, /tie on SIscope score \(88\)/);
+  assert.match(tied.summary, /tie on Overall Index \(88\)/);
   assert.match(tied.summary, /tie on Math/);
   const near = compareSummary([
     { slug: "h", name: "Opus (High)", si: 99, cats: { coding: 99.8 }, price: 8 },
@@ -243,12 +244,12 @@ test("compare summary states ties, supported savings, and unknown prices", () =>
 
 test("empty detail groups are the ones nobody has", () => {
   const tiles = [
-    { title: "SIscope score", has: true },
+    { title: "Overall Index", has: true },
     { title: "Agent arena", has: false },
     { title: "SWE-bench", has: false },
   ];
   const split = splitCovered(tiles, (t) => t.has);
-  assert.deepEqual(split.shown.map((t) => t.title), ["SIscope score"]);
+  assert.deepEqual(split.shown.map((t) => t.title), ["Overall Index"]);
   assert.deepEqual(split.hidden.map((t) => t.title), ["Agent arena", "SWE-bench"]);
 });
 
@@ -272,7 +273,9 @@ test("a headline score keeps its rank, and the scale sentence uses the live lead
   assert.equal(higherThanLine(1, 414), "Higher than every other ranked model.");
   assert.equal(higherThanLine(2, 100), "Higher than 98% of ranked models.");
   const line = scoreScaleSentence("84");
-  assert.match(line, /current leader scores 84/);
+  assert.match(line, /current leader is 84/);
+  assert.match(line, /Overall Index/);
+  assert.doesNotMatch(line, /SIscope score/);
   assert.match(line, /100 would mean first on every test/);
   assert.doesNotMatch(line, /85/);
 });
@@ -283,7 +286,9 @@ test("the pages wire exact settings, compare summary, and an unknown-model noind
   const missing = readFileSync("app/not-found.tsx", "utf8");
   const model = readFileSync("app/models/[slug]/page.tsx", "utf8");
   assert.match(home, /buildDecisions/);
+  assert.match(home, /Independent AI Model Rankings/);
   assert.match(home, /Arena history through/);
+  assert.doesNotMatch(home, /Use this|USE THIS|SIscope score/);
   assert.match(compare, /compareSummary/);
   assert.match(compare, /popstate/);
   assert.match(compare, /No list price/);

@@ -27,12 +27,12 @@ function ValueBands() {
   return (
     <section className="section">
       <h2 className="h2">Best score in each price band</h2>
-      <p className="sub">Blended list price, three input tokens per output token. A model is on the frontier when no other model is both cheaper and higher scoring. The band leader is the highest SIscope Score at or under that cap.</p>
+      <p className="sub">Blended list price, three input tokens per output token. A model is on the frontier when no other model is both cheaper and higher on the Overall Index. The band leader is the highest Overall Index at or under that cap.</p>
       <ul>
         {bands.map((b) => (
           <li key={b.cap}>
             <Link href={`/models/${b.model.slug}`}>At or under ${b.cap < 1 ? b.cap.toFixed(2) : b.cap}/1M: {b.model.name}</Link>
-            {` · score ${formatScore(b.model.si)} · $${b.model.price.toFixed(2)} blended`}
+            {` · Overall Index ${formatScore(b.model.si)} · $${b.model.price.toFixed(2)} blended`}
           </li>
         ))}
       </ul>
@@ -130,7 +130,7 @@ export default async function Page({ params }: PageProps<"/best/[task]">) {
                       <OpenTag open={m.open} />
                     </Link>
                     <div style={{ color: "var(--muted)", fontSize: 14 }}>
-                      {t.metric}: <b style={{ color: "var(--text)" }}>{t.metric.startsWith("SIscope") ? formatScore(m.si) : disp(t.get(m)!)}</b>
+                      {t.metric}: <b style={{ color: "var(--text)" }}>{t.metric === "Overall Index" ? formatScore(m.si) : disp(t.get(m)!)}</b>
                       {` · ${formatListPrice(m.price)}`}
                     </div>
                     <div style={{ color: "var(--faint)", fontSize: 12.5 }}>
@@ -159,7 +159,7 @@ export default async function Page({ params }: PageProps<"/best/[task]">) {
               <BarRows items={top.map(({ m, v }) => ({ slug: m.slug, name: m.name, base: m.base, variant: m.variant, org: m.org, open: m.open, value: v, display: disp(v) }))} floor={floor} />
             </div>
             <p className="note">Based on {t.sourceNote} {floor === 0 ? "The bar axis starts at 0." : `The bar axis starts at ${floor}, not 0.`} {r.length} models have data for this task.</p>
-            {t.metric.startsWith("SIscope") ? <ScoreNote /> : null}
+            {t.metric === "Overall Index" ? <ScoreNote /> : null}
             {t.slug === "cheap" && (
               <ValueBands />
             )}

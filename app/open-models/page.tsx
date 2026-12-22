@@ -39,7 +39,7 @@ export default async function Page() {
   const faqs = [
     {
       q: "What is the best open-weight model?",
-      a: best?.si != null ? `${best.name} by ${orgName(best.org)} has the highest SIscope score among models with downloadable weights (${formatScore(best.si)}).` : "No open-weight model has a SIscope score in this snapshot.",
+      a: best?.si != null ? `${best.name} by ${orgName(best.org)} has the highest Overall Index among models with downloadable weights (${formatScore(best.si)}).` : "No open-weight model has an Overall Index in this snapshot.",
     },
     {
       q: "How many parameters do these models have?",
@@ -96,7 +96,7 @@ export default async function Page() {
                 <th>Licence</th>
                 <th>Parameters</th>
                 <th>Context</th>
-                <th>Score</th>
+                <th>Overall Index</th>
                 <th>List price</th>
               </tr>
             </thead>
@@ -139,7 +139,7 @@ export default async function Page() {
             </Link>
           ))}
         </div>
-        <p className="note">{ranked.length} open-weight models. {ranked.filter((m) => m.si == null).length} have no SIscope score. A missing score is not zero.</p>
+        <p className="note">{ranked.length} open-weight models. {ranked.filter((m) => m.si == null).length} have no Overall Index. A missing index is not zero.</p>
       </section>
 
       <section className="section prose">

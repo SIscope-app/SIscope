@@ -9,8 +9,8 @@ import { SectionHeader } from "@/components/ui";
 import { CATEGORIES, COVERAGE_GATE, SCORE_DATE, SCORE_VERSION, STALE_AFTER_DAYS, effectiveSourceShares } from "@/lib/score";
 
 export const metadata: Metadata = {
-  title: "How the score is built",
-  description: `How the SIscope score is built, version ${SCORE_VERSION}. Published weights, named sources, and no invented results.`,
+  title: "How the Overall Index is built",
+  description: `How the Overall Index is built, version ${SCORE_VERSION}. Published weights, named sources, and no invented results.`,
   alternates: { canonical: "/methodology" }, openGraph: og("/methodology"),
 };
 
@@ -26,7 +26,7 @@ export default async function Page() {
   return (
     <div className="wrap">
       <div className="page-head">
-        <SectionHeader as="h1" kicker={`Methodology · v${SCORE_VERSION} · ${fmtDate(SCORE_DATE)}`} title="The score, in the open" sub={`${scoreScaleSentence(leader)} The comparison set is the Arena agent board, so older models on the text board do not pull every recent model toward 90.`} />
+        <SectionHeader as="h1" kicker={`Methodology · v${SCORE_VERSION} · ${fmtDate(SCORE_DATE)}`} title="How the Overall Index is built" sub={`${scoreScaleSentence(leader)} The comparison set is the Arena agent board, so older models on the text board do not pull every recent model toward 90.`} />
       </div>
 
       <section className="section" style={{ marginTop: 8 }}>
@@ -99,7 +99,7 @@ export default async function Page() {
           Arena lists each model with its reasoning setting (for example &quot;High&quot; or &quot;Max&quot;), and we treat each one as its own entry. An Epoch AI result is attached only when it is clearly the same model and the same setting: same reasoning level, same thinking budget, and the same dated snapshot. If Epoch published more than one run, we keep the latest run and its mean score. If Epoch tested a different setting or snapshot, we leave it out rather than guess. A list price attaches only when the Arena date matches the OpenRouter id suffix or that listing&apos;s created date. An undated Arena name does not take a dated listing, and a version such as 4.20 is not read as a date. The matched price applies to every reasoning setting of that snapshot, because providers charge the same per token; higher settings just use more tokens. The figure on the page is input and output per 1M tokens. The blended price, three input tokens per output token, stays in the detail and in the budget filters.
         </p>
         <p>
-          A SIscope rank and an Arena rank answer different questions. SIscope overall is the weighted score of the categories we measured. Arena text, WebDev and agent are separate vote boards. One setting can lead the SIscope score while another setting of the same model leads WebDev, and neither result is wrong. The board date is when Arena published that ranking. The fetch date is when we copied the dataset. An Epoch run date is when that test was executed. Those are not the same day.
+          An overall rank and an Arena rank answer different questions. The Overall Index is the weighted composite of the categories we measured. Arena text, WebDev and agent are separate vote boards. One setting can lead the Overall Index while another setting of the same model leads WebDev, and neither result is wrong. The board date is when Arena published that ranking. The fetch date is when we copied the dataset. An Epoch run date is when that test was executed. Those are not the same day. The JSON download still stores this composite as <code>siscope.score</code>.
         </p>
         <h2>Price</h2>
         <p>

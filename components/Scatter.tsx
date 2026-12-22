@@ -11,7 +11,7 @@ function px(v: number): number {
 
 export type ScatterPt = { slug: string; name: string; base: string; variant?: string | null; org: string; open: boolean; x: number; y: number; xin: number; xout: number };
 
-export function Scatter({ pts, filter, yLabel = "SIscope score" }: { pts: ScatterPt[]; filter: "all" | "open" | "closed"; yLabel?: string }) {
+export function Scatter({ pts, filter, yLabel = "Overall Index" }: { pts: ScatterPt[]; filter: "all" | "open" | "closed"; yLabel?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [W, setW] = useState(680);
   const [tip, setTip] = useState<{ p: ScatterPt; x: number; y: number } | null>(null);
@@ -25,7 +25,7 @@ export function Scatter({ pts, filter, yLabel = "SIscope score" }: { pts: Scatte
   }, []);
   const narrow = W < 520;
   const H = Math.round(narrow ? W * 0.95 : W * 0.56);
-  const m = { l: narrow ? 40 : 52, r: 14, t: 18, b: 46 };
+  const m = { l: narrow ? 48 : 64, r: 14, t: 18, b: 52 };
   const xsVals = pts.map((p) => p.x);
   const xmin = Math.max(0.02, Math.min(...xsVals) * 0.8),
     xmax = Math.max(...xsVals) * 1.25;
@@ -75,10 +75,10 @@ export function Scatter({ pts, filter, yLabel = "SIscope score" }: { pts: Scatte
           </text>
         ))}
         <text x={px((W + m.l) / 2)} y={H - 6} textAnchor="middle" fill="var(--muted)" fontSize={13}>
-          {narrow ? "Price per 1M tokens →" : "List price per 1M tokens (3 in : 1 out, log scale) →"}
+          {narrow ? "Blended $/1M →" : "Blended API price ($ per 1M tokens, log scale) →"}
         </text>
-        <text transform={`translate(13 ${px((H - m.b + m.t) / 2)}) rotate(-90)`} textAnchor="middle" fill="var(--muted)" fontSize={13}>
-          {ymin > 0 ? `Smarter → (from ${ymin}, not 0)` : "Smarter →"}
+        <text transform={`translate(13 ${px((H - m.b + m.t) / 2)}) rotate(-90)`} textAnchor="middle" fill="var(--muted)" fontSize={12}>
+          {ymin > 0 ? `Overall Index (0–100, from ${ymin})` : "Overall Index (0–100)"}
         </text>
         <path d={fr.map((p, i) => (i ? "L" : "M") + lx(p.x) + " " + ly(p.y)).join(" ")} fill="none" stroke="var(--muted)" strokeWidth={2} strokeDasharray="5 4" opacity={0.75} />
         {pts.map((p) => {

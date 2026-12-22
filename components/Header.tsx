@@ -9,7 +9,7 @@ const LINKS = [
   { href: "/leaderboard", label: "Leaderboard" },
   { href: "/best", label: "Best for" },
   { href: "/compare", label: "Compare" },
-  { href: "/pick", label: "Pick a model" },
+  { href: "/pick", label: "Find a model" },
   { href: "/tools/cost", label: "Cost" },
 ];
 // The mobile menu also carries the reference pages. The bottom tab bar stays at five items.

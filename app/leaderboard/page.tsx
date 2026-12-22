@@ -5,12 +5,11 @@ import { allModels, ensureData, slim, siRanked, SOURCES } from "@/lib/data";
 import { SectionHeader } from "@/components/ui";
 import { formatScore } from "@/lib/facts";
 import { SCORE_VERSION } from "@/lib/score";
-import { scoreScaleSentence } from "@/lib/score-copy";
 import { SITE, og } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Leaderboard",
-  description: "Compare AI models by SIscope score, Arena Elo, coding, math, agents, blended price, and context. One row per release by default.",
+  description: "Compare AI models by overall rank, Arena Elo, coding, math, agents, blended price, and context. One row per release by default.",
   alternates: { canonical: "/leaderboard" }, openGraph: og("/leaderboard"),
 };
 
@@ -37,7 +36,7 @@ export default async function Page() {
             {
               "@type": "Dataset",
               name: "SIscope model leaderboard",
-              description: `Public votes, written tests, and list prices behind the SIscope score, version ${SCORE_VERSION}. A missing value is unknown, not zero.`,
+              description: `Public votes, written tests, and list prices behind the Overall Index, version ${SCORE_VERSION}. A missing value is unknown, not zero.`,
               url: `${SITE.url}/leaderboard`,
               version: SCORE_VERSION,
               creator: { "@type": "Organization", name: "SIscope" },
@@ -52,7 +51,7 @@ export default async function Page() {
         }}
       />
       <div className="page-head">
-        <SectionHeader as="h1" kicker="Leaderboard" title="The models worth considering now" sub={<>{scoreScaleSentence(formatScore(top[0]?.si))} Arena Elo is listed separately. Score v{SCORE_VERSION}.</>} />
+        <SectionHeader as="h1" kicker="Leaderboard" title="Independent model rankings" sub={<>Ranked by overall rank, Arena Elo, coding, math, agents, blended price, and context. The Overall Index is a 0–100 composite used for sorting. Current leader: {formatScore(top[0]?.si)}. Index v{SCORE_VERSION}.</>} />
       </div>
       <Leaderboard models={sorted.map(slim)} orgs={orgs} />
     </div>

@@ -19,7 +19,7 @@ export type BudgetPick = {
   href: string;
 };
 
-/** Highest SIscope score at or under each cap. A cap is skipped when it names the same model as a tighter cap. */
+/** Highest Overall Index at or under each cap. A cap is skipped when it names the same model as a tighter cap. */
 export function budgetPicks(ranked: Enriched[]): BudgetPick[] {
   const out: BudgetPick[] = [];
   let previous = "";

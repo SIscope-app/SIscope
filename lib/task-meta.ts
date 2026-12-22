@@ -1,7 +1,7 @@
 import type { IconName } from "@/components/Icons";
 
 export const CHEAP_MAX = 1; // USD per 1M tokens, blended 3:1
-/** "Best value" must also be genuinely good: a minimum SIscope score, not just cheap. */
+/** "Best value" must also be genuinely good: a minimum Overall Index, not just cheap. */
 export const VALUE_MIN_SI = 75;
 
 /** Enough of a model for a job score. Kept free of the snapshot loader so the browser can import it. */
@@ -105,10 +105,10 @@ export const TASKS: Task[] = [
     short: "Open",
     icon: "open",
     question: "What is the best open-weight AI model?",
-    metric: "SIscope score",
-    unit: "SIscope score",
+    metric: "Overall Index",
+    unit: "Overall Index",
     scale: "pct",
-    sourceNote: "SIscope score (Arena + Epoch AI), limited to models whose weights you can download.",
+    sourceNote: "Overall Index (Arena + Epoch AI), limited to models whose weights you can download.",
     intro: "Models you can download and run on your own hardware or cloud.",
     get: (m) => m.si,
     filter: (m) => m.open,
@@ -119,10 +119,10 @@ export const TASKS: Task[] = [
     short: "Cheap",
     icon: "value",
     question: "What is the best cheap AI model?",
-    metric: "SIscope score",
-    unit: "SIscope score",
+    metric: "Overall Index",
+    unit: "Overall Index",
     scale: "pct",
-    sourceNote: `SIscope score, limited to models with a public list price of $${CHEAP_MAX} or less per 1M tokens (3 input : 1 output) on OpenRouter.`,
+    sourceNote: `Overall Index, limited to models with a public list price of $${CHEAP_MAX} or less per 1M tokens (3 input : 1 output) on OpenRouter.`,
     intro: "The smartest models that cost very little to run at scale.",
     get: (m) => m.si,
     filter: (m) => !!m.price && m.price.blended_per_m <= CHEAP_MAX,

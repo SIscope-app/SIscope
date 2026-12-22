@@ -77,7 +77,7 @@ export default async function Page() {
         <div className="sh">
           <div>
             <h2 className="h2">Arena Agent board</h2>
-            <p className="sub">What it measures: real multi-step agent sessions, scored from user signals on Arena. This is not the SIscope Score. Date: {fmtDate(aa.publish_date)}.{olderThan90(aa.publish_date) ? " Old: this file is more than 90 days before the snapshot." : ""} {fmtInt(aa.rows.reduce((a, r) => a + (r.sessions ?? 0), 0))} sessions in the file.</p>
+            <p className="sub">What it measures: real multi-step agent sessions, scored from user signals on Arena. This is not the Overall Index. Date: {fmtDate(aa.publish_date)}.{olderThan90(aa.publish_date) ? " Old: this file is more than 90 days before the snapshot." : ""} {fmtInt(aa.rows.reduce((a, r) => a + (r.sessions ?? 0), 0))} sessions in the file.</p>
           </div>
           <Link className="more" href="/best/agents">Best for agents →</Link>
         </div>

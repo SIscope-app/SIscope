@@ -36,7 +36,7 @@ function dollar(v: number, body: string): string {
 /**
  * Full list price. $0 stays $0. At least two decimal places, and digits past
  * the cent through four places when the price is not an even cent ($0.025, $1.2505).
- * Use this in detail lines, tooltips and the cost calculator.
+ * Shown in detail lines, tooltips and the cost calculator.
  */
 export function fmtPriceExact(v: number | null | undefined): string {
   if (v == null || !Number.isFinite(v)) return "n/a";

@@ -31,7 +31,7 @@ function valueOf(m: Enriched, task: Task | null): number | null {
 
 function reason(m: Enriched, task: Task | null, why: string): string {
   const score = valueOf(m, task);
-  const metric = task ? task.metric : "SIscope score";
+  const metric = task ? task.metric : "Overall Index";
   const shown = task?.scale === "elo" && score != null ? String(Math.round(score)) : formatScore(score);
   const price = formatListPrice(m.price);
   const weights = m.open ? "open weights" : "closed weights";
@@ -134,10 +134,10 @@ export function advise(rows: AdviseRow[], query: { use: UseId; quality: number }
   if (!first) return { primary: null, alternatives: [], empty: "No model in this snapshot matches that use." };
   const alternatives: AdviseAlt[] = [];
   const runner = ranked.find((r) => r.row.slug !== first.row.slug);
-  if (runner) alternatives.push({ kind: "runner-up", slug: runner.row.slug, name: runner.row.name, line: `Next on this list. ${formatScore(runner.row.si)} on the SIscope Score.` });
+  if (runner) alternatives.push({ kind: "runner-up", slug: runner.row.slug, name: runner.row.name, line: `Next on this list. Overall Index ${formatScore(runner.row.si)}.` });
   const cheaper = [...ranked].filter((r) => r.row.slug !== first.row.slug && r.row.price != null && (first.row.price == null || r.row.price < first.row.price)).sort((a, b) => a.row.price! - b.row.price!)[0];
   if (cheaper) alternatives.push({ kind: "cheaper", slug: cheaper.row.slug, name: cheaper.row.name, line: `Lower list price. ${formatListPrice({ input_per_m: cheaper.row.priceIn ?? cheaper.row.price!, output_per_m: cheaper.row.priceOut ?? cheaper.row.price! })}.` });
   const open = ranked.find((r) => r.row.open && r.row.slug !== first.row.slug && r.row.slug !== cheaper?.row.slug);
-  if (open) alternatives.push({ kind: "open-weight", slug: open.row.slug, name: open.row.name, line: `Open weights. SIscope Score ${formatScore(open.row.si)}.` });
+  if (open) alternatives.push({ kind: "open-weight", slug: open.row.slug, name: open.row.name, line: `Open weights. Overall Index ${formatScore(open.row.si)}.` });
   return { primary: { slug: first.row.slug, name: first.row.name, why: whyLine(first.row, use, first.metric) }, alternatives: alternatives.slice(0, 3), empty: null };
 }
