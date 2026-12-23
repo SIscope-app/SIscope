@@ -18,7 +18,7 @@ export default async function Page() {
   const list = allModels().filter((m) => m.si != null || m.arena.text || m.price);
   const counts = new Map<string, number>();
   for (const m of list) counts.set(m.org, (counts.get(m.org) ?? 0) + 1);
-  const orgs = [...counts.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).map(([id, n]) => ({ id, n }));
+  const orgs = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([id, n]) => ({ id, n }));
   const sorted = [...list].sort((a, b) => (b.si ?? -1) - (a.si ?? -1));
   const top = siRanked().slice(0, 10);
   return (
@@ -51,7 +51,7 @@ export default async function Page() {
         }}
       />
       <div className="page-head">
-        <SectionHeader as="h1" kicker="Leaderboard" title="Independent model rankings" sub={<>Overall Index, Arena Elo, coding, math, agents, blended price, and context. Current leader: {formatScore(top[0]?.si)}. Index v{SCORE_VERSION}.</>} />
+        <SectionHeader as="h1" kicker="Leaderboard" title="Independent model rankings" sub={<>Overall Index, Arena Elo, coding, math, agents, blended price, and context. One row per model release. Current leader: {formatScore(top[0]?.si)}. Index v{SCORE_VERSION}.</>} />
       </div>
       <Leaderboard models={sorted.map(slim)} orgs={orgs} />
     </div>

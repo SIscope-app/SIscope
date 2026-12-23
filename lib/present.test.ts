@@ -307,7 +307,7 @@ test("the pages wire exact settings, compare summary, and an unknown-model noind
   assert.doesNotMatch(home, /Highest Overall Index under a blended price cap/);
   assert.doesNotMatch(home, /ScoreNote|About the Overall Index/);
   assert.match(home, /modelFactLine\(m, \{ rank: false \}\)/);
-  for (const file of ["app/page.tsx", "app/leaderboard/page.tsx", "components/HomePareto.tsx", "components/Leaderboard.tsx", "components/Scatter.tsx"]) {
+  for (const file of ["app/page.tsx", "app/leaderboard/page.tsx", "components/HomePareto.tsx", "components/Leaderboard.tsx", "components/LabBoard.tsx", "components/Scatter.tsx"]) {
     assert.doesNotMatch(readFileSync(file, "utf8"), /Use this|USE THIS|SIscope score/);
   }
   assert.match(compare, /compareSummary/);
