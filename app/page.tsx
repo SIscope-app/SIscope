@@ -46,12 +46,16 @@ function Decision({ card }: { card: DecisionCard }) {
           <OpenTag open={card.open} showClosed />
         </p>
         <p className="decide-score">
-          <b>{card.kind === "coding" ? card.score : card.rankKind}</b>
-          {card.kind === "coding" ? <span className="decide-place">Coding / 100</span> : null}
+          <b>{card.rankKind}</b>
         </p>
       </div>
       <p className="decide-whyline">{card.whyLine}</p>
-      <p className="decide-glance">{card.metrics || card.glance}</p>
+      <dl className="decide-facts">
+        <div><dt>Rank</dt><dd className="tnum">{card.facts.rank}</dd></div>
+        <div><dt>Arena Elo</dt><dd className="tnum">{card.facts.elo}</dd></div>
+        <div><dt>Blended</dt><dd className="tnum">{card.facts.price}</dd></div>
+        <div><dt>Context</dt><dd className="tnum">{card.facts.context}</dd></div>
+      </dl>
     </article>
   );
 }
@@ -142,7 +146,7 @@ export default async function Home() {
       </section>
 
       <Section label="Leaders">
-        <SectionHeader title="Leaders" sub="Overall rank, value, open weights, and coding. Each card names the model, why it leads, and the public numbers behind it." href="/compare" link="Compare" />
+        <SectionHeader title="Leaders" sub="Frontier leader, daily driver, open weights, and coding with agents. Each card names the model, the public numbers, and why it stands out." href="/compare" link="Compare" />
         <div className="decisions">
           {answers.map((card) => (
             <Decision key={card.kind} card={card} />

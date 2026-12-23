@@ -125,6 +125,10 @@ test("homepage glances stay short and keep SIscope separate from Arena", () => {
   assert.match(d.overall.whyLine, /Leads the overall ranking/);
   assert.match(d.overall.metrics, /Arena #27/);
   assert.match(d.coding?.whyLine ?? "", /coding/i);
+  assert.equal(d.overall.kicker, "Frontier Leader");
+  assert.match(d.value.kicker, /Daily Driver/);
+  assert.equal(d.coding?.kicker, "Top for Coding & Agents");
+  assert.equal(d.overall.facts.rank, "#1");
   assert.equal(new Set([d.overall.slug, d.open.slug, d.value.slug]).size, 3);
   assert.doesNotMatch(d.value?.reason ?? "", /\$\d+\.\d{3}/);
 });

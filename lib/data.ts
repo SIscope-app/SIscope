@@ -325,10 +325,15 @@ export type Slim = {
   price: number | null;
   priceIn: number | null;
   priceOut: number | null;
+  priceCache: number | null;
+  license: string;
   ctx: number | null;
   votes: number | null;
+  textLo: number | null;
+  textHi: number | null;
   webdevRank: number | null;
   visionRank: number | null;
+  agentRank: number | null;
   /** Epoch AI scores (0-1), by benchmark id; exact-setting matches only. */
   epoch: Record<string, number>;
   /** OpenRouter model id, for linking to its page. */
@@ -367,10 +372,15 @@ export function slim(m: Enriched): Slim {
     price: m.price?.blended_per_m ?? null,
     priceIn: m.price?.input_per_m ?? null,
     priceOut: m.price?.output_per_m ?? null,
+    priceCache: m.price?.cache_read_per_m ?? null,
+    license: m.model_license,
     ctx: m.price?.context_length ?? null,
     votes: m.arena.text?.votes ?? null,
+    textLo: m.arena.text?.lo ?? null,
+    textHi: m.arena.text?.hi ?? null,
     webdevRank: m.arena.webdev?.rank ?? null,
     visionRank: m.arena.vision?.rank ?? null,
+    agentRank: m.arena.agent?.rank ?? null,
     epoch: Object.fromEntries(m.epoch.map((e) => [e.benchmark, Math.round(e.score * 1000) / 1000])),
     orId: m.price?.openrouter_id ?? null,
     mods: m.price?.modalities_in ?? null,

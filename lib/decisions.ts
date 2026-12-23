@@ -5,7 +5,7 @@ import { allModels, siRanked, type Enriched } from "./data";
 import { measuredAndMissing, settingLabel, compareDefaultSlugs } from "./present";
 import { fmtDate, fmtPrice } from "./format";
 import { CHEAP_MAX, VALUE_MIN_SI } from "./tasks";
-import { formatScore } from "./facts";
+import { formatContext, formatScore } from "./facts";
 import { headlineEligible } from "./score";
 import { formatElo, modelFactLine } from "./leaders";
 
@@ -30,6 +30,7 @@ export type DecisionCard = {
   glance: string;
   /** Rank, Arena Elo, blended price, and context. */
   metrics: string;
+  facts: { rank: string; elo: string; price: string; context: string };
   /** Quiet source date. Empty when that card has no dated source. */
   asof: string;
 };
@@ -48,6 +49,15 @@ export type Decisions = {
 const VALUE_CAPS = [CHEAP_MAX, 3, 10];
 const VALUE_FLOORS = [VALUE_MIN_SI, 60];
 
+function cardFacts(m: Enriched): DecisionCard["facts"] {
+  return {
+    rank: m.siRank ? `#${m.siRank}` : "Unranked",
+    elo: m.arena.text?.rating != null ? formatElo(m.arena.text.rating) : "No Arena Elo",
+    price: m.price ? `${fmtPrice(m.price.blended_per_m)}/1M` : "No list price",
+    context: m.price?.context_length ? formatContext(m.price.context_length) : "Unknown context",
+  };
+}
+
 function cardBase(kind: DecisionCard["kind"], m: Enriched, kicker: string, rankKind: string, score: string, unit: string, whyLine: string, glance: string, reason: string, limit: string, asof: string): DecisionCard {
   return {
     kind,
@@ -65,6 +75,7 @@ function cardBase(kind: DecisionCard["kind"], m: Enriched, kicker: string, rankK
     whyLine,
     glance,
     metrics: modelFactLine(m),
+    facts: cardFacts(m),
     reason,
     limit,
     asof,
@@ -95,10 +106,12 @@ function pickOpen(ranked: Enriched[], overall: Enriched): { m: Enriched; role: "
 }
 
 function pickCoding(ranked: Enriched[]): Enriched | null {
-  const measured = ranked.filter((m) => m.cats.coding != null);
+  const both = ranked.filter((m) => m.cats.coding != null && m.cats.agents != null);
+  const measured = both.length ? both : ranked.filter((m) => m.cats.coding != null);
   const eligible = measured.filter((m) => headlineEligible(m.comp));
   const list = eligible.length ? eligible : measured;
-  return [...list].sort((a, b) => b.cats.coding! - a.cats.coding! || (b.si ?? 0) - (a.si ?? 0))[0] ?? null;
+  const score = (m: Enriched) => (m.cats.coding != null && m.cats.agents != null ? (m.cats.coding + m.cats.agents) / 2 : (m.cats.coding ?? 0));
+  return [...list].sort((a, b) => score(b) - score(a) || (b.si ?? 0) - (a.si ?? 0))[0] ?? null;
 }
 
 function pickValue(ranked: Enriched[], taken: Set<string>): { m: Enriched; cap: number | null; floor: number } | null {
@@ -148,12 +161,12 @@ export function buildDecisions(ranked: Enriched[] = siRanked(), pool: Enriched[]
 
   const codingM = pickCoding(list) ?? pickCoding(ranked);
   const codingReason = codingM
-    ? `Highest coding result: ${formatScore(codingM.cats.coding)} out of 100. That figure combines Arena WebDev, Arena coding prompts, and Epoch SWE-bench Verified. It is separate from the Overall Index.`
+    ? `Strongest coding and agents pair: coding ${formatScore(codingM.cats.coding)} and agents ${codingM.cats.agents == null ? "unmeasured" : formatScore(codingM.cats.agents)}. Coding combines Arena WebDev, Arena coding prompts, and Epoch SWE-bench Verified.`
     : "";
   const compareSlugs = compareDefaultSlugs([overallM.slug, openM.slug, valueM.slug]);
-  const valueKicker = valueCap == null ? "Best value" : `Best value (≤ $${capText(valueCap)}/1M)`;
+  const valueKicker = valueCap == null ? "Daily Driver" : `Daily Driver (≤ $${capText(valueCap)}/1M)`;
   return {
-    overall: cardBase("overall", overallM, "#1 overall", `#${overallM.siRank} of ${n}`, formatScore(overallM.si), "", "Leads the overall ranking on public benchmarks and Arena votes.", overallGlance(overallM, n), overallBits.join(" "), gapLimit(overallM), overallM.arena.text ? `Arena text through ${fmtDate(overallM.arena.text.date, { year: false })}` : ""),
+    overall: cardBase("overall", overallM, "Frontier Leader", `#${overallM.siRank} of ${n}`, formatScore(overallM.si), "", "Leads the overall ranking on public benchmarks and Arena votes.", overallGlance(overallM, n), overallBits.join(" "), gapLimit(overallM), overallM.arena.text ? `Arena text through ${fmtDate(overallM.arena.text.date, { year: false })}` : ""),
     value: cardBase(
       "value",
       valueM,
@@ -181,7 +194,7 @@ export function buildDecisions(ranked: Enriched[] = siRanked(), pool: Enriched[]
       openM.arena.text ? `Arena text through ${fmtDate(openM.arena.text.date, { year: false })}` : "",
     ),
     coding: codingM
-      ? cardBase("coding", codingM, "Top for coding", "Coding", formatScore(codingM.cats.coding), "", "Highest coding result, separate from the overall ranking.", codingM.siRank == null ? "No overall rank" : `#${codingM.siRank} overall`, codingReason, gapLimit(codingM), codingM.arena.webdev ? `Arena WebDev through ${fmtDate(codingM.arena.webdev.date, { year: false })}` : "")
+      ? cardBase("coding", codingM, "Top for Coding & Agents", codingM.siRank == null ? "Unranked" : `#${codingM.siRank} of ${n}`, formatScore(codingM.si), "", "Highest combined coding and agents result among ranked models.", codingM.siRank == null ? "No overall rank" : `#${codingM.siRank} overall`, codingReason, gapLimit(codingM), codingM.arena.webdev ? `Arena WebDev through ${fmtDate(codingM.arena.webdev.date, { year: false })}` : "")
       : null,
     compareSlugs,
     compareHref: `/compare?m=${compareSlugs.join(",")}`,
