@@ -18,7 +18,8 @@ import {
   verdictParagraph,
 } from "./present";
 import { CATEGORIES, COVERAGE_GATE, DEFAULT_WEIGHTS, SCORE_VERSION } from "./score";
-import { higherThanLine, scoreScaleSentence, scoreWithRank } from "./score-copy";
+import { higherThanLine, homeMethodSummary, scoreScaleSentence, scoreWithRank } from "./score-copy";
+import { modelFactLine } from "./leaders";
 
 const eligibleComp = {
   "arena.text": 80,
@@ -267,6 +268,13 @@ test("benchmark run dates stay distinct from fetch dates", () => {
   assert.notEqual(facts.epochRuns[0], facts.epochFetched);
 });
 
+test("an open-model fact line can omit the rank when the card already shows it", () => {
+  const line = modelFactLine({ siRank: 20, arena: { text: { rank: 47, rating: 1461 } }, price: { blended_per_m: 2.42, context_length: 1_000_000 } }, { rank: false });
+  assert.doesNotMatch(line, /#20 overall/);
+  assert.match(line, /Arena #47/);
+  assert.match(modelFactLine({ siRank: 20 }), /#20 overall/);
+});
+
 test("a headline score keeps its rank, and the scale sentence uses the live leader", () => {
   assert.equal(scoreWithRank(84.4, 1, 414), "84 · #1 of 414");
   assert.equal(scoreWithRank(null, 1, 10), "No score yet");
@@ -278,6 +286,11 @@ test("a headline score keeps its rank, and the scale sentence uses the live lead
   assert.doesNotMatch(line, /SIscope score/);
   assert.match(line, /100 would mean first on every test/);
   assert.doesNotMatch(line, /85/);
+  const home = homeMethodSummary("84");
+  assert.equal(home.length, 3);
+  assert.match(home[0], /current leader is 84/);
+  assert.match(home[1], /not a percentage/);
+  assert.match(home[2], /Weights:/);
 });
 
 test("the pages wire exact settings, compare summary, and an unknown-model noindex", () => {
@@ -288,7 +301,12 @@ test("the pages wire exact settings, compare summary, and an unknown-model noind
   assert.match(home, /buildDecisions/);
   assert.match(home, /Independent AI Model Rankings/);
   assert.match(home, /Arena history through/);
+  assert.match(home, /Full methodology/);
+  assert.match(home, /homeMethodSummary/);
   assert.doesNotMatch(home, /Use this|USE THIS|SIscope score/);
+  assert.doesNotMatch(home, /Highest Overall Index under a blended price cap/);
+  assert.doesNotMatch(home, /ScoreNote|About the Overall Index/);
+  assert.match(home, /modelFactLine\(m, \{ rank: false \}\)/);
   for (const file of ["app/page.tsx", "app/leaderboard/page.tsx", "components/HomePareto.tsx", "components/Leaderboard.tsx", "components/Scatter.tsx"]) {
     assert.doesNotMatch(readFileSync(file, "utf8"), /Use this|USE THIS|SIscope score/);
   }

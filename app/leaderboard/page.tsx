@@ -51,7 +51,7 @@ export default async function Page() {
         }}
       />
       <div className="page-head">
-        <SectionHeader as="h1" kicker="Leaderboard" title="Independent model rankings" sub={<>Ranked by overall rank, Arena Elo, coding, math, agents, blended price, and context. The Overall Index is a 0–100 composite used for sorting. Current leader: {formatScore(top[0]?.si)}. Index v{SCORE_VERSION}.</>} />
+        <SectionHeader as="h1" kicker="Leaderboard" title="Independent model rankings" sub={<>Overall Index, Arena Elo, coding, math, agents, blended price, and context. Current leader: {formatScore(top[0]?.si)}. Index v{SCORE_VERSION}.</>} />
       </div>
       <Leaderboard models={sorted.map(slim)} orgs={orgs} />
     </div>

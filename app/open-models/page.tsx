@@ -107,7 +107,7 @@ export default async function Page() {
                   <tr key={m.slug}>
                     <td>
                       <Link href={`/models/${m.slug}`} className="nm">
-                        <Avatar org={m.org} size={20} />
+                        <Avatar org={m.org} size={20} decorative />
                         <span className="n">{m.name}</span>
                       </Link>
                       <div className="note" style={{ marginTop: 2 }}>{orgName(m.org)}</div>

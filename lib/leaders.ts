@@ -29,9 +29,9 @@ type FactModel = {
 };
 
 /** Rank, Arena Elo, blended price, and context — the facts a reader can check. */
-export function modelFactLine(m: FactModel): string {
+export function modelFactLine(m: FactModel, opts?: { rank?: boolean }): string {
   const bits: string[] = [];
-  if (m.siRank) bits.push(`#${m.siRank} overall`);
+  if (opts?.rank !== false && m.siRank) bits.push(`#${m.siRank} overall`);
   const text = m.arena?.text;
   if (text?.rating != null) bits.push(`Arena #${text.rank} (${formatElo(text.rating)})`);
   else if (text) bits.push(`Arena #${text.rank}`);

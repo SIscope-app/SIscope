@@ -10,7 +10,7 @@ import { headlineEligible } from "./score";
 import { formatElo, modelFactLine } from "./leaders";
 
 export type DecisionCard = {
-  kind: "overall" | "open" | "value" | "coding";
+  kind: "overall" | "open" | "value" | "coding" | "agents";
   kicker: string;
   rankKind: string;
   slug: string;
@@ -114,6 +114,13 @@ function pickCoding(ranked: Enriched[]): Enriched | null {
   return [...list].sort((a, b) => score(b) - score(a) || (b.si ?? 0) - (a.si ?? 0))[0] ?? null;
 }
 
+function pickAgents(ranked: Enriched[]): Enriched | null {
+  const measured = ranked.filter((m) => m.cats.agents != null);
+  const eligible = measured.filter((m) => headlineEligible(m.comp));
+  const list = eligible.length ? eligible : measured;
+  return [...list].sort((a, b) => (b.cats.agents ?? 0) - (a.cats.agents ?? 0) || (b.si ?? 0) - (a.si ?? 0))[0] ?? null;
+}
+
 function pickValue(ranked: Enriched[], taken: Set<string>): { m: Enriched; cap: number | null; floor: number } | null {
   const priced = ranked.filter((m) => m.price && m.price.blended_per_m > 0 && !taken.has(m.slug));
   const passes: { cap: number; floor: number }[] = [];
@@ -146,11 +153,12 @@ export function buildDecisions(ranked: Enriched[] = siRanked(), pool: Enriched[]
   else overallBits.push("This setting is not on the Arena text board.");
 
   const openKicker = opened.role === "best" ? "Top open-weight" : opened.role === "next" ? "Next open-weight" : "Next ranked model";
+  const openWhy = opened.role === "best" ? "Best downloadable weights on the Overall Index." : opened.role === "next" ? "Next open-weight model after the overall leader." : "Next ranked model with a listed index.";
   const openReason = opened.role === "fallback"
-    ? `No other open-weight model cleared the headline rule, so this card shows the next ranked model.`
+    ? `No other open-weight model cleared the headline coverage rule, so this card shows the next ranked model.`
     : opened.role === "next"
-      ? `The overall leader is already open-weight, so this is the next open-weight model.`
-      : `Highest Overall Index among models with downloadable weights.`;
+      ? `The overall leader already has downloadable weights, so this is the next open-weight model on the same Overall Index.`
+      : `Among models whose weights you can download, this setting has the highest Overall Index. The index is the same 0–100 composite used for the frontier leader.`;
 
   const primary = valueCap === CHEAP_MAX && valueFloor === VALUE_MIN_SI;
   const capLabel = valueCap == null ? "Lowest list price" : `At or under $${capText(valueCap)}/1M blended`;
@@ -160,11 +168,17 @@ export function buildDecisions(ranked: Enriched[] = siRanked(), pool: Enriched[]
   const priceBit = valueM.price ? ` Listed at ${fmtPrice(valueM.price.blended_per_m)} blended per 1M (${fmtPrice(valueM.price.input_per_m)} in / ${fmtPrice(valueM.price.output_per_m)} out).` : "";
 
   const codingM = pickCoding(list) ?? pickCoding(ranked);
-  const codingReason = codingM
-    ? `Strongest coding and agents pair: coding ${formatScore(codingM.cats.coding)} and agents ${codingM.cats.agents == null ? "unmeasured" : formatScore(codingM.cats.agents)}. Coding combines Arena WebDev, Arena coding prompts, and Epoch SWE-bench Verified.`
-    : "";
+  const agentsM = pickAgents(list) ?? pickAgents(ranked);
+  const useAgentsCard = !!(codingM && agentsM && codingM.slug === overallM.slug && agentsM.slug !== overallM.slug);
+  const fourth = useAgentsCard ? agentsM : codingM;
+  const fourthReason = useAgentsCard && agentsM
+    ? `Highest Agents score among ranked models: ${formatScore(agentsM.cats.agents)}. Agents is the Arena Agent board of multi-step tool use. The coding-and-agents pair is already the frontier leader, so this card names the distinct agents leader.`
+    : codingM
+      ? `Strongest coding and agents pair: coding ${formatScore(codingM.cats.coding)} and agents ${codingM.cats.agents == null ? "unmeasured" : formatScore(codingM.cats.agents)}. Coding combines Arena WebDev, Arena coding prompts, and Epoch SWE-bench Verified.`
+      : "";
   const compareSlugs = compareDefaultSlugs([overallM.slug, openM.slug, valueM.slug]);
   const valueKicker = valueCap == null ? "Daily Driver" : `Daily Driver (≤ $${capText(valueCap)}/1M)`;
+  const valueWhy = valueCap == null ? "Lowest listed price among ranked models." : `Highest index at or under $${capText(valueCap)}/1M.`;
   return {
     overall: cardBase("overall", overallM, "Frontier Leader", `#${overallM.siRank} of ${n}`, formatScore(overallM.si), "", "Leads the overall ranking on public benchmarks and Arena votes.", overallGlance(overallM, n), overallBits.join(" "), gapLimit(overallM), overallM.arena.text ? `Arena text through ${fmtDate(overallM.arena.text.date, { year: false })}` : ""),
     value: cardBase(
@@ -174,7 +188,7 @@ export function buildDecisions(ranked: Enriched[] = siRanked(), pool: Enriched[]
       valueM.siRank ? `#${valueM.siRank} overall` : "Ranked",
       formatScore(valueM.si),
       "",
-      valueCap == null ? "Lowest listed price among ranked models." : `Highest Overall Index at or under $${capText(valueCap)} blended per 1M.`,
+      valueWhy,
       capLabel,
       `${valueReason}${priceBit}`,
       gapLimit(valueM),
@@ -187,14 +201,28 @@ export function buildDecisions(ranked: Enriched[] = siRanked(), pool: Enriched[]
       openM.siRank ? `#${openM.siRank} overall` : "Open weights",
       formatScore(openM.si),
       "",
-      opened.role === "best" ? "Highest Overall Index among models with downloadable weights." : opened.role === "next" ? "Next open-weight model. The overall leader is already open." : "Next ranked model. No separate open-weight model cleared the rule.",
+      openWhy,
       opened.role === "fallback" ? `Next rank · #${openM.siRank}` : `Open weights · #${openM.siRank}`,
       openReason,
       gapLimit(openM),
       openM.arena.text ? `Arena text through ${fmtDate(openM.arena.text.date, { year: false })}` : "",
     ),
-    coding: codingM
-      ? cardBase("coding", codingM, "Top for Coding & Agents", codingM.siRank == null ? "Unranked" : `#${codingM.siRank} of ${n}`, formatScore(codingM.si), "", "Highest combined coding and agents result among ranked models.", codingM.siRank == null ? "No overall rank" : `#${codingM.siRank} overall`, codingReason, gapLimit(codingM), codingM.arena.webdev ? `Arena WebDev through ${fmtDate(codingM.arena.webdev.date, { year: false })}` : "")
+    coding: fourth
+      ? cardBase(
+          useAgentsCard ? "agents" : "coding",
+          fourth,
+          useAgentsCard ? "Agents & Tools" : "Top for Coding & Agents",
+          fourth.siRank == null ? "Unranked" : `#${fourth.siRank} of ${n}`,
+          formatScore(fourth.si),
+          "",
+          useAgentsCard ? "Highest Agents score among ranked models." : "Highest combined coding and agents result.",
+          fourth.siRank == null ? "No overall rank" : `#${fourth.siRank} overall`,
+          fourthReason,
+          gapLimit(fourth),
+          useAgentsCard
+            ? fourth.arena.agent ? `Arena agents through ${fmtDate(fourth.arena.agent.date, { year: false })}` : ""
+            : fourth.arena.webdev ? `Arena WebDev through ${fmtDate(fourth.arena.webdev.date, { year: false })}` : "",
+        )
       : null,
     compareSlugs,
     compareHref: `/compare?m=${compareSlugs.join(",")}`,
