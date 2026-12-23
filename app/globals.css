@@ -788,13 +788,13 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .hero-score { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 28px; font-weight: 720; letter-spacing: -0.03em; }
 .hero-rank { font-size: 16px; font-weight: 620; color: var(--muted); letter-spacing: 0; }
 .preview { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
-.preview-row { display: grid; grid-template-columns: 36px 28px minmax(0, 1.2fr) auto 36px auto 56px; gap: 12px; align-items: center; min-height: 52px; padding: 8px 16px; border-top: 1px solid var(--line); min-width: 0; }
+.preview-row { display: grid; grid-template-columns: 36px 28px minmax(0, 1.2fr) 36px auto 64px; gap: 12px; align-items: center; min-height: 52px; padding: 8px 16px; border-top: 1px solid var(--line); min-width: 0; }
 .preview-elo { color: var(--muted); font-size: 13px; white-space: nowrap; }
 .preview-bar { height: 8px; }
-.preview-row .n { min-width: 0; overflow-wrap: anywhere; }
+.preview-row .n { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
 .preview li:first-child .preview-row { border-top: 0; }
 .preview-row:hover { background: var(--card2); }
-.preview-score { font-weight: 680; min-width: 0; }
+.preview-score { font-weight: 680; min-width: 0; white-space: nowrap; text-align: right; }
 .preview-index { font-weight: 740; min-width: 2ch; text-align: right; }
 .pick-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 800px) {
@@ -1020,7 +1020,8 @@ details.score-note summary { cursor: pointer; min-height: 44px; display: inline-
   .lab-peak { min-width: 0; }
 }
 @media (max-width: 640px) {
-  .lab-card-grid { grid-template-columns: 1fr 1fr; }
+  .lab-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lab-card-grid dt { font-size: 10px; }
   .lab-sorts .preset { min-height: 44px; }
 }
 

@@ -211,8 +211,7 @@ export default async function Home() {
               <Link href={`/models/${m.slug}`} className="preview-row">
                 <span className="rk">{i + 1}</span>
                 <Avatar org={m.org} decorative />
-                <span className="n">{m.name}</span>
-                <OpenTag open={m.open} />
+                <span className="n">{m.name} <OpenTag open={m.open} /></span>
                 <span className="preview-index tnum">{formatScore(m.si)}</span>
                 <span className="preview-elo tnum">{m.arena.text ? formatElo(m.arena.text.rating) : "No Elo"}</span>
                 <span className="preview-score tnum">{m.price ? fmtPrice(m.price.blended_per_m) : "No price"}</span>
