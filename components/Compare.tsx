@@ -191,8 +191,14 @@ export function Compare({ models, defaults, benches }: { models: Slim[]; default
               return (
                 <>
                   {value ? <span className="lg">Best value: {settingName(value)}</span> : null}
-                  {cheaper ? <span className="lg">Cheaper: {settingName(cheaper)}</span> : null}
-                  {open ? <span className="lg">Open-weight: {settingName(open)}</span> : null}
+                  {cheaper && open && cheaper.slug === open.slug ? (
+                    <span className="lg">Cheaper and open-weight: {settingName(cheaper)}</span>
+                  ) : (
+                    <>
+                      {cheaper ? <span className="lg">Cheaper: {settingName(cheaper)}</span> : null}
+                      {open ? <span className="lg">Open-weight: {settingName(open)}</span> : null}
+                    </>
+                  )}
                 </>
               );
             })()}

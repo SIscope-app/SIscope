@@ -365,7 +365,7 @@ export function Leaderboard({ models, orgs }: { models: Slim[]; orgs: { id: stri
                   </label>
                   <span className="rk">{i + 1}</span>
                   <Link href={`/models/${m.slug}`} className="lb-model">
-                    <Avatar org={m.org} />
+                    <Avatar org={m.org} decorative />
                     <span>
                       <span className="n">{m.name}</span>
                       <span className="lb-lab">{orgName(m.org)} <OpenTag open={m.open} showClosed /></span>
@@ -472,7 +472,7 @@ function FragmentRow({
         <td className="tnum rk">{i + 1}</td>
         <td>
           <Link href={`/models/${m.slug}`} className="lb-model">
-            <Avatar org={m.org} />
+            <Avatar org={m.org} decorative />
             <span>
               <span className="n">{m.name} {pareto ? <span className="pareto-badge">Pareto</span> : null}</span>
               <span className="lb-lab">{orgName(m.org)} <OpenTag open={m.open} showClosed /></span>

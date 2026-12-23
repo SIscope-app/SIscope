@@ -128,7 +128,59 @@ test("homepage glances stay short and keep SIscope separate from Arena", () => {
   assert.equal(d.overall.kicker, "Frontier Leader");
   assert.match(d.value.kicker, /Daily Driver/);
   assert.equal(d.coding?.kicker, "Top for Coding & Agents");
+  assert.notEqual(d.open.whyLine, d.open.reason);
+  assert.notEqual(d.value.whyLine, d.value.reason);
+  assert.notEqual(d.overall.whyLine, d.overall.reason);
+  assert.notEqual(d.coding?.whyLine, d.coding?.reason);
   assert.equal(d.overall.facts.rank, "#1");
   assert.equal(new Set([d.overall.slug, d.open.slug, d.value.slug]).size, 3);
   assert.doesNotMatch(d.value?.reason ?? "", /\$\d+\.\d{3}/);
+});
+
+test("the fourth leaders card names a distinct agents pick when coding already matches the frontier leader", () => {
+  const overall = fixtureModel({
+    slug: "overall-high",
+    base: "Overall",
+    variant: "High",
+    si: 96,
+    siRank: 1,
+    cats: { coding: 90, agents: 90, reasoning: 90, math: 90, chat: 90, instructions: 90 },
+    arena: { text: fixtureArena(1) },
+    price: fixturePrice(8),
+    comp: { "arena.text": 80, "arena.agent": 60, "arena.webdev": 50, "arena.text.coding": 50, "arena.text.math": 50, "arena.text.hard_prompts": 50, "arena.text.instruction_following": 50 },
+  });
+  const agents = fixtureModel({
+    slug: "agent-max",
+    base: "Agent",
+    variant: "Max",
+    si: 80,
+    siRank: 4,
+    cats: { coding: 40, agents: 99, reasoning: 70, math: 70, chat: 70, instructions: 70 },
+    price: fixturePrice(6),
+    comp: { "arena.text": 70, "arena.webdev": 40, "arena.agent": 99, "arena.text.coding": 40, "arena.text.math": 50, "arena.text.hard_prompts": 50, "arena.text.instruction_following": 50 },
+  });
+  const value = fixtureModel({
+    slug: "value-pro",
+    base: "Value",
+    si: 82,
+    siRank: 8,
+    cats: { coding: 40, agents: 40 },
+    price: fixturePrice(0.54),
+    comp: { "arena.text": 60, "arena.webdev": 40, "arena.agent": 40, "arena.text.coding": 40, "arena.text.math": 40, "arena.text.hard_prompts": 40, "arena.text.instruction_following": 40 },
+  });
+  const open = fixtureModel({
+    slug: "open-best",
+    base: "Open",
+    si: 70,
+    siRank: 12,
+    open: true,
+    cats: { coding: 30, agents: 30 },
+    price: fixturePrice(0.4),
+    comp: { "arena.text": 50, "arena.webdev": 30, "arena.agent": 30, "arena.text.coding": 30, "arena.text.math": 40, "arena.text.hard_prompts": 40, "arena.text.instruction_following": 40 },
+  });
+  const d = buildDecisions([overall, agents, value, open], [overall, agents, value, open]);
+  assert.equal(d.coding?.slug, "agent-max");
+  assert.equal(d.coding?.kind, "agents");
+  assert.equal(d.coding?.kicker, "Agents & Tools");
+  assert.notEqual(d.coding?.slug, d.overall.slug);
 });

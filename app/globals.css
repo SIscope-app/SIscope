@@ -235,7 +235,7 @@ a.card:hover { border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
 .src:hover { border-color: var(--line2); color: var(--text); }
 .nodata { color: var(--faint); font-size: 14px; font-style: normal; }
 
-.av { width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11px; font-weight: 650; flex: none; color: var(--text); border: 1px solid var(--line2); line-height: 1; }
+.av { width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11px; font-weight: 650; flex: none; color: var(--text); border: 1px solid var(--line2); line-height: 1; position: relative; overflow: hidden; }
 
 /* top picks */
 .picks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
@@ -431,6 +431,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 }
 .open-cards { display: none; }
 .open-card { padding: 12px 14px; display: grid; gap: 6px; }
+.open-card .alt { display: block; padding: 0; min-height: 0; font-size: 13px; color: var(--muted); line-height: 1.4; }
 .open-card-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; color: var(--muted); font-size: 13px; }
 .open-card-meta b { color: var(--text); font-size: 20px; letter-spacing: -0.03em; }
 @media (max-width: 720px) {
@@ -773,7 +774,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .decide-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 18px; font-weight: 730; letter-spacing: -0.02em; line-height: 1.25; min-width: 0; }
 .decide-name span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .decide-org { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--muted); font-size: 13px; min-width: 0; }
-.decide-org span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.decide-org > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .decide-score { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 0; }
 .decide-score b { font-size: 32px; font-weight: 780; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
 .decide-score small { font-size: 12px; font-weight: 600; color: var(--faint); }
@@ -795,6 +796,9 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .preview-row:hover { background: var(--card2); }
 .preview-score { font-weight: 680; min-width: 0; }
 .pick-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 800px) {
+  .pick-row { grid-template-columns: 1fr; }
+}
 .link-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .card-pad { padding: 16px; }
@@ -814,6 +818,8 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .why-pop p { margin: 0 0 8px; font-size: 13px; line-height: 1.4; color: var(--muted); }
 .why-pop p:last-child { margin-bottom: 0; }
 .decide-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.method-summary { display: grid; gap: 8px; max-width: 82ch; }
+.method-summary p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
 .quiet-stats { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 14px 0 0; font-size: 13px; color: var(--faint); line-height: 1.4; }
 .quiet-stats a { color: var(--muted); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); text-underline-offset: 3px; }
 .score-note { margin: 8px 0 0; max-width: 82ch; font-size: 14.5px; line-height: 1.45; color: var(--muted); }

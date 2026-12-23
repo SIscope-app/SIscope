@@ -1,11 +1,12 @@
 import { orgColor, orgInitial, orgName } from "@/lib/orgs";
 
-export function Avatar({ org, size = 24 }: { org: string; size?: number }) {
+export function Avatar({ org, size = 24, decorative = false }: { org: string; size?: number; decorative?: boolean }) {
   const name = orgName(org);
   const color = orgColor(org);
   return (
     <span
       className="av"
+      aria-hidden={decorative ? true : undefined}
       style={{
         width: size,
         height: size,
@@ -15,7 +16,7 @@ export function Avatar({ org, size = 24 }: { org: string; size?: number }) {
       }}
     >
       <span aria-hidden="true">{orgInitial(org)}</span>
-      <span className="sr-only">{name}</span>
+      {decorative ? null : <span className="sr-only">{name}</span>}
     </span>
   );
 }

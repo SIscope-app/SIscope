@@ -14,7 +14,7 @@ export function PickCard({ icon, label, m, big, bigLabel, visual, visualNote, wh
       <div style={{ minWidth: 0 }}>
         <div className="mname">{m.name}</div>
         <div className="prov" style={{ marginTop: 4 }}>
-          <Avatar org={m.org} size={20} />
+          <Avatar org={m.org} size={20} decorative />
           <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{orgName(m.org)}</span>
           <OpenTag open={m.open} />
         </div>

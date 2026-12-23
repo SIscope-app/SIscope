@@ -1,10 +1,8 @@
 import Link from "next/link";
-import { budgetPicks } from "@/lib/advice";
 import { Avatar, OpenTag } from "@/components/Avatar";
 import { HomePareto } from "@/components/HomePareto";
 import { Icon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
-import { ScoreNote } from "@/components/ScoreNote";
 import { Section, SectionHeader } from "@/components/ui";
 import type { ScatterPt } from "@/components/Scatter";
 import { AGENTS, CHANGES, ensureData, siRanked } from "@/lib/data";
@@ -15,18 +13,28 @@ import { fmtDate, fmtInOut, fmtPrice, shownGap } from "@/lib/format";
 import { changeNatureLabel, materialChanges, priceChangeCopy } from "@/lib/home-layout";
 import { formatElo, formatTaskValue, modelFactLine, onePerFamily } from "@/lib/leaders";
 import { orgName } from "@/lib/orgs";
-import { scoreScaleSentence } from "@/lib/score-copy";
+import { homeMethodSummary } from "@/lib/score-copy";
 import { LIVE_TASKS, taskRanking } from "@/lib/tasks";
 import { SITE, og } from "@/lib/site";
 
 export const metadata = { alternates: { canonical: "/" }, openGraph: og("/") };
+
+const HOME_TASKS = LIVE_TASKS.filter((t) => t.slug !== "open");
+
+function decisionIcon(kind: DecisionCard["kind"]) {
+  if (kind === "open") return "open";
+  if (kind === "value") return "value";
+  if (kind === "coding") return "code";
+  if (kind === "agents") return "agent";
+  return "star";
+}
 
 function Decision({ card }: { card: DecisionCard }) {
   return (
     <article className={`card decide ${card.kind === "overall" ? "decide-lead" : ""}`}>
       <div className="decide-top">
         <h2 className="decide-k">
-          <Icon name={card.kind === "open" ? "open" : card.kind === "value" ? "value" : card.kind === "coding" ? "code" : "star"} /> {card.kicker}
+          <Icon name={decisionIcon(card.kind)} /> {card.kicker}
         </h2>
         <details className="why">
           <summary>Why it leads</summary>
@@ -41,7 +49,7 @@ function Decision({ card }: { card: DecisionCard }) {
       </Link>
       <div className="decide-mid">
         <p className="decide-org">
-          <Avatar org={card.org} size={16} />
+          <Avatar org={card.org} size={16} decorative />
           <span>{orgName(card.org)}</span>
           <OpenTag open={card.open} showClosed />
         </p>
@@ -75,6 +83,7 @@ export default async function Home() {
   const shownChanges = materialChanges(CHANGES.changes, CHANGES.gap).slice(0, 4);
   const overall = ranked.find((m) => m.slug === picks.overall.slug);
   const priced = ranked.filter((m) => m.si != null && m.price && m.price.blended_per_m > 0);
+  const method = homeMethodSummary(leader);
   const scatter: ScatterPt[] = onePerFamily(priced)
     .slice(0, 80)
     .map((m) => ({
@@ -122,7 +131,7 @@ export default async function Home() {
               </div>
               <div>
                 <span className="hero-k">Arena Elo</span>
-                <span className="hero-score tnum">{overall.arena.text ? formatElo(overall.arena.text.rating) : "Not ranked"}</span>
+                <span className="hero-score tnum">{overall.arena.text?.rating != null ? Math.round(overall.arena.text.rating).toLocaleString("en-US") : "Not ranked"}</span>
                 <span className="hero-sub">{overall.arena.text ? `Arena text #${overall.arena.text.rank}` : "No Elo on this board"}</span>
               </div>
               <div>
@@ -146,20 +155,10 @@ export default async function Home() {
       </section>
 
       <Section label="Leaders">
-        <SectionHeader title="Leaders" sub="Frontier leader, daily driver, open weights, and coding with agents. Each card names the model, the public numbers, and why it stands out." href="/compare" link="Compare" />
+        <SectionHeader title="Leaders" sub="Frontier leader, daily driver, open weights, and coding or agents. Each card names the model and the public numbers." href="/compare" link="Compare" />
         <div className="decisions">
           {answers.map((card) => (
             <Decision key={card.kind} card={card} />
-          ))}
-        </div>
-        <div className="budgets">
-          <span className="budgets-l">Highest Overall Index under a blended price cap</span>
-          {budgetPicks(ranked).map((b) => (
-            <Link key={b.cap} href={b.href} className="budget">
-              <b>At or under ${b.cap < 1 ? b.cap.toFixed(2) : b.cap} blended</b>
-              <span>{b.name}</span>
-              <span className="tnum">{b.price}</span>
-            </Link>
           ))}
         </div>
       </Section>
@@ -171,7 +170,7 @@ export default async function Home() {
       <Section label="Best for a task">
         <SectionHeader title="Best for a task" sub="Each card uses that job’s own measure. Arena writing and vision are Elo ratings, not 0–100 indexes." href="/best" link="See all" />
         <div className="task-grid">
-          {LIVE_TASKS.map((t) => {
+          {HOME_TASKS.map((t) => {
             const eligible = taskRanking(t).filter((x) => headlineEligible(x.m.comp));
             const lead = eligible[0];
             return (
@@ -256,26 +255,29 @@ export default async function Home() {
                 <span className="n">{m.name}</span>
               </span>
               <span className="preview-score tnum">{m.siRank ? `#${m.siRank} overall` : "Unranked"}</span>
-              <span className="alt">{modelFactLine(m) || `${orgName(m.org)} · ${m.arena.text ? formatElo(m.arena.text.rating) : "No Arena Elo"}`}</span>
+              <span className="alt">{modelFactLine(m, { rank: false }) || `${orgName(m.org)} · ${m.arena.text ? formatElo(m.arena.text.rating) : "No Arena Elo"}`}</span>
             </Link>
           ))}
         </div>
       </Section>
 
       <Section label="Methods and data">
-        <SectionHeader title="How to read the numbers" sub={scoreScaleSentence(leader)} href="/methodology" link="Method" />
+        <SectionHeader title="How to read the numbers" href="/methodology" link="Full methodology →" />
+        <div className="method-summary">
+          {method.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </div>
         <p className="quiet-stats">
           <span>{picks.rankedCount} ranked settings · {onePerFamily(ranked).length} model releases · {picks.trackedCount} tracked · Arena history through {fmtDate(lastDate)}</span>
           <span>Open versus closed on Arena text: {gapNow} Elo ({Math.round(g1.closed)} closed, {Math.round(g1.open)} open).</span>
           {AGENTS.arena_agent.publish_date ? <span>Arena agents through {fmtDate(AGENTS.arena_agent.publish_date, { year: false })}.</span> : null}
         </p>
         <div className="link-row">
-          <Link className="btn" href="/methodology">How the Overall Index is built</Link>
           <Link className="btn" href="/api">Download the data</Link>
           <Link className="btn" href="/benchmarks">How to read a benchmark</Link>
           <Link className="btn" href="/state-of-ai">State of AI</Link>
         </div>
-        <ScoreNote coverage={`${picks.rankedCount} models have a listed Overall Index.`} />
       </Section>
     </>
   );

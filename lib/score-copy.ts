@@ -1,4 +1,5 @@
 import { formatScore } from "./facts";
+import { CATEGORIES, COVERAGE_GATE, SCORE_VERSION } from "./score";
 
 /** User-facing name for the 0–100 composite. The JSON field remains `siscope.score`. */
 export const INDEX_LABEL = "Overall Index";
@@ -30,4 +31,14 @@ export function higherThanLine(rank: number | null | undefined, total: number): 
  */
 export function scoreScaleSentence(leader: string): string {
   return `The Overall Index is a 0–100 composite of coding, agents, reasoning, math, chat, and instruction following, measured against today's leading models. 100 would mean first on every test; the current leader is ${leader}. Arena Elo is a separate human-preference rating and is not mixed into this number.`;
+}
+
+/** Three homepage lines: scale, what the number is not, and the published weights. */
+export function homeMethodSummary(leader: string): [string, string, string] {
+  const weights = CATEGORIES.map((c) => `${c.short} ${c.weight}`).join(", ");
+  return [
+    `The Overall Index is a 0–100 percentile composite of coding, agents, reasoning, math, chat, and instruction following. 100 would mean first on every test; the current leader is ${leader}.`,
+    `It is not a percentage. A missing result is not zero. Arena Elo is a separate human-preference rating and is not mixed into this number.`,
+    `Version ${SCORE_VERSION}. Weights: ${weights}. A listed index needs measured categories covering ${Math.round(COVERAGE_GATE * 100)}% of that weight.`,
+  ];
 }
