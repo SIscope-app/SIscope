@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-23T00:43:23Z",
+ "built_at": "2026-12-23T04:27:50Z",
  "week_to": "2026-12-20",
  "prev": "2026-12-18",
  "changes": [
@@ -91,23 +91,23 @@
   {
    "kind": "price_new",
    "board": "price",
+   "model": "Claude Sonnet 5.6 (Max)",
+   "text": "Claude Sonnet 5.6 gets a public price",
+   "sub": "$2 in, $10 out per 1M tokens on OpenRouter",
+   "date": "2026-12-21",
+   "org": "anthropic",
+   "slug": "claude-sonnet-5-6-max",
+   "source": "openrouter"
+  },
+  {
+   "kind": "price_new",
+   "board": "price",
    "model": "Gemini Helium (xHigh)",
    "text": "Gemini Helium gets a public price",
    "sub": "$1.5 in, $7.5 out per 1M tokens on OpenRouter",
    "date": "2026-12-18",
    "org": "google",
    "slug": "gemini-helium-xhigh",
-   "source": "openrouter"
-  },
-  {
-   "kind": "price_new",
-   "board": "price",
-   "model": "Mistral 5 Flash (max)",
-   "text": "Mistral 5 Flash gets a public price",
-   "sub": "$0.084 in, $0.24 out per 1M tokens on OpenRouter",
-   "date": "2026-12-17",
-   "org": "mistral",
-   "slug": "mistral-5-flash-max",
    "source": "openrouter"
   }
  ],
