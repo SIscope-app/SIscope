@@ -124,7 +124,7 @@ test("an empty value card falls back to the next stated cap", () => {
   const value = fixtureModel({ slug: "value-3", base: "Value", si: 66, siRank: 4, price: fixturePrice(2.4), comp: eligibleComp, open: false });
   const d = buildDecisions([overall, pricey, open, value], [overall, pricey, open, value]);
   assert.equal(d.value.slug, value.slug);
-  assert.equal(d.value.kicker, "Best value (≤ $3/1M)");
+  assert.equal(d.value.kicker, "Daily Driver (≤ $3/1M)");
   assert.match(d.value.glance, /At or under \$3\/1M blended/);
   assert.match(d.value.reason, /Overall Index of 75/);
   assert.equal(new Set([d.overall.slug, d.open.slug, d.value.slug]).size, 3);
@@ -289,6 +289,9 @@ test("the pages wire exact settings, compare summary, and an unknown-model noind
   assert.match(home, /Independent AI Model Rankings/);
   assert.match(home, /Arena history through/);
   assert.doesNotMatch(home, /Use this|USE THIS|SIscope score/);
+  for (const file of ["app/page.tsx", "app/leaderboard/page.tsx", "components/HomePareto.tsx", "components/Leaderboard.tsx", "components/Scatter.tsx"]) {
+    assert.doesNotMatch(readFileSync(file, "utf8"), /Use this|USE THIS|SIscope score/);
+  }
   assert.match(compare, /compareSummary/);
   assert.match(compare, /popstate/);
   assert.match(compare, /No list price/);

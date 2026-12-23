@@ -17,6 +17,26 @@ export function paretoFrontier<T extends { si: number; price: number }>(rows: T[
   return out;
 }
 
+export function median(values: number[]): number | null {
+  const nums = values.filter((v) => Number.isFinite(v)).sort((a, b) => a - b);
+  if (!nums.length) return null;
+  const mid = Math.floor(nums.length / 2);
+  return nums.length % 2 ? nums[mid] : (nums[mid - 1] + nums[mid]) / 2;
+}
+
+/** True when `other` scores lower and costs more than `pick`. */
+export function dominatedBy(pick: { si: number; price: number }, other: { si: number; price: number }): boolean {
+  return other.si < pick.si && other.price > pick.price;
+}
+
+export function killZoneCount<T extends { slug?: string; si: number; price: number }>(pick: T, rows: T[]): number {
+  return rows.filter((row) => (pick.slug ? row.slug !== pick.slug : row !== pick) && dominatedBy(pick, row)).length;
+}
+
+export function onPareto<T extends { slug: string; si: number; price: number }>(row: T, frontier: T[]): boolean {
+  return frontier.some((f) => f.slug === row.slug);
+}
+
 export function bandLeaders<T extends { si: number; price: number }>(rows: T[], bands: readonly number[] = PRICE_BANDS): { cap: number; model: T }[] {
   const out: { cap: number; model: T }[] = [];
   for (const cap of bands) {
