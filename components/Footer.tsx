@@ -28,6 +28,7 @@ export function Footer() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(140px,1fr))", gap: "6px 28px", minWidth: 280 }}>
             {[
               ["/leaderboard", "Full ranking"],
+              ["/#companies", "Top 10 AI companies"],
               ["/compare", "Compare"],
               ["/best", "Best for"],
               ["/tools/cost", "Cost"],

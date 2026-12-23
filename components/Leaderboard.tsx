@@ -305,7 +305,7 @@ export function Leaderboard({ models, orgs }: { models: Slim[]; orgs: { id: stri
         {picked.length >= 2 ? (
           <Link className="btn primary" href={`/compare?m=${picked.join(",")}`}>Compare {picked.length} selected</Link>
         ) : (
-          <span className="note" style={{ margin: 0 }}>Select up to four models to compare. Open a row for the category breakdown.</span>
+          <span className="note" style={{ margin: 0 }}>Select up to four models to compare. Open a row for the category scores.</span>
         )}
       </div>
 
@@ -404,7 +404,7 @@ export function Leaderboard({ models, orgs }: { models: Slim[]; orgs: { id: stri
       <p className="note">
         Overall Index, coding, math, agents, and reasoning are 0–100. Arena Elo is a separate human-vote rating, usually between 1,000 and 1,600.
         Blended price uses {mixNote(mix)}. A missing value is unknown, not zero. Pareto marks models that no listed model beats on both index and price.
-        {family ? " One row per release keeps the highest-scoring effort. Turn that off to see every setting." : " Every effort setting is listed."}
+        {family ? " One row per release keeps the highest-scoring setting. Turn that off to see every setting." : " Every effort setting is listed."}
       </p>
       {picked.length >= 2 ? (
         <div className="compare-tray" role="region" aria-label="Compare selected models">

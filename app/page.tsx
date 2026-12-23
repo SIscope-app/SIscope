@@ -3,6 +3,7 @@ import { Avatar, OpenTag } from "@/components/Avatar";
 import { HomePareto } from "@/components/HomePareto";
 import { Icon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
+import { LabBoard } from "@/components/LabBoard";
 import { Section, SectionHeader } from "@/components/ui";
 import type { ScatterPt } from "@/components/Scatter";
 import { AGENTS, CHANGES, ensureData, siRanked } from "@/lib/data";
@@ -11,6 +12,7 @@ import { buildDecisions, type DecisionCard } from "@/lib/decisions";
 import { formatContext, formatScore } from "@/lib/facts";
 import { fmtDate, fmtInOut, fmtPrice, shownGap } from "@/lib/format";
 import { changeNatureLabel, materialChanges, priceChangeCopy } from "@/lib/home-layout";
+import { labViews } from "@/lib/labs";
 import { formatElo, formatTaskValue, modelFactLine, onePerFamily } from "@/lib/leaders";
 import { orgName } from "@/lib/orgs";
 import { homeMethodSummary } from "@/lib/score-copy";
@@ -75,6 +77,7 @@ export default async function Home() {
   const leader = formatScore(ranked[0]?.si);
   const answers = [picks.overall, picks.value, picks.open, picks.coding].filter((card): card is DecisionCard => !!card);
   const preview = onePerFamily(ranked).slice(0, 12);
+  const companies = labViews(ranked);
   const openPreview = onePerFamily(ranked.filter((m) => m.open)).slice(0, 3);
   const gap = CHANGES.gap;
   const g1 = gap[gap.length - 1];
@@ -155,7 +158,7 @@ export default async function Home() {
       </section>
 
       <Section label="Leaders">
-        <SectionHeader title="Leaders" sub="Frontier leader, daily driver, open weights, and coding or agents. Each card names the model and the public numbers." href="/compare" link="Compare" />
+        <SectionHeader title="Leaders" sub="The frontier leader, a daily driver, the top open-weight model, and the coding or agents pick. Each card names the model and the public numbers." href="/compare" link="Compare" />
         <div className="decisions">
           {answers.map((card) => (
             <Decision key={card.kind} card={card} />
@@ -201,21 +204,27 @@ export default async function Home() {
       </Section>
 
       <Section label="Leaderboard preview">
-        <SectionHeader title="Leaderboard" sub="One row per model release. Rank, Arena Elo, blended price, and context sit beside the Overall Index." href="/leaderboard" link="Full table" />
+        <SectionHeader title="Leaderboard" sub="One row per model release. Overall Index, Arena Elo, and blended price for the current leaders." href="/leaderboard" link="Full table" />
         <ol className="preview">
           {preview.map((m, i) => (
             <li key={m.slug}>
               <Link href={`/models/${m.slug}`} className="preview-row">
                 <span className="rk">{i + 1}</span>
-                <Avatar org={m.org} />
+                <Avatar org={m.org} decorative />
                 <span className="n">{m.name}</span>
                 <OpenTag open={m.open} />
+                <span className="preview-index tnum">{formatScore(m.si)}</span>
                 <span className="preview-elo tnum">{m.arena.text ? formatElo(m.arena.text.rating) : "No Elo"}</span>
                 <span className="preview-score tnum">{m.price ? fmtPrice(m.price.blended_per_m) : "No price"}</span>
               </Link>
             </li>
           ))}
         </ol>
+      </Section>
+
+      <Section id="companies" label="Top 10 AI companies">
+        <SectionHeader title="Top 10 AI companies" sub="Ranked daily from each lab's best public model releases. Switch views to compare flagship peak, lineup depth, or Arena Elo." />
+        <LabBoard views={companies} />
       </Section>
 
       <Section label="What changed">
@@ -262,7 +271,7 @@ export default async function Home() {
       </Section>
 
       <Section label="Methods and data">
-        <SectionHeader title="How to read the numbers" href="/methodology" link="Full methodology →" />
+        <SectionHeader title="How to read the numbers" href="/methodology" link="Full methodology" />
         <div className="method-summary">
           {method.map((line) => (
             <p key={line}>{line}</p>
