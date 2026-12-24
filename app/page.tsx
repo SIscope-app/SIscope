@@ -205,7 +205,7 @@ export default async function Home() {
       </Section>
 
       <Section id="companies" label="Top 10 AI companies">
-        <SectionHeader title="Top 10 AI companies" sub="Each row is one company. Best Score is the strongest model on the 0–100 scale. Human Preference is Arena Elo. Lineup is how many models that company has ranked." href="/companies" link="View all companies →" />
+        <SectionHeader title="Top 10 AI companies" sub="Each row is one company. Overall ranks companies by best model score, human preference, and lineup depth. Best Score is the strongest model on the 0–100 scale. Human Preference is Arena Elo. Lineup is how many models that company has ranked." href="/companies" link="View all companies →" />
         <LabBoard views={companies} />
       </Section>
 
