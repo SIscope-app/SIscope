@@ -14,6 +14,7 @@ const LINKS = [
 ];
 // The mobile menu also carries the reference pages. The bottom tab bar stays at five items.
 const MORE = [
+  { href: "/companies", label: "AI companies" },
   { href: "/state-of-ai", label: "State of AI" },
   { href: "/agents", label: "Agents" },
   { href: "/methodology", label: "Methodology" },

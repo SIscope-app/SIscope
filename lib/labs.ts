@@ -16,11 +16,11 @@ export type WeightClass = "Open" | "Closed" | "Mixed";
 
 export type LabSort = "peak" | "lineup" | "arena" | "top25";
 
-export const LAB_SORTS: { id: LabSort; label: string }[] = [
-  { id: "peak", label: "Peak model" },
-  { id: "lineup", label: "Lineup depth" },
-  { id: "arena", label: "Arena Elo" },
-  { id: "top25", label: "Top-25 share" },
+/** Homepage and /companies views. Lineup-depth stays available to tests, not the public tabs. */
+export const LAB_SORTS: { id: Exclude<LabSort, "lineup">; label: string; caption: string }[] = [
+  { id: "peak", label: "Best Model", caption: "Ranked by each company’s strongest model score on the 0–100 scale." },
+  { id: "arena", label: "Human Preference", caption: "Ranked by each company’s highest Arena Elo from public human votes." },
+  { id: "top25", label: "Most in Top 25", caption: "Ranked by how many of each company’s models sit in the overall Top 25." },
 ];
 
 export type LabFlagship = {
@@ -43,6 +43,28 @@ export type LabStanding = {
   rankedReleases: number;
   weights: WeightClass;
 };
+
+export function weightLabel(weights: WeightClass): string {
+  if (weights === "Open") return "Open-weight";
+  if (weights === "Closed") return "Closed API";
+  return "Open & Closed";
+}
+
+export function bestScoreLabel(peak: number): string {
+  return `${Math.round(peak)} / 100`;
+}
+
+export function preferenceLabel(lab: Pick<LabStanding, "bestElo" | "bestEloRank">): string {
+  if (lab.bestElo == null || !Number.isFinite(lab.bestElo)) return "No Arena Elo";
+  const elo = Math.round(lab.bestElo).toLocaleString("en-US");
+  return lab.bestEloRank != null ? `${elo} Elo · #${lab.bestEloRank}` : `${elo} Elo`;
+}
+
+export function lineupLabel(lab: Pick<LabStanding, "rankedReleases" | "top25Count">): string {
+  const n = lab.rankedReleases;
+  const models = `${n} ${n === 1 ? "model" : "models"}`;
+  return lab.top25Count > 0 ? `${models} · ${lab.top25Count} in Top 25` : models;
+}
 
 function finite(n: number | null | undefined): number | null {
   return n != null && Number.isFinite(n) ? n : null;
@@ -144,10 +166,11 @@ export function topLabs(models: LabModel[], sort: LabSort = "peak", n = 10): Lab
 /** Top 10 for each homepage view, computed once from the snapshot. */
 export function labViews(models: LabModel[], n = 10): Record<LabSort, LabStanding[]> {
   const all = buildLabStandings(models);
+  const take = Number.isFinite(n) && n > 0 ? n : all.length;
   return {
-    peak: sortLabs(all, "peak").slice(0, n),
-    lineup: sortLabs(all, "lineup").slice(0, n),
-    arena: sortLabs(all, "arena").slice(0, n),
-    top25: sortLabs(all, "top25").slice(0, n),
+    peak: sortLabs(all, "peak").slice(0, take),
+    lineup: sortLabs(all, "lineup").slice(0, take),
+    arena: sortLabs(all, "arena").slice(0, take),
+    top25: sortLabs(all, "top25").slice(0, take),
   };
 }

@@ -11,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     u("/", 1),
     u("/leaderboard", 0.9),
+    u("/companies", 0.8),
     u("/compare", 0.7),
     ...popularMatchups(siRanked()).map((p) => u(`/compare/${p.key}`, 0.5)),
     u("/api", 0.5),
