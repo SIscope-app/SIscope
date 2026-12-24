@@ -75,7 +75,7 @@ export function LabBoard({
   views: Record<LabSort, LabStanding[]>;
   showLimitToggle?: boolean;
 }) {
-  const [sort, setSort] = useState<PublicSort>("peak");
+  const [sort, setSort] = useState<PublicSort>("overall");
   const [scope, setScope] = useState<"top" | "all">(showLimitToggle ? "all" : "top");
   const rows = useMemo(() => {
     const allRows = views[sort] ?? [];

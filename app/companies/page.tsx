@@ -10,7 +10,7 @@ import { SITE, og } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "AI companies",
-  description: "Every ranked AI company, ordered by best model score, human preference, or how many models sit in the overall Top 25.",
+  description: "Every ranked AI company, ordered by overall competitiveness, best model score, human preference, or how many models sit in the overall Top 25.",
   alternates: { canonical: "/companies" },
   openGraph: og("/companies"),
 };
@@ -19,7 +19,7 @@ export default async function Page() {
   await ensureData();
   const ranked = siRanked();
   const views = labViews(ranked, Number.POSITIVE_INFINITY);
-  const leaders = views.peak.slice(0, 10);
+  const leaders = views.overall.slice(0, 10);
   return (
     <div className="wrap wrap-wide">
       <JsonLd
@@ -41,7 +41,7 @@ export default async function Page() {
           as="h1"
           kicker="Companies"
           title="AI companies leaderboard"
-          sub="One row per company. Best Score is the strongest model on the 0–100 scale. Human Preference is Arena Elo from public votes. Lineup is how many distinct models that company has ranked."
+          sub="One row per company. Overall ranks companies by best model score, human preference, and lineup depth. Best Score is the strongest model on the 0–100 scale. Human Preference is Arena Elo from public votes. Lineup is how many distinct models that company has ranked."
         />
       </div>
       <LabBoard views={views} showLimitToggle />
