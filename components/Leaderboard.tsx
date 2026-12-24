@@ -18,13 +18,13 @@ import { coverageOf } from "./Coverage";
 type F = "all" | "open" | "closed";
 type SortKey = "si" | "text" | "coding" | "agents" | "reasoning" | "math" | "price" | "ctx";
 const SORTS: { id: SortKey; label: string }[] = [
-  { id: "si", label: "Overall Index" },
-  { id: "text", label: "Arena text Elo" },
+  { id: "si", label: "Score (0–100)" },
+  { id: "text", label: "Arena Elo" },
   { id: "coding", label: "Coding" },
   { id: "agents", label: "Agents" },
   { id: "reasoning", label: "Reasoning" },
   { id: "math", label: "Math" },
-  { id: "price", label: "Blended price" },
+  { id: "price", label: "Price / 1M" },
   { id: "ctx", label: "Context" },
 ];
 const ASC = new Set<SortKey>(["price"]);
@@ -38,11 +38,11 @@ const PRESETS: { id: string; label: string; w?: Record<CategoryId, number>; sort
 ];
 const PAGE = 40;
 const PRICES = [
-  { id: "", label: "Any blended price" },
-  { id: "0.5", label: "At or under $0.50 blended / 1M" },
-  { id: "1", label: "At or under $1 blended / 1M" },
-  { id: "3", label: "At or under $3 blended / 1M" },
-  { id: "10", label: "At or under $10 blended / 1M" },
+  { id: "", label: "Any price / 1M" },
+  { id: "0.5", label: "At or under $0.50 / 1M" },
+  { id: "1", label: "At or under $1 / 1M" },
+  { id: "3", label: "At or under $3 / 1M" },
+  { id: "10", label: "At or under $10 / 1M" },
 ];
 const presetOf = (w: Record<CategoryId, number>) => PRESETS.find((p) => p.w && weightsToQuery(p.w) === weightsToQuery(w))?.id ?? null;
 const TRAY_COLORS = ["var(--c-closed)", "var(--c-open)", "var(--c-good)", "var(--c-down)"];
@@ -85,7 +85,7 @@ function ExpandPanel({ m, mix, picked, onPick }: { m: Slim; mix: TokenMixId; pic
       </div>
       <dl className="lb-expand-facts">
         <div>
-          <dt>Arena text Elo</dt>
+          <dt>Arena Elo</dt>
           <dd className="tnum">
             {m.text == null ? "No Elo" : Math.round(m.text).toLocaleString("en-US")}
             {m.textLo != null && m.textHi != null ? ` (${Math.round(m.textLo).toLocaleString("en-US")}–${Math.round(m.textHi).toLocaleString("en-US")})` : ""}
@@ -289,7 +289,7 @@ export function Leaderboard({ models, orgs }: { models: Slim[]; orgs: { id: stri
               </select>
             </label>
             <label>
-              Blended price
+              Price / 1M
               <select className="select" value={price} onChange={(e) => (setPrice(e.target.value), setLimit(PAGE))}>
                 {PRICES.map((o) => (
                   <option key={o.id} value={o.id}>{o.label}</option>
@@ -317,13 +317,13 @@ export function Leaderboard({ models, orgs }: { models: Slim[]; orgs: { id: stri
               <th> </th>
               <th>#</th>
               <th>Model</th>
-              <th>Overall Index</th>
+              <th>Score (0–100)</th>
               <th>Coding</th>
               <th>Agents</th>
               <th>Math</th>
               <th>Reasoning</th>
               <th>Arena Elo</th>
-              <th>Blended $/1M</th>
+              <th>Price / 1M</th>
               <th>Context</th>
             </tr>
           </thead>
@@ -375,13 +375,13 @@ export function Leaderboard({ models, orgs }: { models: Slim[]; orgs: { id: stri
                 </div>
                 {pareto ? <span className="pareto-badge">Pareto</span> : null}
                 <dl className="lb-card-grid">
-                  <div><dt>Overall Index</dt><dd className={`tnum ${tops.si.has(m.slug) ? "top5" : ""}`}>{m.si == null ? "—" : formatScore(m.si)}</dd></div>
+                  <div><dt>Score (0–100)</dt><dd className={`tnum ${tops.si.has(m.slug) ? "top5" : ""}`}>{m.si == null ? "—" : formatScore(m.si)}</dd></div>
                   <div><dt>Arena Elo</dt><dd className={`tnum ${tops.text.has(m.slug) ? "top5" : ""}`}>{m.text == null ? "No Elo" : Math.round(m.text).toLocaleString("en-US")}</dd></div>
                   <div><dt>Coding</dt><dd className={`tnum ${tops.coding.has(m.slug) ? "top5" : ""}`}>{m.cats.coding == null ? "—" : formatScore(m.cats.coding)}</dd></div>
                   <div><dt>Agents</dt><dd className={`tnum ${tops.agents.has(m.slug) ? "top5" : ""}`}>{m.cats.agents == null ? "—" : formatScore(m.cats.agents)}</dd></div>
                   <div><dt>Math</dt><dd className={`tnum ${tops.math.has(m.slug) ? "top5" : ""}`}>{m.cats.math == null ? "—" : formatScore(m.cats.math)}</dd></div>
                   <div><dt>Reasoning</dt><dd className={`tnum ${tops.reasoning.has(m.slug) ? "top5" : ""}`}>{m.cats.reasoning == null ? "—" : formatScore(m.cats.reasoning)}</dd></div>
-                  <div><dt>Blended $/1M</dt><dd className="tnum">{blended == null ? "No price" : fmtPrice(blended)}</dd></div>
+                  <div><dt>Price / 1M</dt><dd className="tnum">{blended == null ? "No price" : fmtPrice(blended)}</dd></div>
                   <div><dt>Context</dt><dd className="tnum">{formatContext(m.ctx)}</dd></div>
                 </dl>
                 <button type="button" className="lb-expand-btn" aria-expanded={expanded} onClick={() => setOpenRow(expanded ? null : m.slug)}>
@@ -402,8 +402,8 @@ export function Leaderboard({ models, orgs }: { models: Slim[]; orgs: { id: stri
       </div>
       <ScoreNote />
       <p className="note">
-        Overall Index, coding, math, agents, and reasoning are 0–100. Arena Elo is a separate human-vote rating, usually between 1,000 and 1,600.
-        Blended price uses {mixNote(mix)}. A missing value is unknown, not zero. Pareto marks models that no listed model beats on both index and price.
+        Score, coding, math, agents, and reasoning are 0–100. Arena Elo is a separate human-vote rating, usually between 1,000 and 1,600.
+        Price / 1M uses {mixNote(mix)}. A missing value is unknown, not zero. Pareto marks models that no listed model beats on both score and price.
         {family ? " One row per release keeps the highest-scoring setting. Turn that off to see every setting." : " Every effort setting is listed."}
       </p>
       {picked.length >= 2 ? (

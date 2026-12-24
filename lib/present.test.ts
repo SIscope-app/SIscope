@@ -99,7 +99,7 @@ test("homepage picks are three distinct non-empty settings", () => {
   assert.equal(d.overall.name, "Overall (High)");
   assert.equal(d.open.name, settingLabel(open.base, open.variant));
   assert.equal(d.value.name, settingLabel(value.base, value.variant));
-  assert.equal(d.overall.rankKind, "#1 of 4");
+  assert.equal(d.overall.rankKind, "#1 overall");
   assert.equal(d.open.rankKind, "#20 overall");
   assert.equal(d.value.rankKind, "#12 overall");
   assert.equal(d.value.score, value.si!.toFixed(0));
@@ -125,7 +125,7 @@ test("an empty value card falls back to the next stated cap", () => {
   const value = fixtureModel({ slug: "value-3", base: "Value", si: 66, siRank: 4, price: fixturePrice(2.4), comp: eligibleComp, open: false });
   const d = buildDecisions([overall, pricey, open, value], [overall, pricey, open, value]);
   assert.equal(d.value.slug, value.slug);
-  assert.equal(d.value.kicker, "Daily Driver (≤ $3/1M)");
+  assert.equal(d.value.kicker, "Daily Driver · ≤$3");
   assert.match(d.value.glance, /At or under \$3\/1M blended/);
   assert.match(d.value.reason, /Overall Index of 75/);
   assert.equal(new Set([d.overall.slug, d.open.slug, d.value.slug]).size, 3);
@@ -307,9 +307,17 @@ test("the pages wire exact settings, compare summary, and an unknown-model noind
   assert.doesNotMatch(home, /Highest Overall Index under a blended price cap/);
   assert.doesNotMatch(home, /ScoreNote|About the Overall Index/);
   assert.match(home, /modelFactLine\(m, \{ rank: false \}\)/);
-  for (const file of ["app/page.tsx", "app/leaderboard/page.tsx", "components/HomePareto.tsx", "components/Leaderboard.tsx", "components/LabBoard.tsx", "components/Scatter.tsx"]) {
+  for (const file of ["app/page.tsx", "app/leaderboard/page.tsx", "app/companies/page.tsx", "components/HomePareto.tsx", "components/Leaderboard.tsx", "components/LabBoard.tsx", "components/Scatter.tsx"]) {
     assert.doesNotMatch(readFileSync(file, "utf8"), /Use this|USE THIS|SIscope score/);
   }
+  const labsUi = readFileSync("components/LabBoard.tsx", "utf8");
+  assert.match(labsUi, /Best Score/);
+  assert.match(labsUi, /Human Preference/);
+  assert.match(labsUi, /Best Model Score/);
+  assert.doesNotMatch(labsUi, /Peak Index|Top-3 Avg|In Top 25|0 of /);
+  assert.match(readFileSync("app/page.tsx", "utf8"), /View all companies/);
+  assert.match(readFileSync("app/sitemap.ts", "utf8"), /\/companies/);
+  assert.match(readFileSync("components/Footer.tsx", "utf8"), /\/companies/);
   assert.match(compare, /compareSummary/);
   assert.match(compare, /popstate/);
   assert.match(compare, /No list price/);

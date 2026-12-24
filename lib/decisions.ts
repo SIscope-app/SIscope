@@ -177,10 +177,10 @@ export function buildDecisions(ranked: Enriched[] = siRanked(), pool: Enriched[]
       ? `Strongest coding and agents pair: coding ${formatScore(codingM.cats.coding)} and agents ${codingM.cats.agents == null ? "unmeasured" : formatScore(codingM.cats.agents)}. Coding combines Arena WebDev, Arena coding prompts, and Epoch SWE-bench Verified.`
       : "";
   const compareSlugs = compareDefaultSlugs([overallM.slug, openM.slug, valueM.slug]);
-  const valueKicker = valueCap == null ? "Daily Driver" : `Daily Driver (≤ $${capText(valueCap)}/1M)`;
+  const valueKicker = valueCap == null ? "Daily Driver" : `Daily Driver · ≤$${capText(valueCap)}`;
   const valueWhy = valueCap == null ? "Lowest listed price among ranked models." : `Highest index at or under $${capText(valueCap)}/1M.`;
   return {
-    overall: cardBase("overall", overallM, "Frontier Leader", `#${overallM.siRank} of ${n}`, formatScore(overallM.si), "", "Leads the overall ranking on public benchmarks and Arena votes.", overallGlance(overallM, n), overallBits.join(" "), gapLimit(overallM), overallM.arena.text ? `Arena text through ${fmtDate(overallM.arena.text.date, { year: false })}` : ""),
+    overall: cardBase("overall", overallM, "Frontier Leader", overallM.siRank ? `#${overallM.siRank} overall` : "Unranked", formatScore(overallM.si), "", "Leads the overall ranking on public benchmarks and Arena votes.", overallGlance(overallM, n), overallBits.join(" "), gapLimit(overallM), overallM.arena.text ? `Arena text through ${fmtDate(overallM.arena.text.date, { year: false })}` : ""),
     value: cardBase(
       "value",
       valueM,
@@ -212,7 +212,7 @@ export function buildDecisions(ranked: Enriched[] = siRanked(), pool: Enriched[]
           useAgentsCard ? "agents" : "coding",
           fourth,
           useAgentsCard ? "Agents & Tools" : "Top for Coding & Agents",
-          fourth.siRank == null ? "Unranked" : `#${fourth.siRank} of ${n}`,
+          fourth.siRank == null ? "Unranked" : `#${fourth.siRank} overall`,
           formatScore(fourth.si),
           "",
           useAgentsCard ? "Highest Agents score among ranked models." : "Highest combined coding and agents result.",

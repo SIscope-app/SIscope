@@ -6,10 +6,10 @@ import { JsonLd } from "@/components/JsonLd";
 import { LabBoard } from "@/components/LabBoard";
 import { Section, SectionHeader } from "@/components/ui";
 import type { ScatterPt } from "@/components/Scatter";
-import { AGENTS, CHANGES, ensureData, siRanked } from "@/lib/data";
+import { AGENTS, CHANGES, PUBLISH, ensureData, siRanked } from "@/lib/data";
 import { headlineEligible } from "@/lib/score";
 import { buildDecisions, type DecisionCard } from "@/lib/decisions";
-import { formatContext, formatScore } from "@/lib/facts";
+import { formatScore } from "@/lib/facts";
 import { fmtDate, fmtInOut, fmtPrice, shownGap } from "@/lib/format";
 import { changeNatureLabel, materialChanges, priceChangeCopy } from "@/lib/home-layout";
 import { labViews } from "@/lib/labs";
@@ -22,6 +22,12 @@ import { SITE, og } from "@/lib/site";
 export const metadata = { alternates: { canonical: "/" }, openGraph: og("/") };
 
 const HOME_TASKS = LIVE_TASKS.filter((t) => t.slug !== "open");
+
+function heroStamp(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "America/Chicago" }).format(d);
+}
 
 function decisionIcon(kind: DecisionCard["kind"]) {
   if (kind === "open") return "open";
@@ -63,7 +69,7 @@ function Decision({ card }: { card: DecisionCard }) {
       <dl className="decide-facts">
         <div><dt>Rank</dt><dd className="tnum">{card.facts.rank}</dd></div>
         <div><dt>Arena Elo</dt><dd className="tnum">{card.facts.elo}</dd></div>
-        <div><dt>Blended</dt><dd className="tnum">{card.facts.price}</dd></div>
+        <div><dt>Price / 1M</dt><dd className="tnum">{card.facts.price}</dd></div>
         <div><dt>Context</dt><dd className="tnum">{card.facts.context}</dd></div>
       </dl>
     </article>
@@ -84,8 +90,8 @@ export default async function Home() {
   const lastDate = g1.d;
   const gapNow = shownGap(g1.closed, g1.open);
   const shownChanges = materialChanges(CHANGES.changes, CHANGES.gap).slice(0, 4);
-  const overall = ranked.find((m) => m.slug === picks.overall.slug);
   const priced = ranked.filter((m) => m.si != null && m.price && m.price.blended_per_m > 0);
+  const stamp = heroStamp(PUBLISH.last_success_at);
   const method = homeMethodSummary(leader);
   const scatter: ScatterPt[] = onePerFamily(priced)
     .slice(0, 80)
@@ -116,44 +122,13 @@ export default async function Home() {
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: "SIscope", url: SITE.url, description: SITE.description }} />
       <section className="hero wrap" aria-label="Independent AI model rankings">
-        <p className="eyebrow">Updated daily from open data</p>
+        <p className="eyebrow">Updated daily from open data{stamp ? ` · ${stamp}` : ""} · {picks.trackedCount} models</p>
         <h1 className="h1 hero-answer">Independent AI Model Rankings</h1>
-        <p className="lede">Real benchmarks, human preference, and API pricing from Arena, Epoch AI, and OpenRouter.</p>
-        {overall ? (
-          <div className="hero-leader">
-            <p className="hero-k">Currently #1 overall</p>
-            <p className="hero-leader-name">
-              <Link href={picks.overall.href}>{picks.overall.name}</Link>
-              <span>{orgName(picks.overall.org)}</span>
-            </p>
-            <div className="hero-metrics">
-              <div>
-                <span className="hero-k">Overall rank</span>
-                <span className="hero-score tnum">#{overall.siRank}</span>
-                <span className="hero-sub">of {picks.rankedCount} ranked models</span>
-              </div>
-              <div>
-                <span className="hero-k">Arena Elo</span>
-                <span className="hero-score tnum">{overall.arena.text?.rating != null ? Math.round(overall.arena.text.rating).toLocaleString("en-US") : "Not ranked"}</span>
-                <span className="hero-sub">{overall.arena.text ? `Arena text #${overall.arena.text.rank}` : "No Elo on this board"}</span>
-              </div>
-              <div>
-                <span className="hero-k">Blended price</span>
-                <span className="hero-score tnum">{overall.price ? fmtPrice(overall.price.blended_per_m) : "No list price"}</span>
-                <span className="hero-sub">{overall.price ? `${fmtInOut(overall.price.input_per_m, overall.price.output_per_m)} / 1M` : "Unknown is not free"}</span>
-              </div>
-              <div>
-                <span className="hero-k">Context</span>
-                <span className="hero-score tnum">{overall.price?.context_length ? formatContext(overall.price.context_length) : "Unknown"}</span>
-                <span className="hero-sub">{overall.price?.context_length ? "OpenRouter listing" : "Not on the listing"}</span>
-              </div>
-            </div>
-          </div>
-        ) : null}
+        <p className="lede">Benchmarks, human preference, and live API pricing from Arena, Epoch AI, and OpenRouter.</p>
         <div className="decide-actions">
-          <Link className="btn primary" href={picks.overall.href}>Open the #1 profile</Link>
-          <Link className="btn" href={picks.compareHref}>Compare the leaders</Link>
-          <Link className="btn" href="/leaderboard">Full leaderboard</Link>
+          <Link className="btn primary" href="/leaderboard">Full Leaderboard</Link>
+          <Link className="btn" href="/compare">Compare Models</Link>
+          <Link className="hero-quiet" href="#companies">Top 10 Companies</Link>
         </div>
       </section>
 
@@ -204,7 +179,15 @@ export default async function Home() {
       </Section>
 
       <Section label="Leaderboard preview">
-        <SectionHeader title="Leaderboard" sub="One row per model release. Overall Index, Arena Elo, and blended price for the current leaders." href="/leaderboard" link="Full table" />
+        <SectionHeader title="Leaderboard" sub="One row per model release. Score is 0–100. Arena Elo is human preference. Price is the blended list price per 1M tokens." href="/leaderboard" link="Full table" />
+        <div className="preview-head" aria-hidden="true">
+          <span>#</span>
+          <span />
+          <span>Model</span>
+          <span>Score (0–100)</span>
+          <span>Arena Elo</span>
+          <span>Price / 1M</span>
+        </div>
         <ol className="preview">
           {preview.map((m, i) => (
             <li key={m.slug}>
@@ -212,7 +195,7 @@ export default async function Home() {
                 <span className="rk">{i + 1}</span>
                 <Avatar org={m.org} decorative />
                 <span className="n">{m.name} <OpenTag open={m.open} /></span>
-                <span className="preview-index tnum">{formatScore(m.si)}</span>
+                <span className="preview-index tnum" title="Score (0–100)">{formatScore(m.si)}</span>
                 <span className="preview-elo tnum">{m.arena.text ? formatElo(m.arena.text.rating) : "No Elo"}</span>
                 <span className="preview-score tnum">{m.price ? fmtPrice(m.price.blended_per_m) : "No price"}</span>
               </Link>
@@ -222,7 +205,7 @@ export default async function Home() {
       </Section>
 
       <Section id="companies" label="Top 10 AI companies">
-        <SectionHeader title="Top 10 AI companies" sub="Ranked daily from each lab's best public model releases. Switch views to compare flagship peak, lineup depth, or Arena Elo." />
+        <SectionHeader title="Top 10 AI companies" sub="Each row is one company. Best Score is the strongest model on the 0–100 scale. Human Preference is Arena Elo. Lineup is how many models that company has ranked." href="/companies" link="View all companies →" />
         <LabBoard views={companies} />
       </Section>
 

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { fixtureArena, fixturePrice } from "./fixture-model";
-import { buildLabStandings, labViews, rankedReleases, sortLabs, topLabs, type LabModel, type LabSort } from "./labs";
+import { bestScoreLabel, buildLabStandings, labViews, lineupLabel, preferenceLabel, rankedReleases, sortLabs, topLabs, weightLabel, type LabModel, type LabSort } from "./labs";
 
 function row(partial: Partial<LabModel> & Pick<LabModel, "slug" | "base" | "org">): LabModel {
   return {
@@ -176,6 +176,18 @@ test("unranked, nameless, and non-finite rows never produce NaN standings", () =
   for (const sort of ["peak", "lineup", "arena", "top25"] as LabSort[]) {
     assert.deepEqual(views[sort], []);
   }
+});
+
+test("public company labels stay plain and never print a zero Top-25 share", () => {
+  assert.equal(weightLabel("Open"), "Open-weight");
+  assert.equal(weightLabel("Closed"), "Closed API");
+  assert.equal(weightLabel("Mixed"), "Open & Closed");
+  assert.equal(bestScoreLabel(90.4), "90 / 100");
+  assert.equal(preferenceLabel({ bestElo: 1548.2, bestEloRank: 1 }), "1,548 Elo · #1");
+  assert.equal(preferenceLabel({ bestElo: null, bestEloRank: null }), "No Arena Elo");
+  assert.equal(lineupLabel({ rankedReleases: 43, top25Count: 6 }), "43 models · 6 in Top 25");
+  assert.equal(lineupLabel({ rankedReleases: 14, top25Count: 0 }), "14 models");
+  assert.equal(lineupLabel({ rankedReleases: 1, top25Count: 0 }), "1 model");
 });
 
 test("labs with no Arena Elo sort after labs that have one", () => {

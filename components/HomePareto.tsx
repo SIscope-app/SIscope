@@ -64,7 +64,7 @@ export function HomePareto({ pts, scored, priced }: { pts: ScatterPt[]; scored: 
         <summary>Same models as a table</summary>
         <table>
           <thead>
-            <tr><th>Model</th><th>Weights</th><th>Overall Index</th><th>Blended $/1M</th></tr>
+            <tr><th>Model</th><th>Weights</th><th>Score (0–100)</th><th>Price / 1M</th></tr>
           </thead>
           <tbody>
             {shown.map((p) => (

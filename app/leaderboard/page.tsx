@@ -9,7 +9,7 @@ import { SITE, og } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Leaderboard",
-  description: "Compare AI models by overall rank, Arena Elo, coding, math, agents, blended price, and context. One row per release by default.",
+  description: "Compare AI models by score (0–100), Arena Elo, coding, math, agents, price per 1M, and context. One row per release by default.",
   alternates: { canonical: "/leaderboard" }, openGraph: og("/leaderboard"),
 };
 
@@ -51,7 +51,7 @@ export default async function Page() {
         }}
       />
       <div className="page-head">
-        <SectionHeader as="h1" kicker="Leaderboard" title="Independent model rankings" sub={<>Overall Index, Arena Elo, coding, math, agents, blended price, and context. One row per model release. Current leader: {formatScore(top[0]?.si)}. Index v{SCORE_VERSION}.</>} />
+        <SectionHeader as="h1" kicker="Leaderboard" title="Independent model rankings" sub={<>Score (0–100), Arena Elo, coding, math, agents, price per 1M, and context. One row per model release. Current leader: {formatScore(top[0]?.si)}. Index v{SCORE_VERSION}.</>} />
       </div>
       <Leaderboard models={sorted.map(slim)} orgs={orgs} />
     </div>
