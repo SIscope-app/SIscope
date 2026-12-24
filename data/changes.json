@@ -1,15 +1,15 @@
 {
- "built_at": "2026-12-24T00:18:31Z",
- "week_to": "2026-12-20",
- "prev": "2026-12-18",
+ "built_at": "2026-12-24T10:39:46Z",
+ "week_to": "2026-12-23",
+ "prev": "2026-12-20",
  "changes": [
   {
    "kind": "holds_leader",
    "board": "text",
    "model": "GPT-6.3 Astra (Max)",
    "text": "GPT-6.3 Astra holds #1",
-   "sub": "Text arena · #1 in 3 of the last 16 updates",
-   "date": "2026-12-20",
+   "sub": "Text arena · #1 in 4 of the last 16 updates",
+   "date": "2026-12-23",
    "org": "openai",
    "slug": "gpt-6-3-astra-max",
    "source": "arena"
@@ -17,76 +17,68 @@
   {
    "kind": "new_entry",
    "board": "text",
-   "model": "Mistral 5 Flash (max)",
-   "text": "Mistral 5 Flash debuts at #161",
+   "model": "Kimi K3.2 Flash (Max)",
+   "text": "Kimi K3.2 Flash debuts at #52",
    "sub": "New on the text arena",
-   "date": "2026-12-20",
-   "org": "mistral",
-   "slug": "mistral-5-flash-max",
-   "source": "arena"
-  },
-  {
-   "kind": "new_entry",
-   "board": "text",
-   "model": "Mistral 5 Nano (max)",
-   "text": "Mistral 5 Nano debuts at #210",
-   "sub": "New on the text arena",
-   "date": "2026-12-20",
-   "org": "mistral",
-   "slug": "mistral-5-nano-max",
+   "date": "2026-12-23",
+   "org": "moonshot",
+   "slug": "kimi-k3-2-flash-max",
    "source": "arena"
   },
   {
    "kind": "up",
    "board": "text",
-   "model": "Muse Spark",
-   "text": "Muse Spark climbs 1 place",
+   "model": "Qwen3.5-Max-Preview",
+   "text": "Qwen3.5-Max-Preview climbs 1 place",
+   "sub": "Now #34 in text arena",
+   "date": "2026-12-23",
+   "org": "alibaba",
+   "slug": "qwen3-5-max-preview",
+   "source": "arena"
+  },
+  {
+   "kind": "up",
+   "board": "text",
+   "model": "Kimi K3 (Max)",
+   "text": "Kimi K3 climbs 1 place",
    "sub": "Now #31 in text arena",
-   "date": "2026-12-20",
-   "org": "meta",
-   "slug": "muse-spark",
-   "source": "arena"
-  },
-  {
-   "kind": "up",
-   "board": "text",
-   "model": "Gemini 4 Hydrogen (xHigh)",
-   "text": "Gemini 4 Hydrogen climbs 1 place",
-   "sub": "Now #7 in text arena",
-   "date": "2026-12-20",
-   "org": "google",
-   "slug": "gemini-4-hydrogen-xhigh",
+   "date": "2026-12-23",
+   "org": "moonshot",
+   "slug": "kimi-k3-max",
    "source": "arena"
   },
   {
    "kind": "down",
    "board": "text",
-   "model": "Claude Fable 5.2 (Max)",
-   "text": "Claude Fable 5.2 slips 1 place",
-   "sub": "Now #25 in text arena",
-   "date": "2026-12-20",
+   "model": "Claude Sonnet 5.5 (xHigh)",
+   "text": "Claude Sonnet 5.5 slips 2 places",
+   "sub": "Now #38 in text arena",
+   "date": "2026-12-23",
    "org": "anthropic",
-   "slug": "claude-fable-5-2-max",
-   "source": "arena"
-  },
-  {
-   "kind": "gap",
-   "board": "text",
-   "text": "Open models 56 points behind",
-   "sub": "Gap between best closed and best open was 53 at the previous update",
-   "date": "2026-12-20",
+   "slug": "claude-sonnet-5-5-xhigh",
    "source": "arena"
   },
   {
    "kind": "new_entry",
    "board": "webdev",
-   "model": "Kimi K3.2 Flash (Max)",
-   "text": "Kimi K3.2 Flash joins the coding board at #5",
+   "model": "Claude Opus 5.6 (High)",
+   "text": "Claude Opus 5.6 joins the coding board at #2",
    "sub": "WebDev arena (building web apps)",
-   "date": "2026-12-21",
-   "org": "moonshot",
-   "slug": "kimi-k3-2-flash-max",
+   "date": "2026-12-23",
+   "org": "anthropic",
+   "slug": "claude-opus-5-6-high",
    "source": "arena"
+  },
+  {
+   "kind": "price_new",
+   "board": "price",
+   "model": "Claude Opus 5.6 (High)",
+   "text": "Claude Opus 5.6 gets a public price",
+   "sub": "$4 in, $20 out per 1M tokens on OpenRouter",
+   "date": "2026-12-21",
+   "org": "anthropic",
+   "slug": "claude-opus-5-6-high",
+   "source": "openrouter"
   },
   {
    "kind": "price_new",
@@ -98,27 +90,9 @@
    "org": "anthropic",
    "slug": "claude-sonnet-5-6-max",
    "source": "openrouter"
-  },
-  {
-   "kind": "price_new",
-   "board": "price",
-   "model": "Gemini Helium (xHigh)",
-   "text": "Gemini Helium gets a public price",
-   "sub": "$1.5 in, $7.5 out per 1M tokens on OpenRouter",
-   "date": "2026-12-18",
-   "org": "google",
-   "slug": "gemini-helium-xhigh",
-   "source": "openrouter"
   }
  ],
  "gap": [
-  {
-   "d": "2026-10-08",
-   "closed": 1533.9,
-   "closed_name": "gemini-4-argon-high",
-   "open": 1491.7,
-   "open_name": "mimo-v2.6-pro"
-  },
   {
    "d": "2026-10-13",
    "closed": 1533.2,
@@ -223,10 +197,16 @@
    "closed_name": "GPT-6.3 Astra (Max)",
    "open": 1492.2,
    "open_name": "MiMo-V2.6-Pro"
+  },
+  {
+   "d": "2026-12-23",
+   "closed": 1548.3,
+   "closed_name": "GPT-6.3 Astra (Max)",
+   "open": 1492.2,
+   "open_name": "MiMo-V2.6-Pro"
   }
  ],
  "webdev_dates": [
-  "2026-11-11",
   "2026-11-15",
   "2026-11-18",
   "2026-11-19",
@@ -241,6 +221,7 @@
   "2026-12-15",
   "2026-12-18",
   "2026-12-20",
-  "2026-12-21"
+  "2026-12-21",
+  "2026-12-23"
  ]
 }
