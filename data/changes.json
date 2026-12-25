@@ -1,15 +1,15 @@
 {
- "built_at": "2026-12-24T10:39:46Z",
- "week_to": "2026-12-23",
- "prev": "2026-12-20",
+ "built_at": "2026-12-25T22:32:07Z",
+ "week_to": "2026-12-24",
+ "prev": "2026-12-23",
  "changes": [
   {
    "kind": "holds_leader",
    "board": "text",
    "model": "GPT-6.3 Astra (Max)",
    "text": "GPT-6.3 Astra holds #1",
-   "sub": "Text arena · #1 in 4 of the last 16 updates",
-   "date": "2026-12-23",
+   "sub": "Text arena · #1 in 5 of the last 16 updates",
+   "date": "2026-12-24",
    "org": "openai",
    "slug": "gpt-6-3-astra-max",
    "source": "arena"
@@ -17,45 +17,56 @@
   {
    "kind": "new_entry",
    "board": "text",
-   "model": "Kimi K3.2 Flash (Max)",
-   "text": "Kimi K3.2 Flash debuts at #52",
+   "model": "Claude Opus 5.6 (Medium)",
+   "text": "Claude Opus 5.6 debuts at #40",
    "sub": "New on the text arena",
-   "date": "2026-12-23",
-   "org": "moonshot",
-   "slug": "kimi-k3-2-flash-max",
+   "date": "2026-12-24",
+   "org": "anthropic",
+   "slug": "claude-opus-5-6-medium",
+   "source": "arena"
+  },
+  {
+   "kind": "new_entry",
+   "board": "text",
+   "model": "Claude Sonnet 5.6 (Medium)",
+   "text": "Claude Sonnet 5.6 debuts at #49",
+   "sub": "New on the text arena",
+   "date": "2026-12-24",
+   "org": "anthropic",
+   "slug": "claude-sonnet-5-6-medium",
    "source": "arena"
   },
   {
    "kind": "up",
    "board": "text",
-   "model": "Qwen3.5-Max-Preview",
-   "text": "Qwen3.5-Max-Preview climbs 1 place",
-   "sub": "Now #34 in text arena",
-   "date": "2026-12-23",
-   "org": "alibaba",
-   "slug": "qwen3-5-max-preview",
+   "model": "Muse Wonder (Max)",
+   "text": "Muse Wonder climbs 2 places",
+   "sub": "Now #7 in text arena",
+   "date": "2026-12-24",
+   "org": "meta",
+   "slug": "muse-wonder-max",
    "source": "arena"
   },
   {
    "kind": "up",
    "board": "text",
-   "model": "Kimi K3 (Max)",
-   "text": "Kimi K3 climbs 1 place",
-   "sub": "Now #31 in text arena",
-   "date": "2026-12-23",
-   "org": "moonshot",
-   "slug": "kimi-k3-max",
+   "model": "MiMo-V2.6-Pro",
+   "text": "MiMo-V2.6-Pro climbs 1 place",
+   "sub": "Now #15 in text arena",
+   "date": "2026-12-24",
+   "org": "xiaomi",
+   "slug": "mimo-v2-6-pro",
    "source": "arena"
   },
   {
    "kind": "down",
    "board": "text",
-   "model": "Claude Sonnet 5.5 (xHigh)",
-   "text": "Claude Sonnet 5.5 slips 2 places",
-   "sub": "Now #38 in text arena",
-   "date": "2026-12-23",
+   "model": "Claude Opus 5 (Max)",
+   "text": "Claude Opus 5 slips 1 place",
+   "sub": "Now #9 in text arena",
+   "date": "2026-12-24",
    "org": "anthropic",
-   "slug": "claude-sonnet-5-5-xhigh",
+   "slug": "claude-opus-5-max",
    "source": "arena"
   },
   {
@@ -72,6 +83,17 @@
   {
    "kind": "price_new",
    "board": "price",
+   "model": "Kimi K3.2 Flash (Max)",
+   "text": "Kimi K3.2 Flash gets a public price",
+   "sub": "$0.3 in, $1.2 out per 1M tokens on OpenRouter",
+   "date": "2026-12-25",
+   "org": "moonshot",
+   "slug": "kimi-k3-2-flash-max",
+   "source": "openrouter"
+  },
+  {
+   "kind": "price_new",
+   "board": "price",
    "model": "Claude Opus 5.6 (High)",
    "text": "Claude Opus 5.6 gets a public price",
    "sub": "$4 in, $20 out per 1M tokens on OpenRouter",
@@ -79,27 +101,9 @@
    "org": "anthropic",
    "slug": "claude-opus-5-6-high",
    "source": "openrouter"
-  },
-  {
-   "kind": "price_new",
-   "board": "price",
-   "model": "Claude Sonnet 5.6 (Max)",
-   "text": "Claude Sonnet 5.6 gets a public price",
-   "sub": "$2 in, $10 out per 1M tokens on OpenRouter",
-   "date": "2026-12-21",
-   "org": "anthropic",
-   "slug": "claude-sonnet-5-6-max",
-   "source": "openrouter"
   }
  ],
  "gap": [
-  {
-   "d": "2026-10-13",
-   "closed": 1533.2,
-   "closed_name": "gemini-4-argon-high",
-   "open": 1490.3,
-   "open_name": "mimo-v2.6-pro"
-  },
   {
    "d": "2026-10-15",
    "closed": 1532.3,
@@ -203,6 +207,13 @@
    "closed": 1548.3,
    "closed_name": "GPT-6.3 Astra (Max)",
    "open": 1492.2,
+   "open_name": "MiMo-V2.6-Pro"
+  },
+  {
+   "d": "2026-12-24",
+   "closed": 1547.5,
+   "closed_name": "GPT-6.3 Astra (Max)",
+   "open": 1492.4,
    "open_name": "MiMo-V2.6-Pro"
   }
  ],

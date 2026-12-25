@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-24T10:39:46Z",
- "count": 285,
+ "built_at": "2026-12-25T22:32:07Z",
+ "count": 287,
  "rows": [
   {
    "model": "Claude 3.5 Sonnet (20240620)",
@@ -369,6 +369,12 @@
    "reason": "different effort"
   },
   {
+   "model": "Claude Opus 5.6 (Medium)",
+   "benchmark": "simpleqa_verified",
+   "epoch_version": "claude-opus-5-6_max",
+   "reason": "different effort"
+  },
+  {
    "model": "Claude Sonnet 4 (20250514)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "claude-sonnet-4-20250514_16K",
@@ -486,6 +492,12 @@
    "model": "Claude Sonnet 5.5 (xHigh)",
    "benchmark": "gpqa_diamond",
    "epoch_version": "claude-sonnet-5-5_max",
+   "reason": "different effort"
+  },
+  {
+   "model": "Claude Sonnet 5.6 (Medium)",
+   "benchmark": "simpleqa_verified",
+   "epoch_version": "claude-sonnet-5-6_max",
    "reason": "different effort"
   },
   {

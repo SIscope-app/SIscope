@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-24T10:39:46Z",
+ "built_at": "2026-12-25T22:32:07Z",
  "arena_agent": {
   "publish_date": "2026-12-23",
   "rows": [
@@ -978,12 +978,12 @@
   ],
   "source": "arena",
   "license": "CC-BY-4.0",
-  "fetched_at": "2026-12-24T10:39:40Z"
+  "fetched_at": "2026-12-25T22:32:01Z"
  },
  "exgentic": {
   "source": "exgentic",
   "license": "CDLA-Permissive-2.0",
-  "fetched_at": "2026-12-24T10:39:45Z",
+  "fetched_at": "2026-12-25T22:32:06Z",
   "dataset_last_modified": "2026-05-20T09:35:37.000Z",
   "rows": [
    {
@@ -999,7 +999,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1014,7 +1014,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1029,7 +1029,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1044,7 +1044,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1059,7 +1059,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1074,7 +1074,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1089,7 +1089,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1104,7 +1104,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1119,7 +1119,7 @@
     "sessions": 99,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1134,7 +1134,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1149,7 +1149,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1164,7 +1164,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1179,7 +1179,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1194,7 +1194,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1209,7 +1209,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1224,7 +1224,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1239,7 +1239,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1254,7 +1254,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1269,7 +1269,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1284,7 +1284,7 @@
     "sessions": 51,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1299,7 +1299,7 @@
     "sessions": 97,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1314,7 +1314,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1329,7 +1329,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1344,7 +1344,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1359,7 +1359,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1374,7 +1374,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1389,7 +1389,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1404,7 +1404,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1419,7 +1419,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "claude_code",
@@ -1434,7 +1434,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1449,7 +1449,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1464,7 +1464,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1479,7 +1479,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1494,7 +1494,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1509,7 +1509,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1524,7 +1524,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1539,7 +1539,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1554,7 +1554,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1569,7 +1569,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1584,7 +1584,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1599,7 +1599,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1614,7 +1614,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1629,7 +1629,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1644,7 +1644,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1659,7 +1659,7 @@
     "sessions": 99,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1674,7 +1674,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1689,7 +1689,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1704,7 +1704,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1719,7 +1719,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1734,7 +1734,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1749,7 +1749,7 @@
     "sessions": 83,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1764,7 +1764,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1779,7 +1779,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1794,7 +1794,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1809,7 +1809,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1824,7 +1824,7 @@
     "sessions": 99,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1839,7 +1839,7 @@
     "sessions": 94,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1854,7 +1854,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1869,7 +1869,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "openai_solo",
@@ -1884,7 +1884,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -1899,7 +1899,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -1914,7 +1914,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -1929,7 +1929,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -1944,7 +1944,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -1959,7 +1959,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -1974,7 +1974,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -1989,7 +1989,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2004,7 +2004,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2019,7 +2019,7 @@
     "sessions": 93,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2034,7 +2034,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2049,7 +2049,7 @@
     "sessions": 98,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2064,7 +2064,7 @@
     "sessions": 99,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2079,7 +2079,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2094,7 +2094,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2109,7 +2109,7 @@
     "sessions": 99,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2124,7 +2124,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2139,7 +2139,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2154,7 +2154,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2169,7 +2169,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2184,7 +2184,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2199,7 +2199,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2214,7 +2214,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2229,7 +2229,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2244,7 +2244,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2259,7 +2259,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2274,7 +2274,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2289,7 +2289,7 @@
     "sessions": 99,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2304,7 +2304,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2319,7 +2319,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "smolagents_code",
@@ -2334,7 +2334,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2349,7 +2349,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2364,7 +2364,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2379,7 +2379,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2394,7 +2394,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2409,7 +2409,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2424,7 +2424,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2439,7 +2439,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2454,7 +2454,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2469,7 +2469,7 @@
     "sessions": 98,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2484,7 +2484,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2499,7 +2499,7 @@
     "sessions": 99,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2514,7 +2514,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2529,7 +2529,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2544,7 +2544,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2559,7 +2559,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2574,7 +2574,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2589,7 +2589,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2604,7 +2604,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2619,7 +2619,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2634,7 +2634,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2649,7 +2649,7 @@
     "sessions": 99,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2664,7 +2664,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2679,7 +2679,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2694,7 +2694,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2709,7 +2709,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2724,7 +2724,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2739,7 +2739,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2754,7 +2754,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2769,7 +2769,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling",
@@ -2784,7 +2784,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -2799,7 +2799,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -2814,7 +2814,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -2829,7 +2829,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -2844,7 +2844,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -2859,7 +2859,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -2874,7 +2874,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -2889,7 +2889,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -2904,7 +2904,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -2919,7 +2919,7 @@
     "sessions": 98,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -2934,7 +2934,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -2949,7 +2949,7 @@
     "sessions": 99,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -2964,7 +2964,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -2979,7 +2979,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -2994,7 +2994,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -3009,7 +3009,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -3024,7 +3024,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -3039,7 +3039,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -3054,7 +3054,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -3069,7 +3069,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -3084,7 +3084,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -3099,7 +3099,7 @@
     "sessions": 99,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -3114,7 +3114,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -3129,7 +3129,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -3144,7 +3144,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -3159,7 +3159,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -3174,7 +3174,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -3189,7 +3189,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -3204,7 +3204,7 @@
     "sessions": 50,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -3219,7 +3219,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    },
    {
     "agent": "tool_calling_with_shortlisting",
@@ -3234,7 +3234,7 @@
     "sessions": 100,
     "source": "exgentic",
     "license": "CDLA-Permissive-2.0",
-    "fetched_at": "2026-12-24T10:39:45Z"
+    "fetched_at": "2026-12-25T22:32:06Z"
    }
   ]
  }
