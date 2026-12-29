@@ -1,15 +1,15 @@
 {
- "built_at": "2026-12-29T01:32:50Z",
- "week_to": "2026-12-24",
- "prev": "2026-12-23",
+ "built_at": "2026-12-29T23:11:10Z",
+ "week_to": "2026-12-28",
+ "prev": "2026-12-24",
  "changes": [
   {
    "kind": "holds_leader",
    "board": "text",
    "model": "GPT-6.3 Astra (Max)",
    "text": "GPT-6.3 Astra holds #1",
-   "sub": "Text arena · #1 in 5 of the last 16 updates",
-   "date": "2026-12-24",
+   "sub": "Text arena · #1 in 6 of the last 16 updates",
+   "date": "2026-12-28",
    "org": "openai",
    "slug": "gpt-6-3-astra-max",
    "source": "arena"
@@ -17,67 +17,75 @@
   {
    "kind": "new_entry",
    "board": "text",
-   "model": "Claude Opus 5.6 (Medium)",
-   "text": "Claude Opus 5.6 debuts at #40",
+   "model": "Muse Glimmer 1.5 (xhigh)",
+   "text": "Muse Glimmer 1.5 debuts at #104",
    "sub": "New on the text arena",
-   "date": "2026-12-24",
-   "org": "anthropic",
-   "slug": "claude-opus-5-6-medium",
-   "source": "arena"
-  },
-  {
-   "kind": "new_entry",
-   "board": "text",
-   "model": "Claude Sonnet 5.6 (Medium)",
-   "text": "Claude Sonnet 5.6 debuts at #49",
-   "sub": "New on the text arena",
-   "date": "2026-12-24",
-   "org": "anthropic",
-   "slug": "claude-sonnet-5-6-medium",
-   "source": "arena"
-  },
-  {
-   "kind": "up",
-   "board": "text",
-   "model": "Muse Wonder (Max)",
-   "text": "Muse Wonder climbs 2 places",
-   "sub": "Now #7 in text arena",
-   "date": "2026-12-24",
+   "date": "2026-12-28",
    "org": "meta",
-   "slug": "muse-wonder-max",
+   "slug": "muse-glimmer-1-5-xhigh",
    "source": "arena"
   },
   {
    "kind": "up",
    "board": "text",
-   "model": "MiMo-V2.6-Pro",
-   "text": "MiMo-V2.6-Pro climbs 1 place",
-   "sub": "Now #15 in text arena",
-   "date": "2026-12-24",
-   "org": "xiaomi",
-   "slug": "mimo-v2-6-pro",
+   "model": "Gemini 3.6 Flash (High)",
+   "text": "Gemini 3.6 Flash climbs 2 places",
+   "sub": "Now #25 in text arena",
+   "date": "2026-12-28",
+   "org": "google",
+   "slug": "gemini-3-6-flash-high",
+   "source": "arena"
+  },
+  {
+   "kind": "up",
+   "board": "text",
+   "model": "Qwen3.5-Max-Preview",
+   "text": "Qwen3.5-Max-Preview climbs 1 place",
+   "sub": "Now #34 in text arena",
+   "date": "2026-12-28",
+   "org": "alibaba",
+   "slug": "qwen3-5-max-preview",
    "source": "arena"
   },
   {
    "kind": "down",
    "board": "text",
-   "model": "Claude Opus 5 (Max)",
-   "text": "Claude Opus 5 slips 1 place",
-   "sub": "Now #9 in text arena",
-   "date": "2026-12-24",
+   "model": "Claude Fable 5.2 (Max)",
+   "text": "Claude Fable 5.2 slips 3 places",
+   "sub": "Now #28 in text arena",
+   "date": "2026-12-28",
    "org": "anthropic",
-   "slug": "claude-opus-5-max",
+   "slug": "claude-fable-5-2-max",
+   "source": "arena"
+  },
+  {
+   "kind": "gap",
+   "board": "text",
+   "text": "Open models 55 points behind",
+   "sub": "Gap between best closed and best open was 56 at the previous update",
+   "date": "2026-12-28",
    "source": "arena"
   },
   {
    "kind": "new_entry",
    "board": "webdev",
-   "model": "Claude Opus 5.6 (High)",
-   "text": "Claude Opus 5.6 joins the coding board at #2",
+   "model": "Hy4.1 Flash (High)",
+   "text": "Hy4.1 Flash joins the coding board at #42",
    "sub": "WebDev arena (building web apps)",
-   "date": "2026-12-23",
-   "org": "anthropic",
-   "slug": "claude-opus-5-6-high",
+   "date": "2026-12-28",
+   "org": "tencent",
+   "slug": "hy4-1-flash-high",
+   "source": "arena"
+  },
+  {
+   "kind": "new_entry",
+   "board": "webdev",
+   "model": "Muse Glimmer 1.5 (xhigh)",
+   "text": "Muse Glimmer 1.5 joins the coding board at #59",
+   "sub": "WebDev arena (building web apps)",
+   "date": "2026-12-28",
+   "org": "meta",
+   "slug": "muse-glimmer-1-5-xhigh",
    "source": "arena"
   },
   {
@@ -94,23 +102,16 @@
   {
    "kind": "price_new",
    "board": "price",
-   "model": "Claude Opus 5.6 (High)",
-   "text": "Claude Opus 5.6 gets a public price",
-   "sub": "$4 in, $20 out per 1M tokens on OpenRouter",
-   "date": "2026-12-21",
-   "org": "anthropic",
-   "slug": "claude-opus-5-6-high",
+   "model": "Hy4.1 Flash (High)",
+   "text": "Hy4.1 Flash gets a public price",
+   "sub": "$0.035 in, $0.1405 out per 1M tokens on OpenRouter",
+   "date": "2026-12-24",
+   "org": "tencent",
+   "slug": "hy4-1-flash-high",
    "source": "openrouter"
   }
  ],
  "gap": [
-  {
-   "d": "2026-10-15",
-   "closed": 1532.3,
-   "closed_name": "Gemini 4 Argon (High)",
-   "open": 1490.7,
-   "open_name": "mimo-v2.6-pro"
-  },
   {
    "d": "2026-10-20",
    "closed": 1532.3,
@@ -215,10 +216,16 @@
    "closed_name": "GPT-6.3 Astra (Max)",
    "open": 1492.4,
    "open_name": "MiMo-V2.6-Pro"
+  },
+  {
+   "d": "2026-12-28",
+   "closed": 1546.8,
+   "closed_name": "GPT-6.3 Astra (Max)",
+   "open": 1492.4,
+   "open_name": "MiMo-V2.6-Pro"
   }
  ],
  "webdev_dates": [
-  "2026-11-15",
   "2026-11-18",
   "2026-11-19",
   "2026-11-20",
@@ -233,6 +240,7 @@
   "2026-12-18",
   "2026-12-20",
   "2026-12-21",
-  "2026-12-23"
+  "2026-12-23",
+  "2026-12-28"
  ]
 }
