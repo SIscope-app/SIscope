@@ -9,7 +9,7 @@ export function CompanyBoard({ labs }: { labs: LabStanding[] }) {
     <div className="board">
       <div className="board-head">
         <span>Company</span>
-        <span>Score</span>
+        <span>Overall</span>
       </div>
       {labs.map((lab, i) => {
         const width = Math.max(2, Math.min(100, (lab.companyScore / max) * 100));

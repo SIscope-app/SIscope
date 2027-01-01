@@ -104,7 +104,7 @@ function ThemeToggle() {
   );
 }
 
-export function Header({ updated, updatedAt }: { updated: { short: string; detail: string }; updatedAt: string }) {
+export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -125,15 +125,6 @@ export function Header({ updated, updatedAt }: { updated: { short: string; detai
           ))}
         </nav>
         <div style={{ flex: 1 }} />
-        <details className="updated-pop">
-          <summary className="updated">
-            <time dateTime={updatedAt}>{updated.short}</time>
-          </summary>
-          <div className="updated-panel">
-            <p>{updated.detail}</p>
-            <a href="#sources">Source dates</a>
-          </div>
-        </details>
         <QuickSearch />
         <ThemeToggle />
         <button className="iconbtn mobile-menu" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>

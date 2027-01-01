@@ -2,17 +2,17 @@
 // Colours are original hex values, not copied logo files.
 
 const ORGS: Record<string, [string, string]> = {
-  google: ["Google", "#188038"],
-  anthropic: ["Anthropic", "#d97706"],
-  openai: ["OpenAI", "#2563eb"],
-  meta: ["Meta", "#0668E1"],
-  xiaomi: ["Xiaomi", "#ff6900"],
-  moonshot: ["Moonshot AI", "#5b4dff"],
-  zai: ["Z.ai", "#0f766e"],
-  deepseek: ["DeepSeek", "#4d6bfe"],
-  alibaba: ["Alibaba (Qwen)", "#ff6a00"],
+  google: ["Google", "var(--lab-google)"],
+  anthropic: ["Anthropic", "var(--lab-anthropic)"],
+  openai: ["OpenAI", "var(--lab-openai)"],
+  meta: ["Meta", "var(--lab-meta)"],
+  xiaomi: ["Xiaomi", "var(--lab-xiaomi)"],
+  moonshot: ["Moonshot AI", "var(--lab-moonshot)"],
+  zai: ["Z.ai", "var(--lab-zai)"],
+  deepseek: ["DeepSeek", "var(--lab-deepseek)"],
+  alibaba: ["Alibaba (Qwen)", "var(--lab-alibaba)"],
   baidu: ["Baidu", "#2932e1"],
-  xai: ["xAI", "#111111"],
+  xai: ["xAI", "var(--lab-ink)"],
   mistral: ["Mistral AI", "#fa520f"],
   amazon: ["Amazon", "#ff9900"],
   nvidia: ["NVIDIA", "#76b900"],
@@ -82,7 +82,7 @@ export function orgColor(org: string): string {
   if (ORGS[org]) return ORGS[org][1];
   let h = 0;
   for (const ch of org) h = (h * 31 + ch.charCodeAt(0)) % 360;
-  return `hsl(${h} 42% 38%)`;
+  return `hsl(${h} 48% 36%)`;
 }
 
 export function orgInitial(org: string): string {

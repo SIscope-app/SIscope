@@ -10,20 +10,24 @@ export function FrontierChart({ series }: { series: FrontierSeries[] }) {
   const points = series.flatMap((s) => s.points);
   if (points.length < 2) return <p className="note">Not enough dated models in this snapshot to draw the chart.</p>;
   const W = 720;
-  const H = 340;
-  const m = { l: 36, r: 118, t: 18, b: 36 };
+  const H = 360;
+  const m = { l: 40, r: 128, t: 18, b: 36 };
   const xs = points.map((p) => day(p.date));
-  const ys = points.map((p) => p.score);
   const xmin = Math.min(...xs);
   const xmax = Math.max(...xs);
-  const ymin = Math.max(0, Math.floor((Math.min(...ys) - 4) / 5) * 5);
+  const ymin = 0;
   const ymax = 100;
   const lx = (t: number) => m.l + ((t - xmin) / Math.max(1, xmax - xmin)) * (W - m.l - m.r);
-  const ly = (v: number) => m.t + (1 - (v - ymin) / Math.max(1, ymax - ymin)) * (H - m.t - m.b);
-  const yTicks = [ymin, Math.round((ymin + ymax) / 2), ymax];
-  const xTicks = [xmin, xmin + (xmax - xmin) / 2, xmax];
-  const fmt = (t: number) =>
-    new Intl.DateTimeFormat("en-US", { month: "short", year: "2-digit", timeZone: "UTC" }).format(new Date(t));
+  const ly = (v: number) => m.t + (1 - (v - ymin) / (ymax - ymin)) * (H - m.t - m.b);
+  const yTicks = [0, 25, 50, 75, 100];
+  const startYear = new Date(xmin).getUTCFullYear();
+  const endYear = new Date(xmax).getUTCFullYear();
+  const xTicks: { t: number; label: string }[] = [];
+  for (let year = startYear; year <= endYear; year++) {
+    const t = Date.parse(`${year}-01-01T12:00:00Z`);
+    const clamped = Math.min(xmax, Math.max(xmin, t));
+    xTicks.push({ t: clamped, label: String(year) });
+  }
 
   const labels: { x: number; y: number; text: string; color: string }[] = [];
   const ends = series
@@ -33,11 +37,11 @@ export function FrontierChart({ series }: { series: FrontierSeries[] }) {
     })
     .filter((row): row is { org: string; last: FrontierSeries["points"][number]; y: number } => !!row)
     .sort((a, b) => a.y - b.y);
-  let cursor = m.t + 10;
+  let cursor = m.t + 12;
   for (const row of ends) {
     const y = Math.max(cursor, row.y);
     labels.push({ x: W - m.r + 8, y, text: row.last.name.replace(/ \(.*\)$/, ""), color: orgColor(row.org) });
-    cursor = y + 14;
+    cursor = y + 22;
   }
 
   return (
@@ -51,9 +55,17 @@ export function FrontierChart({ series }: { series: FrontierSeries[] }) {
             </text>
           </g>
         ))}
-        {xTicks.map((t) => (
-          <text key={t} x={lx(t)} y={H - 10} textAnchor="middle" fill="var(--faint)" fontSize="11" fontFamily="var(--font-mono)">
-            {fmt(t)}
+        {xTicks.map((tick, i) => (
+          <text
+            key={tick.label}
+            x={lx(tick.t)}
+            y={H - 10}
+            textAnchor={i === 0 ? "start" : i === xTicks.length - 1 ? "end" : "middle"}
+            fill="var(--faint)"
+            fontSize="11"
+            fontFamily="var(--font-mono)"
+          >
+            {tick.label}
           </text>
         ))}
         {series.map((s) => {
@@ -76,11 +88,17 @@ export function FrontierChart({ series }: { series: FrontierSeries[] }) {
             </g>
           );
         })}
-        {labels.map((lab) => (
-          <text key={lab.text} x={lab.x} y={lab.y + 4} fill={lab.color} fontSize="11" fontFamily="var(--font-sans)">
-            {lab.text}
-          </text>
-        ))}
+        {labels.map((lab, i) => {
+          const pointY = ends[i]?.y ?? lab.y;
+          return (
+            <g key={lab.text}>
+              {Math.abs(lab.y - pointY) > 3 ? <line x1={W - m.r} x2={lab.x - 4} y1={pointY} y2={lab.y} stroke={lab.color} strokeWidth="1" /> : null}
+              <text x={lab.x} y={lab.y + 4} fill={lab.color} fontSize="11" fontFamily="var(--font-sans)">
+                {lab.text}
+              </text>
+            </g>
+          );
+        })}
       </svg>
       <div className="chart-legend">
         {series.map((s) => (

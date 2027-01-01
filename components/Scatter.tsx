@@ -83,8 +83,7 @@ export function Scatter({
   const xmin = Math.max(0.02, Math.min(...xsVals) * 0.8),
     xmax = Math.max(...xsVals) * 1.25;
   const lx = (v: number) => px(m.l + ((Math.log10(v) - Math.log10(xmin)) / (Math.log10(xmax) - Math.log10(xmin))) * (W - m.l - m.r));
-  const yv = visible.map((p) => p.y);
-  const ymin = Math.floor((Math.min(...yv) - 2) / 5) * 5,
+  const ymin = 0,
     ymax = 100;
   const ly = (v: number) => px(m.t + (1 - (v - ymin) / (ymax - ymin)) * (H - m.t - m.b));
   const sorted = [...visible].sort((a, b) => a.price - b.price);
@@ -92,20 +91,30 @@ export function Scatter({
   const frSlugs = new Set(fr.map((p) => p.slug));
   const allTicks = [0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10, 20, 50];
   const ticks = allTicks.filter((t) => t >= xmin && t <= xmax).filter((_, i) => !narrow || i % 2 === 0);
-  const yt: number[] = [];
-  for (let v = ymin; v <= ymax; v += narrow ? 10 : 5) yt.push(v);
+  const yt = [0, 25, 50, 75, 100];
   const picked = sel ? visible.find((p) => p.slug === sel) ?? plotted.find((p) => p.slug === sel) ?? null : null;
   const killed = picked ? killZoneCount({ si: picked.y, price: picked.price, slug: picked.slug }, visible.map((p) => ({ si: p.y, price: p.price, slug: p.slug }))) : 0;
   const cands = [fr[fr.length - 1], visible.filter((p) => p.open).sort((a, b) => b.y - a.y)[0], fr[0], ...(narrow ? [] : [fr[Math.floor(fr.length / 2)]]), picked].filter(Boolean) as PlotPt[];
-  const placed: { x: number; y: number }[] = [];
-  const labelSet = new Set<string>();
+  const placed: { x: number; y: number; w: number }[] = [];
+  const labelPos = new Map<string, { x: number; y: number; anchor: "start" | "end" }>();
   for (const p of cands) {
-    if (!show(p) || labelSet.has(p.slug)) continue;
+    if (!show(p) || labelPos.has(p.slug)) continue;
     const x = lx(p.price),
       y = ly(p.y);
-    if (placed.some((q) => Math.abs(q.y - y) < 18 && Math.abs(q.x - x) < 160) && p.slug !== picked?.slug) continue;
-    placed.push({ x, y });
-    labelSet.add(p.slug);
+    const anchor: "start" | "end" = x > W - 170 ? "end" : "start";
+    const w = Math.min(168, p.name.length * 7.1);
+    const slots = [y - 16, y + 22, y - 30, y + 36];
+    const slot = slots.find((ly0) => {
+      if (ly0 < m.t + 10 || ly0 > H - m.b - 4) return false;
+      const left = anchor === "end" ? x - 12 - w : x + 12;
+      const right = left + w;
+      return !placed.some((q) => Math.abs(q.y - ly0) < 16 && left < q.x + q.w && right > q.x);
+    });
+    if (slot == null && p.slug !== picked?.slug) continue;
+    const ly0 = slot ?? y - 12;
+    const left = anchor === "end" ? x - 12 - w : x + 12;
+    placed.push({ x: left, y: ly0, w });
+    labelPos.set(p.slug, { x: anchor === "end" ? x - 12 : x + 12, y: ly0, anchor });
   }
 
   const pickPoint = (slug: string) => setSel(sel === slug ? null : slug);
@@ -140,7 +149,7 @@ export function Scatter({
           {narrow ? "Blended $/1M →" : `Blended API price ($ per 1M tokens, ${mixNote(mix)}, log scale) →`}
         </text>
         <text transform={`translate(13 ${px((H - m.b + m.t) / 2)}) rotate(-90)`} textAnchor="middle" fill="var(--muted)" fontSize={12}>
-          {ymin > 0 ? `Score (0–100, from ${ymin})` : "Score (0–100)"}
+          Score
         </text>
         <path d={fr.map((p, i) => (i ? "L" : "M") + lx(p.price) + " " + ly(p.y)).join(" ")} fill="none" stroke="var(--muted)" strokeWidth={2} strokeDasharray="5 4" opacity={0.75} />
         {plotted.map((p) => {
@@ -148,8 +157,6 @@ export function Scatter({
             y = ly(p.y),
             on = frSlugs.has(p.slug),
             r = on ? 7.5 : 6;
-          const side = px(r * 1.6);
-          const inset = px(r * 0.8);
           const c = orgColor(p.org);
           const shown = show(p);
           const inKill = !!(picked && shown && p.slug !== picked.slug && dominatedBy({ si: picked.y, price: picked.price }, { si: p.y, price: p.price }));
@@ -178,25 +185,27 @@ export function Scatter({
               }}
             >
               {p.open ? (
-                <rect x={px(x - inset)} y={px(y - inset)} width={side} height={side} transform={`rotate(45 ${x} ${y})`} fill={c} stroke={active ? "var(--text)" : "var(--card)"} strokeWidth={active ? 2.5 : 2} />
+                <circle cx={x} cy={y} r={active ? r + 1.5 : r} fill="var(--bg)" stroke={c} strokeWidth={active ? 2.5 : 2} />
               ) : (
-                <circle cx={x} cy={y} r={active ? r + 1.5 : r} fill={c} stroke={active ? "var(--text)" : "var(--card)"} strokeWidth={active ? 2.5 : 2} />
+                <circle cx={x} cy={y} r={active ? r + 1.5 : r} fill={c} stroke={active ? "var(--text)" : "var(--bg)"} strokeWidth={active ? 2 : 1} />
               )}
               <circle cx={x} cy={y} r={14} fill="transparent" />
             </g>
           );
         })}
         {plotted
-          .filter((p) => show(p) && labelSet.has(p.slug))
+          .filter((p) => show(p) && labelPos.has(p.slug))
           .map((p) => {
-            const x = lx(p.price),
-              y = ly(p.y);
-            const anchor = x > W - 170 ? "end" : "start";
-            const below = y < m.t + 24;
+            const lab = labelPos.get(p.slug)!;
+            const w = Math.min(168, p.name.length * 7.1);
+            const rx = lab.anchor === "end" ? lab.x - w : lab.x;
             return (
-              <text key={"l" + p.slug} x={px(anchor === "end" ? x - 12 : x + 12)} y={px(below ? y + 18 : y - 10)} textAnchor={anchor} fill="var(--text)" fontSize={12.5} fontWeight={620} style={{ pointerEvents: "none", paintOrder: "stroke", stroke: "var(--card)", strokeWidth: 4 }}>
-                {p.name}
-              </text>
+              <g key={"l" + p.slug} style={{ pointerEvents: "none" }}>
+                <rect x={px(rx - 3)} y={px(lab.y - 12)} width={px(w + 6)} height={16} fill="var(--bg)" />
+                <text x={px(lab.x)} y={px(lab.y)} textAnchor={lab.anchor} fill="var(--text)" fontSize={12.5} fontWeight={620}>
+                  {p.name}
+                </text>
+              </g>
             );
           })}
       </svg>

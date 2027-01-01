@@ -3,9 +3,7 @@ import { IBM_Plex_Mono, Inter, Newsreader } from "next/font/google";
 import "./globals.css";
 import { BottomNav, Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { CHANGES, PUBLISH, SOURCES, ensureData } from "@/lib/data";
-import { freshnessNote, sourceShortLabel, staleSources } from "@/lib/freshness";
-import { lastRankChange } from "@/lib/home-layout";
+import { ensureData } from "@/lib/data";
 import { SITE, og } from "@/lib/site";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
@@ -35,11 +33,6 @@ const themeScript = `(function(){try{var q=new URLSearchParams(location.search).
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   await ensureData();
-  const late = staleSources(
-    SOURCES.sources.map((s) => ({ id: s.id, name: sourceShortLabel(s.id, s.name) })),
-    (id) => SOURCES.sources.find((s) => s.id === id)?.as_of,
-    new Date(PUBLISH.last_success_at),
-  );
   return (
     <html lang="en" className={`${inter.variable} ${newsreader.variable} ${plex.variable}`} suppressHydrationWarning>
       <head>
@@ -49,7 +42,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="sr-only focus:not-sr-only">
           Skip to content
         </a>
-        <Header updated={freshnessNote(PUBLISH.last_success_at, lastRankChange(CHANGES.changes), late)} updatedAt={PUBLISH.last_success_at} />
+        <Header />
         <main id="main">{children}</main>
         <Footer />
         <BottomNav />
