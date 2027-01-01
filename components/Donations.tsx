@@ -10,7 +10,7 @@ function Qr({ value, label }: { value: string; label: string }) {
   let d = "";
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.modules.get(y, x)) d += `M${x + q} ${y + q}h1v1h-1z`;
   return (
-    <svg className="qr" viewBox={`0 0 ${n + q * 2} ${n + q * 2}`} role="img" aria-label={`QR code for the ${label} address`} shapeRendering="crispEdges">
+    <svg className="qr" viewBox={`0 0 ${n + q * 2} ${n + q * 2}`} width={120} height={120} role="img" aria-label={`QR code for the ${label} address`} shapeRendering="crispEdges">
       <rect width="100%" height="100%" fill="#fff" />
       <path d={d} fill="#000" />
     </svg>
@@ -21,11 +21,9 @@ function Qr({ value, label }: { value: string; label: string }) {
 export function Donations() {
   if (DONATION_ADDRESSES.length === 0) return null;
   return (
-    <section className="donate" aria-labelledby="donate-h">
-      <div className="donate-head">
-        <h2 id="donate-h">{DONATION_COPY.heading}</h2>
-        <p>{DONATION_COPY.line}</p>
-      </div>
+    <details className="donate">
+      <summary>Support SIscope (optional)</summary>
+      <p>{DONATION_COPY.line}</p>
       <ul className="donate-list">
         {DONATION_ADDRESSES.map((a) => (
           <li key={a.address} className="donate-item">
@@ -43,6 +41,6 @@ export function Donations() {
         ))}
       </ul>
       <p className="donate-small">{DONATION_COPY.smallPrint}</p>
-    </section>
+    </details>
   );
 }

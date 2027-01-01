@@ -60,9 +60,9 @@ test("the header date is the Chicago success day, and sources stay attributed", 
   const workflow = readFileSync(".github/workflows/data-refresh.yml", "utf8");
   const refresh = readFileSync("scripts/data-refresh.sh", "utf8");
   const proxy = readFileSync("proxy.ts", "utf8");
-  assert.match(header, /href="#sources"/);
-  assert.match(header, /dateTime=\{updatedAt\}/);
-  assert.match(layout, /freshnessNote\(PUBLISH\.last_success_at/);
+  assert.doesNotMatch(header, /updated-pop|ranks unchanged/);
+  assert.match(footer, /last_success_at|fmtDateTime\(PUBLISH\.last_success_at\)/);
+  assert.match(layout, /<Header \/>/);
   const quiet = freshnessNote("2026-11-15T12:38:47Z", "2026-11-11");
   assert.equal(quiet.short, "Updated Nov 15 · ranks unchanged since Nov 11");
   assert.equal(freshnessNote("2026-11-11T18:00:00Z", "2026-11-11").short, "Updated Nov 11");

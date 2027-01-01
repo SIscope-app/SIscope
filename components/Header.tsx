@@ -104,7 +104,7 @@ function ThemeToggle() {
   );
 }
 
-export function Header({ updated, updatedAt }: { updated: { short: string; detail: string }; updatedAt: string }) {
+export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -125,15 +125,6 @@ export function Header({ updated, updatedAt }: { updated: { short: string; detai
           ))}
         </nav>
         <div style={{ flex: 1 }} />
-        <details className="updated-pop">
-          <summary className="updated">
-            <time dateTime={updatedAt}>{updated.short}</time>
-          </summary>
-          <div className="updated-panel">
-            <p>{updated.detail}</p>
-            <a href="#sources">Source dates</a>
-          </div>
-        </details>
         <QuickSearch />
         <ThemeToggle />
         <button className="iconbtn mobile-menu" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
@@ -145,7 +136,7 @@ export function Header({ updated, updatedAt }: { updated: { short: string; detai
       {open && (
         <nav className="wrap" aria-label="Mobile" style={{ paddingBottom: 14, display: "grid", gap: 4 }}>
           {[...LINKS, ...MORE].map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="card" style={{ padding: "12px 16px", fontWeight: 560, boxShadow: "none" }}>
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="card" style={{ padding: "12px 16px", fontWeight: 500, boxShadow: "none" }}>
               {l.label}
             </Link>
           ))}

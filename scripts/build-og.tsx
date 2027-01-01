@@ -27,10 +27,10 @@ function homeCard() {
       <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 40 }}>
         {top.map((m, i) => (
           <div key={m.slug} style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 28 }}>
-            <div style={{ display: "flex", width: 30, color: i ? "#7d8a9a" : "#7cc4f5", fontWeight: 800 }}>{i + 1}</div>
-            <div style={{ width: 460, fontWeight: 650, display: "flex" }}>{m.variant ? `${m.base} (${m.variant})` : m.base}</div>
-            <div style={{ display: "flex", flex: 1, height: 18, background: "#223040", borderRadius: 9 }}>
-              <div style={{ display: "flex", width: `${((m.si! - 50) / 50) * 100}%`, background: m.open ? "#e69f00" : "#7cc4f5", borderRadius: 9 }} />
+            <div style={{ display: "flex", width: 30, color: i ? "#7a756c" : "#1a1916", fontWeight: 500 }}>{i + 1}</div>
+            <div style={{ width: 460, fontWeight: 500, display: "flex" }}>{m.variant ? `${m.base} (${m.variant})` : m.base}</div>
+            <div style={{ display: "flex", flex: 1, height: 6, background: "#e6e3db" }}>
+              <div style={{ display: "flex", width: `${((m.si! - 50) / 50) * 100}%`, background: m.open ? "#d97706" : "#2563eb" }} />
             </div>
             <div style={{ display: "flex", width: 60, textAlign: "right", fontWeight: 800, justifyContent: "flex-end" }}>{m.si!.toFixed(0)}</div>
           </div>
@@ -42,12 +42,12 @@ function homeCard() {
 
 function modelCard(slug: string) {
   const m = allModels().find((x) => x.slug === slug)!;
-  const c = m.open ? "#e69f00" : "#7cc4f5";
+  const c = m.open ? "#d97706" : "#2563eb";
   return (
     <OgFrame kicker={m.open ? "Open weights" : orgName(m.org)}>
       <div style={{ display: "flex", flexDirection: "column", marginTop: 36 }}>
         <div style={{ display: "flex", fontSize: m.name.length > 28 ? 46 : 58, fontWeight: 800, letterSpacing: -1.5 }}>{m.name}</div>
-        <div style={{ fontSize: 28, color: "#a3afbd", marginTop: 6, display: "flex" }}>
+        <div style={{ fontSize: 28, color: "#5c5850", marginTop: 6, display: "flex" }}>
           {orgName(m.org)}
           {m.price ? ` · ${fmtPrice(m.price.blended_per_m)} per 1M tokens` : " · No list price"}
         </div>
@@ -55,15 +55,15 @@ function modelCard(slug: string) {
       <div style={{ display: "flex", gap: 48, marginTop: 40, alignItems: "flex-end" }}>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 120, fontWeight: 800, lineHeight: 1, color: c }}>{m.si != null ? m.si.toFixed(0) : "n/a"}</div>
-          <div style={{ display: "flex", fontSize: 24, color: "#a3afbd" }}>{m.si != null ? (m.siRank != null ? `#${m.siRank} overall` : "Overall Index") : "Index coming"}</div>
+          <div style={{ display: "flex", fontSize: 24, color: "#5c5850" }}>{m.si != null ? (m.siRank != null ? `#${m.siRank} overall` : "Overall Index") : "Index coming"}</div>
         </div>
         <div style={{ display: "flex", flex: 1, gap: 18, alignItems: "flex-end", height: 200 }}>
           {CATEGORIES.map((k) => {
             const v = m.cats[k.id];
             return (
               <div key={k.id} style={{ display: "flex", flexDirection: "column", alignItems: "center", flex: 1, gap: 8 }}>
-                <div style={{ display: "flex", width: "100%", height: v == null ? 6 : Math.max(10, v * 1.6), background: v == null ? "#33445a" : c, borderRadius: 10, opacity: v == null ? 1 : 0.45 + v / 180 }} />
-                <div style={{ display: "flex", fontSize: 18, color: "#a3afbd" }}>{k.short}</div>
+                <div style={{ display: "flex", width: "100%", height: v == null ? 6 : Math.max(10, v * 1.6), background: v == null ? "#ddd9d0" : c, opacity: v == null ? 1 : 0.45 + v / 180 }} />
+                <div style={{ display: "flex", fontSize: 18, color: "#5c5850" }}>{k.short}</div>
               </div>
             );
           })}
@@ -85,9 +85,9 @@ function pairCard(left: string, right: string) {
   return (
     <OgFrame kicker="Compare">
       <div style={{ display: "flex", flexDirection: "column", gap: 28, marginTop: 48 }}>
-        {line(a?.name ?? "Model", a?.si, "#7cc4f5")}
-        <div style={{ display: "flex", fontSize: 28, color: "#a3afbd" }}>versus</div>
-        {line(b?.name ?? "Model", b?.si, "#e69f00")}
+        {line(a?.name ?? "Model", a?.si, "#2563eb")}
+        <div style={{ display: "flex", fontSize: 28, color: "#5c5850" }}>versus</div>
+        {line(b?.name ?? "Model", b?.si, "#d97706")}
       </div>
     </OgFrame>
   );
@@ -98,11 +98,11 @@ function leaderboardCard() {
   return (
     <OgFrame kicker="Leaderboard">
       <div style={{ display: "flex", fontSize: 64, fontWeight: 800, marginTop: 36, letterSpacing: -1.5 }}>The full ranking</div>
-      <div style={{ display: "flex", fontSize: 28, color: "#a3afbd", marginTop: 12 }}>Overall rank. A missing result is not zero.</div>
+      <div style={{ display: "flex", fontSize: 28, color: "#5c5850", marginTop: 12 }}>Overall rank. A missing result is not zero.</div>
       <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 36 }}>
         {top.map((m, i) => (
           <div key={m.slug} style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 26 }}>
-            <div style={{ display: "flex", width: 28, color: i ? "#7d8a9a" : "#7cc4f5", fontWeight: 800 }}>{i + 1}</div>
+            <div style={{ display: "flex", width: 28, color: i ? "#7a756c" : "#1a1916", fontWeight: 500 }}>{i + 1}</div>
             <div style={{ width: 520, fontWeight: 650, display: "flex" }}>{m.name}</div>
             <div style={{ display: "flex", width: 70, fontWeight: 800, justifyContent: "flex-end" }}>{m.si!.toFixed(0)}</div>
           </div>

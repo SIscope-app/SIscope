@@ -1,98 +1,70 @@
 import Link from "next/link";
-import { Avatar, OpenTag } from "@/components/Avatar";
+import { CompanyBoard } from "@/components/CompanyBoard";
+import { FrontierChart } from "@/components/FrontierChart";
+import { HomeBoard, type BoardRow, type BoardTab } from "@/components/HomeBoard";
 import { HomePareto } from "@/components/HomePareto";
-import { Icon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
-import { LabBoard } from "@/components/LabBoard";
-import { Section, SectionHeader } from "@/components/ui";
 import type { ScatterPt } from "@/components/Scatter";
-import { AGENTS, CHANGES, PUBLISH, ensureData, siRanked } from "@/lib/data";
-import { headlineEligible } from "@/lib/score";
-import { buildDecisions, type DecisionCard } from "@/lib/decisions";
+import { Section } from "@/components/ui";
+import { buildChangelog } from "@/lib/changelog";
+import { CHANGES, PUBLISH, ensureData, siRanked } from "@/lib/data";
 import { formatScore } from "@/lib/facts";
-import { fmtDate, fmtInOut, fmtPrice, shownGap } from "@/lib/format";
-import { changeNatureLabel, materialChanges, priceChangeCopy } from "@/lib/home-layout";
+import { fmtDate, fmtPrice } from "@/lib/format";
+import { frontierByLab } from "@/lib/frontier";
 import { labViews } from "@/lib/labs";
-import { formatElo, formatTaskValue, modelFactLine, onePerFamily } from "@/lib/leaders";
+import { formatElo, onePerFamily } from "@/lib/leaders";
 import { orgName } from "@/lib/orgs";
 import { homeMethodSummary } from "@/lib/score-copy";
-import { LIVE_TASKS, taskRanking } from "@/lib/tasks";
 import { SITE, og } from "@/lib/site";
+import { CHEAP_MAX, VALUE_MIN_SI } from "@/lib/task-meta";
 
 export const metadata = { alternates: { canonical: "/" }, openGraph: og("/") };
-
-const HOME_TASKS = LIVE_TASKS.filter((t) => t.slug !== "open");
 
 function heroStamp(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "America/Chicago" }).format(d);
+  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Chicago" }).format(d);
 }
 
-function decisionIcon(kind: DecisionCard["kind"]) {
-  if (kind === "open") return "open";
-  if (kind === "value") return "value";
-  if (kind === "coding") return "code";
-  if (kind === "agents") return "agent";
-  return "star";
+function familyRows(models: ReturnType<typeof siRanked>) {
+  return onePerFamily(models);
 }
 
-function Decision({ card }: { card: DecisionCard }) {
-  return (
-    <article className={`card decide ${card.kind === "overall" ? "decide-lead" : ""}`}>
-      <div className="decide-top">
-        <h2 className="decide-k">
-          <Icon name={decisionIcon(card.kind)} /> {card.kicker}
-        </h2>
-        <details className="why">
-          <summary>Why it leads</summary>
-          <div className="why-pop">
-            <p>{card.reason}</p>
-            <p>{card.limit}</p>
-          </div>
-        </details>
-      </div>
-      <Link href={card.href} className="decide-name">
-        <span>{card.name}</span>
-      </Link>
-      <div className="decide-mid">
-        <p className="decide-org">
-          <Avatar org={card.org} size={16} decorative />
-          <span>{orgName(card.org)}</span>
-          <OpenTag open={card.open} showClosed />
-        </p>
-        <p className="decide-score">
-          <b>{card.rankKind}</b>
-        </p>
-      </div>
-      <p className="decide-whyline">{card.whyLine}</p>
-      <dl className="decide-facts">
-        <div><dt>Rank</dt><dd className="tnum">{card.facts.rank}</dd></div>
-        <div><dt>Arena Elo</dt><dd className="tnum">{card.facts.elo}</dd></div>
-        <div><dt>Price / 1M</dt><dd className="tnum">{card.facts.price}</dd></div>
-        <div><dt>Context</dt><dd className="tnum">{card.facts.context}</dd></div>
-      </dl>
-    </article>
-  );
+function scoreRows(
+  models: ReturnType<typeof siRanked>,
+  scoreOf: (m: (typeof models)[number]) => number | null,
+  labelOf: (m: (typeof models)[number], score: number) => string,
+  n = 12,
+): BoardRow[] {
+  return familyRows(models)
+    .map((m) => {
+      const score = scoreOf(m);
+      return score == null ? null : { m, score };
+    })
+    .filter((row): row is { m: (typeof models)[number]; score: number } => !!row)
+    .sort((a, b) => b.score - a.score || a.m.slug.localeCompare(b.m.slug))
+    .slice(0, n)
+    .map(({ m, score }) => ({
+      slug: m.slug,
+      name: m.name,
+      org: m.org,
+      meta: `${orgName(m.org)}${m.variant ? ` | ${m.variant}` : ""}`,
+      score,
+      scoreLabel: labelOf(m, score),
+      href: `/models/${m.slug}`,
+    }));
 }
 
 export default async function Home() {
   await ensureData();
   const ranked = siRanked();
-  const picks = buildDecisions(ranked);
-  const leader = formatScore(ranked[0]?.si);
-  const answers = [picks.overall, picks.value, picks.open, picks.coding].filter((card): card is DecisionCard => !!card);
-  const preview = onePerFamily(ranked).slice(0, 12);
+  const families = familyRows(ranked);
   const companies = labViews(ranked);
-  const openPreview = onePerFamily(ranked.filter((m) => m.open)).slice(0, 3);
-  const gap = CHANGES.gap;
-  const g1 = gap[gap.length - 1];
-  const lastDate = g1.d;
-  const gapNow = shownGap(g1.closed, g1.open);
-  const shownChanges = materialChanges(CHANGES.changes, CHANGES.gap).slice(0, 4);
-  const priced = ranked.filter((m) => m.si != null && m.price && m.price.blended_per_m > 0);
   const stamp = heroStamp(PUBLISH.last_success_at);
+  const leader = formatScore(ranked[0]?.si);
   const method = homeMethodSummary(leader);
+  const lastDate = CHANGES.gap[CHANGES.gap.length - 1]?.d ?? "";
+  const priced = ranked.filter((m) => m.si != null && m.price && m.price.blended_per_m > 0);
   const scatter: ScatterPt[] = onePerFamily(priced)
     .slice(0, 80)
     .map((m) => ({
@@ -107,167 +79,133 @@ export default async function Home() {
       xin: m.price!.input_per_m,
       xout: m.price!.output_per_m,
     }));
-  const ICON: Record<string, { c: string; s: string; k: string }> = {
-    holds_leader: { c: "var(--accent)", s: "★", k: "Still #1" },
-    new_leader: { c: "var(--accent)", s: "★", k: "New #1" },
-    up: { c: "var(--c-good)", s: "↑", k: "Moved up" },
-    down: { c: "var(--c-down)", s: "↓", k: "Moved down" },
-    gap: { c: "var(--c-open)", s: "↔", k: "Open vs closed" },
-    new_entry: { c: "var(--accent)", s: "+", k: "New on a board" },
-    price_new: { c: "var(--c-good)", s: "$", k: "New price" },
-    price_cut: { c: "var(--c-good)", s: "↓", k: "Price change" },
-  };
+
+  const overall = scoreRows(ranked, (m) => m.si, (_m, s) => s.toFixed(0));
+  const coding = scoreRows(ranked, (m) => m.cats.coding ?? null, (_m, s) => s.toFixed(0));
+  const agents = scoreRows(ranked, (m) => m.cats.agents ?? null, (_m, s) => s.toFixed(0));
+  const preference = scoreRows(
+    ranked.filter((m) => m.arena.text?.rating != null),
+    (m) => m.arena.text?.rating ?? null,
+    (_m, s) => formatElo(s),
+  );
+  const valuePool = ranked.filter((m) => m.price && m.price.blended_per_m <= CHEAP_MAX && (m.si ?? 0) >= VALUE_MIN_SI);
+  const value = scoreRows(valuePool.length ? valuePool : ranked.filter((m) => m.price), (m) => m.si, (m, s) => `${s.toFixed(0)} · ${fmtPrice(m.price!.blended_per_m)}`);
+  const open = scoreRows(
+    ranked.filter((m) => m.open),
+    (m) => m.si,
+    (_m, s) => s.toFixed(0),
+  );
+
+  const tabs: BoardTab[] = [
+    { id: "overall", label: "Overall", rows: overall, max: 100, axis: ["0", "50", "100"] },
+    { id: "coding", label: "Coding", rows: coding, max: 100, axis: ["0", "50", "100"] },
+    { id: "agents", label: "Agents", rows: agents, max: 100, axis: ["0", "50", "100"] },
+    {
+      id: "preference",
+      label: "Human preference",
+      rows: preference,
+      max: Math.max(1, ...preference.map((r) => r.score)),
+      axis: ["", "Arena Elo", ""],
+    },
+    { id: "value", label: "Value", rows: value, max: 100, axis: ["0", "50", "100"] },
+    { id: "open", label: "Open models", rows: open, max: 100, axis: ["0", "50", "100"] },
+  ];
+
+  const topOrgs = companies.overall.slice(0, 4).map((lab) => lab.org);
+  const series = frontierByLab(ranked, topOrgs);
+  const changelog = buildChangelog(CHANGES.changes);
 
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: "SIscope", url: SITE.url, description: SITE.description }} />
       <section className="hero wrap" aria-label="Independent AI model rankings">
-        <p className="eyebrow">Updated daily from open data{stamp ? ` · ${stamp}` : ""} · {picks.trackedCount} models</p>
-        <h1 className="h1 hero-answer">Independent AI Model Rankings</h1>
-        <p className="lede">Benchmarks, human preference, and live API pricing from Arena, Epoch AI, and OpenRouter.</p>
-        <div className="decide-actions">
-          <Link className="btn primary" href="/leaderboard">Full Leaderboard</Link>
-          <Link className="btn" href="/compare">Compare Models</Link>
-          <Link className="hero-quiet" href="#companies">Top 10 Companies</Link>
+        <p className="hero-kicker">{stamp ? `Updated ${stamp}` : "Updated daily"} · {families.length} model releases</p>
+        <h1 className="hero-word">SIscope</h1>
+        <p className="lede">Independent AI Model Rankings. Which model leads on public tests, human votes, and list price, from Arena, Epoch AI, and OpenRouter.</p>
+        <div className="hero-actions">
+          <Link className="btn" href="/leaderboard">Leaderboard</Link>
+          <Link className="btn" href="/compare">Compare</Link>
+          <Link className="btn" href="/best">Best for</Link>
+          <Link className="btn" href="/api">API</Link>
         </div>
       </section>
 
-      <Section label="Leaders">
-        <SectionHeader title="Leaders" sub="The frontier leader, a daily driver, the top open-weight model, and the coding or agents pick. Each card names the model and the public numbers." href="/compare" link="Compare" />
-        <div className="decisions">
-          {answers.map((card) => (
-            <Decision key={card.kind} card={card} />
-          ))}
+      <Section label="Leaderboard">
+        <div className="section-head">
+          <div>
+            <h2 className="h2">Leaderboard</h2>
+            <p className="sub">One row per model release. Overall, coding, agents, value, and open models use the 0–100 score. Human preference uses Arena Elo.</p>
+          </div>
+          <Link className="more" href="/leaderboard">Full table</Link>
         </div>
+        <HomeBoard tabs={tabs} />
       </Section>
 
-      <Section label="Capability versus price">
-        <HomePareto pts={scatter} scored={picks.rankedCount} priced={priced.length} />
-      </Section>
-
-      <Section label="Best for a task">
-        <SectionHeader title="Best for a task" sub="Each card uses that job’s own measure. Arena writing and vision are Elo ratings, not 0–100 indexes." href="/best" link="See all" />
-        <div className="task-grid">
-          {HOME_TASKS.map((t) => {
-            const eligible = taskRanking(t).filter((x) => headlineEligible(x.m.comp));
-            const lead = eligible[0];
-            return (
-              <Link key={t.slug} href={`/best/${t.slug}`} className={`card task ${t.scale === "elo" ? "task-elo" : ""}`}>
-                <span className="tl">
-                  <Icon name={t.icon} /> {t.label}
-                </span>
-                {lead ? (
-                  <>
-                    <span className="nm">
-                      <Avatar org={lead.m.org} size={20} />
-                      <span className="n">{lead.m.name}</span>
-                    </span>
-                    <span className="alt">
-                      <b className="tnum">{formatTaskValue(t.scale, lead.v)}</b>
-                      {" · "}
-                      {t.metric}
-                      {t.slug === "cheap" && lead.m.price ? ` · ${fmtInOut(lead.m.price.input_per_m, lead.m.price.output_per_m)}` : ""}
-                    </span>
-                  </>
-                ) : (
-                  <span className="nodata">No result yet</span>
-                )}
-              </Link>
-            );
-          })}
+      <Section id="companies" label="Top AI companies">
+        <div className="section-head">
+          <div>
+            <h2 className="h2">Top AI companies</h2>
+            <p className="sub">Overall ranks companies by best model score, human preference, and lineup depth. The score is computed from this snapshot.</p>
+          </div>
+          <Link className="more" href="/companies">View all companies</Link>
         </div>
+        <CompanyBoard labs={companies.overall} />
       </Section>
 
-      <Section label="Leaderboard preview">
-        <SectionHeader title="Leaderboard" sub="One row per model release. Score is 0–100. Arena Elo is human preference. Price is the blended list price per 1M tokens." href="/leaderboard" link="Full table" />
-        <div className="preview-head" aria-hidden="true">
-          <span>#</span>
-          <span />
-          <span>Model</span>
-          <span>Score (0–100)</span>
-          <span>Arena Elo</span>
-          <span>Price / 1M</span>
+      <Section label="Frontier over time">
+        <div className="section-head">
+          <div>
+            <h2 className="h2">Frontier over time</h2>
+            <p className="sub">Each leading company’s best current score, stepped forward on the dates those models were released.</p>
+          </div>
         </div>
-        <ol className="preview">
-          {preview.map((m, i) => (
-            <li key={m.slug}>
-              <Link href={`/models/${m.slug}`} className="preview-row">
-                <span className="rk">{i + 1}</span>
-                <Avatar org={m.org} decorative />
-                <span className="n">{m.name} <OpenTag open={m.open} /></span>
-                <span className="preview-index tnum" title="Score (0–100)">{formatScore(m.si)}</span>
-                <span className="preview-elo tnum">{m.arena.text ? formatElo(m.arena.text.rating) : "No Elo"}</span>
-                <span className="preview-score tnum">{m.price ? fmtPrice(m.price.blended_per_m) : "No price"}</span>
-              </Link>
-            </li>
-          ))}
-        </ol>
+        <FrontierChart series={series} />
       </Section>
 
-      <Section id="companies" label="Top 10 AI companies">
-        <SectionHeader title="Top 10 AI companies" sub="Each row is one company. Overall ranks companies by best model score, human preference, and lineup depth. Best Score is the strongest model on the 0–100 scale. Human Preference is Arena Elo. Lineup is how many models that company has ranked." href="/companies" link="View all companies →" />
-        <LabBoard views={companies} />
-      </Section>
-
-      <Section label="What changed">
-        <SectionHeader title="What changed" sub="The latest moves in Arena votes and OpenRouter prices." href="/changes" link="See all" />
-        <div className="chg-grid">
-          {shownChanges.map((c, i) => {
-            const ic = ICON[c.kind] ?? { c: "var(--muted)", s: "•", k: "Update" };
-            const price = c.kind === "price_new" || c.kind === "price_cut" ? priceChangeCopy(c.sub) : null;
-            const source = c.source === "openrouter" ? "OpenRouter" : c.board === "webdev" ? "Arena WebDev" : "Arena text";
-            const body = (
-              <>
-                <span className="ic" style={{ color: ic.c, background: `color-mix(in srgb, ${ic.c} 14%, transparent)` }} aria-hidden="true">{ic.s}</span>
-                <span className="chg-body">
-                  <span className="k">{ic.k}</span>
-                  <span className="t">{price ? (c.model ?? c.text) : c.text}</span>
-                  <span className="s">{price ? price.headline : c.sub}</span>
-                  <span className="s chg-meta">{fmtDate(c.date, { year: false })} · {source}{changeNatureLabel(c.kind) ? ` · ${changeNatureLabel(c.kind)}` : ""}</span>
-                </span>
-              </>
-            );
-            return c.slug ? (
-              <Link key={i} href={`/models/${c.slug}`} className="card chg">{body}</Link>
-            ) : (
-              <div key={i} className="card chg">{body}</div>
-            );
-          })}
+      <Section label="Price vs performance">
+        <div className="section-head">
+          <div>
+            <h2 className="h2">Price vs performance</h2>
+            <p className="sub">Score against blended list price. The dashed line is the Pareto frontier: the highest score at each price. Price uses a log scale.</p>
+          </div>
         </div>
+        <HomePareto pts={scatter} scored={ranked.length} priced={priced.length} />
       </Section>
 
-      <Section label="Open models">
-        <SectionHeader title="Open models" sub="The strongest downloadable weights on the overall ranking. Parameter counts are not published by our sources." href="/open-models" link="See all" />
-        <div className="pick-row">
-          {openPreview.map((m) => (
-            <Link key={m.slug} href={`/models/${m.slug}`} className="card open-card">
-              <span className="nm">
-                <Avatar org={m.org} size={22} />
-                <span className="n">{m.name}</span>
-              </span>
-              <span className="preview-score tnum">{m.siRank ? `#${m.siRank} overall` : "Unranked"}</span>
-              <span className="alt">{modelFactLine(m, { rank: false }) || `${orgName(m.org)} · ${m.arena.text ? formatElo(m.arena.text.rating) : "No Arena Elo"}`}</span>
-            </Link>
-          ))}
+      <Section label="How we score">
+        <div className="section-head">
+          <div>
+            <h2 className="h2">How we score</h2>
+          </div>
+          <Link className="more" href="/methodology">Full methodology</Link>
         </div>
-      </Section>
-
-      <Section label="Methods and data">
-        <SectionHeader title="How to read the numbers" href="/methodology" link="Full methodology" />
         <div className="method-summary">
           {method.map((line) => (
             <p key={line}>{line}</p>
           ))}
         </div>
         <p className="quiet-stats">
-          <span>{picks.rankedCount} ranked settings · {onePerFamily(ranked).length} model releases · {picks.trackedCount} tracked · Arena history through {fmtDate(lastDate)}</span>
-          <span>Open versus closed on Arena text: {gapNow} Elo ({Math.round(g1.closed)} closed, {Math.round(g1.open)} open).</span>
-          {AGENTS.arena_agent.publish_date ? <span>Arena agents through {fmtDate(AGENTS.arena_agent.publish_date, { year: false })}.</span> : null}
+          <span>{ranked.length} ranked settings · {families.length} model releases · Arena history through {fmtDate(lastDate)}</span>
         </p>
-        <div className="link-row">
-          <Link className="btn" href="/api">Download the data</Link>
-          <Link className="btn" href="/benchmarks">How to read a benchmark</Link>
-          <Link className="btn" href="/state-of-ai">State of AI</Link>
+      </Section>
+
+      <Section label="Changelog">
+        <div className="section-head">
+          <div>
+            <h2 className="h2">Changelog</h2>
+            <p className="sub">What moved in the public data after each refresh. Generated from the snapshot, not edited by hand.</p>
+          </div>
+          <Link className="more" href="/changes">See all</Link>
+        </div>
+        <div className="changelog">
+          {changelog.map((entry) => (
+            <article key={entry.date}>
+              <time dateTime={entry.date}>{entry.label}</time>
+              {entry.lines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </article>
+          ))}
         </div>
       </Section>
     </>

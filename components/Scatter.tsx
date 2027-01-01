@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { fmtPrice } from "@/lib/format";
 import { orgColor, orgName } from "@/lib/orgs";
 import { blendPrice, DEFAULT_MIX, mixNote, type TokenMixId } from "@/lib/token-mix";
-import { dominatedBy, killZoneCount, median, paretoFrontier } from "@/lib/value";
+import { dominatedBy, killZoneCount, paretoFrontier } from "@/lib/value";
 
 /** Two decimal places so the server attribute and the hydrated number stringify the same. */
 function px(v: number): number {
@@ -29,7 +29,7 @@ type PlotPt = ScatterPt & { price: number };
 export function Scatter({
   pts,
   filter,
-  yLabel = "Overall Index",
+  yLabel = "Score",
   mix = DEFAULT_MIX,
   orgs,
   selected,
@@ -83,8 +83,7 @@ export function Scatter({
   const xmin = Math.max(0.02, Math.min(...xsVals) * 0.8),
     xmax = Math.max(...xsVals) * 1.25;
   const lx = (v: number) => px(m.l + ((Math.log10(v) - Math.log10(xmin)) / (Math.log10(xmax) - Math.log10(xmin))) * (W - m.l - m.r));
-  const yv = visible.map((p) => p.y);
-  const ymin = Math.floor((Math.min(...yv) - 2) / 5) * 5,
+  const ymin = 0,
     ymax = 100;
   const ly = (v: number) => px(m.t + (1 - (v - ymin) / (ymax - ymin)) * (H - m.t - m.b));
   const sorted = [...visible].sort((a, b) => a.price - b.price);
@@ -92,22 +91,30 @@ export function Scatter({
   const frSlugs = new Set(fr.map((p) => p.slug));
   const allTicks = [0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10, 20, 50];
   const ticks = allTicks.filter((t) => t >= xmin && t <= xmax).filter((_, i) => !narrow || i % 2 === 0);
-  const yt: number[] = [];
-  for (let v = ymin; v <= ymax; v += narrow ? 10 : 5) yt.push(v);
-  const medX = median(visible.map((p) => p.price));
-  const medY = median(visible.map((p) => p.y));
+  const yt = [0, 25, 50, 75, 100];
   const picked = sel ? visible.find((p) => p.slug === sel) ?? plotted.find((p) => p.slug === sel) ?? null : null;
   const killed = picked ? killZoneCount({ si: picked.y, price: picked.price, slug: picked.slug }, visible.map((p) => ({ si: p.y, price: p.price, slug: p.slug }))) : 0;
   const cands = [fr[fr.length - 1], visible.filter((p) => p.open).sort((a, b) => b.y - a.y)[0], fr[0], ...(narrow ? [] : [fr[Math.floor(fr.length / 2)]]), picked].filter(Boolean) as PlotPt[];
-  const placed: { x: number; y: number }[] = [];
-  const labelSet = new Set<string>();
+  const placed: { x: number; y: number; w: number }[] = [];
+  const labelPos = new Map<string, { x: number; y: number; anchor: "start" | "end" }>();
   for (const p of cands) {
-    if (!show(p) || labelSet.has(p.slug)) continue;
+    if (!show(p) || labelPos.has(p.slug)) continue;
     const x = lx(p.price),
       y = ly(p.y);
-    if (placed.some((q) => Math.abs(q.y - y) < 22 && Math.abs(q.x - x) < 150) && p.slug !== picked?.slug) continue;
-    placed.push({ x, y });
-    labelSet.add(p.slug);
+    const anchor: "start" | "end" = x > W - 170 ? "end" : "start";
+    const w = Math.min(168, p.name.length * 7.1);
+    const slots = [y - 16, y + 22, y - 30, y + 36];
+    const slot = slots.find((ly0) => {
+      if (ly0 < m.t + 10 || ly0 > H - m.b - 4) return false;
+      const left = anchor === "end" ? x - 12 - w : x + 12;
+      const right = left + w;
+      return !placed.some((q) => Math.abs(q.y - ly0) < 16 && left < q.x + q.w && right > q.x);
+    });
+    if (slot == null && p.slug !== picked?.slug) continue;
+    const ly0 = slot ?? y - 12;
+    const left = anchor === "end" ? x - 12 - w : x + 12;
+    placed.push({ x: left, y: ly0, w });
+    labelPos.set(p.slug, { x: anchor === "end" ? x - 12 : x + 12, y: ly0, anchor });
   }
 
   const pickPoint = (slug: string) => setSel(sel === slug ? null : slug);
@@ -125,22 +132,6 @@ export function Scatter({
         )}
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={`Scatter chart: ${yLabel} against price`} onMouseLeave={() => setTip(null)}>
-        {medX != null && medY != null ? (
-          <g aria-hidden="true">
-            <rect
-              x={m.l}
-              y={m.t}
-              width={Math.max(0, lx(medX) - m.l)}
-              height={Math.max(0, ly(medY) - m.t)}
-              fill="color-mix(in srgb, var(--c-good) 10%, transparent)"
-            />
-            <line x1={lx(medX)} x2={lx(medX)} y1={m.t} y2={H - m.b} stroke="var(--faint)" strokeDasharray="3 5" opacity={0.7} />
-            <line x1={m.l} x2={W - m.r} y1={ly(medY)} y2={ly(medY)} stroke="var(--faint)" strokeDasharray="3 5" opacity={0.7} />
-            <text x={px(m.l + 8)} y={px(m.t + 14)} fill="var(--c-good)" fontSize={11} fontWeight={700}>
-              Best value
-            </text>
-          </g>
-        ) : null}
         {yt.map((v) => (
           <g key={v}>
             <line x1={m.l} x2={W - m.r} y1={ly(v)} y2={ly(v)} stroke="var(--line)" />
@@ -158,7 +149,7 @@ export function Scatter({
           {narrow ? "Blended $/1M →" : `Blended API price ($ per 1M tokens, ${mixNote(mix)}, log scale) →`}
         </text>
         <text transform={`translate(13 ${px((H - m.b + m.t) / 2)}) rotate(-90)`} textAnchor="middle" fill="var(--muted)" fontSize={12}>
-          {ymin > 0 ? `Overall Index (0–100, from ${ymin})` : "Overall Index (0–100)"}
+          Score
         </text>
         <path d={fr.map((p, i) => (i ? "L" : "M") + lx(p.price) + " " + ly(p.y)).join(" ")} fill="none" stroke="var(--muted)" strokeWidth={2} strokeDasharray="5 4" opacity={0.75} />
         {plotted.map((p) => {
@@ -166,8 +157,6 @@ export function Scatter({
             y = ly(p.y),
             on = frSlugs.has(p.slug),
             r = on ? 7.5 : 6;
-          const side = px(r * 1.6);
-          const inset = px(r * 0.8);
           const c = orgColor(p.org);
           const shown = show(p);
           const inKill = !!(picked && shown && p.slug !== picked.slug && dominatedBy({ si: picked.y, price: picked.price }, { si: p.y, price: p.price }));
@@ -181,7 +170,7 @@ export function Scatter({
               tabIndex={shown ? 0 : -1}
               role="button"
               aria-pressed={active}
-              aria-label={`${p.name}, Overall Index ${p.y.toFixed(0)}, ${fmtPrice(p.price)} blended`}
+              aria-label={`${p.name}, score ${p.y.toFixed(0)}, ${fmtPrice(p.price)} blended`}
               onMouseMove={(e) => {
                 if (narrow || (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches)) return;
                 setTip({ p, x: e.clientX, y: e.clientY });
@@ -196,25 +185,27 @@ export function Scatter({
               }}
             >
               {p.open ? (
-                <rect x={px(x - inset)} y={px(y - inset)} width={side} height={side} transform={`rotate(45 ${x} ${y})`} fill={c} stroke={active ? "var(--text)" : "var(--card)"} strokeWidth={active ? 2.5 : 2} />
+                <circle cx={x} cy={y} r={active ? r + 1.5 : r} fill="var(--bg)" stroke={c} strokeWidth={active ? 2.5 : 2} />
               ) : (
-                <circle cx={x} cy={y} r={active ? r + 1.5 : r} fill={c} stroke={active ? "var(--text)" : "var(--card)"} strokeWidth={active ? 2.5 : 2} />
+                <circle cx={x} cy={y} r={active ? r + 1.5 : r} fill={c} stroke={active ? "var(--text)" : "var(--bg)"} strokeWidth={active ? 2 : 1} />
               )}
               <circle cx={x} cy={y} r={14} fill="transparent" />
             </g>
           );
         })}
         {plotted
-          .filter((p) => show(p) && labelSet.has(p.slug))
+          .filter((p) => show(p) && labelPos.has(p.slug))
           .map((p) => {
-            const x = lx(p.price),
-              y = ly(p.y);
-            const anchor = x > W - 170 ? "end" : "start";
-            const below = y < m.t + 24;
+            const lab = labelPos.get(p.slug)!;
+            const w = Math.min(168, p.name.length * 7.1);
+            const rx = lab.anchor === "end" ? lab.x - w : lab.x;
             return (
-              <text key={"l" + p.slug} x={px(anchor === "end" ? x - 12 : x + 12)} y={px(below ? y + 18 : y - 10)} textAnchor={anchor} fill="var(--text)" fontSize={12.5} fontWeight={620} style={{ pointerEvents: "none", paintOrder: "stroke", stroke: "var(--card)", strokeWidth: 4 }}>
-                {p.name}
-              </text>
+              <g key={"l" + p.slug} style={{ pointerEvents: "none" }}>
+                <rect x={px(rx - 3)} y={px(lab.y - 12)} width={px(w + 6)} height={16} fill="var(--bg)" />
+                <text x={px(lab.x)} y={px(lab.y)} textAnchor={lab.anchor} fill="var(--text)" fontSize={12.5} fontWeight={620}>
+                  {p.name}
+                </text>
+              </g>
             );
           })}
       </svg>

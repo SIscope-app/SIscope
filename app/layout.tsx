@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Newsreader } from "next/font/google";
 import "./globals.css";
 import { BottomNav, Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { CHANGES, PUBLISH, SOURCES, ensureData } from "@/lib/data";
-import { freshnessNote, sourceShortLabel, staleSources } from "@/lib/freshness";
-import { lastRankChange } from "@/lib/home-layout";
+import { ensureData } from "@/lib/data";
 import { SITE, og } from "@/lib/site";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+const newsreader = Newsreader({ variable: "--font-serif", subsets: ["latin"], display: "swap" });
+const plex = IBM_Plex_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -22,24 +22,19 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0f141b" },
-    { media: "(prefers-color-scheme: light)", color: "#f6f7f9" },
+    { media: "(prefers-color-scheme: dark)", color: "#161513" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f6f2" },
   ],
   width: "device-width",
   initialScale: 1,
 };
 
-const themeScript = `(function(){try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}catch(e){}})()`;
+const themeScript = `(function(){try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}catch(e){}})()`;
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   await ensureData();
-  const late = staleSources(
-    SOURCES.sources.map((s) => ({ id: s.id, name: sourceShortLabel(s.id, s.name) })),
-    (id) => SOURCES.sources.find((s) => s.id === id)?.as_of,
-    new Date(PUBLISH.last_success_at),
-  );
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${newsreader.variable} ${plex.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
@@ -47,7 +42,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="sr-only focus:not-sr-only">
           Skip to content
         </a>
-        <Header updated={freshnessNote(PUBLISH.last_success_at, lastRankChange(CHANGES.changes), late)} updatedAt={PUBLISH.last_success_at} />
+        <Header />
         <main id="main">{children}</main>
         <Footer />
         <BottomNav />
