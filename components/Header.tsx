@@ -145,7 +145,7 @@ export function Header({ updated, updatedAt }: { updated: { short: string; detai
       {open && (
         <nav className="wrap" aria-label="Mobile" style={{ paddingBottom: 14, display: "grid", gap: 4 }}>
           {[...LINKS, ...MORE].map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="card" style={{ padding: "12px 16px", fontWeight: 560, boxShadow: "none" }}>
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="card" style={{ padding: "12px 16px", fontWeight: 500, boxShadow: "none" }}>
               {l.label}
             </Link>
           ))}

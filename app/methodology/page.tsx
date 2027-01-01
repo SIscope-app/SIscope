@@ -32,7 +32,7 @@ export default async function Page() {
       <section className="section" style={{ marginTop: 8 }}>
         <h2 className="h2" style={{ marginBottom: 14 }}>Weight of each category</h2>
         <div className="card" style={{ padding: 20 }}>
-          <div style={{ display: "flex", height: 44, borderRadius: 12, overflow: "hidden", gap: 3 }} role="img" aria-label="Weights per category">
+          <div style={{ display: "flex", height: 44, overflow: "hidden", gap: 3 }} role="img" aria-label="Weights per category">
             {CATEGORIES.map((c, i) => (
               <div key={c.id} title={`${c.label}: ${c.weight}%`} style={{ flex: c.weight, background: `color-mix(in srgb, var(--accent) ${90 - i * 12}%, var(--card2))`, display: "grid", placeItems: "center", color: i < 3 ? "var(--accent-ink)" : "var(--text)", fontSize: 13, fontWeight: 700, minWidth: 0, whiteSpace: "nowrap", overflow: "hidden" }}>
                 {c.weight >= 10 ? `${c.short} ${c.weight}%` : `${c.weight}%`}

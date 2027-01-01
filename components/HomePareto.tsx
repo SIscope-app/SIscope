@@ -25,10 +25,6 @@ export function HomePareto({ pts, scored, priced }: { pts: ScatterPt[]; scored: 
   return (
     <div className="card pareto-card">
       <div className="pareto-head">
-        <div>
-          <h2 className="h2">Overall Index versus price</h2>
-          <p className="sub">Y-axis: Overall Index (0–100). X-axis: blended API price for the selected token mix. The dashed line is the Pareto frontier: the highest index at each price. Dashed median lines mark the Best value quadrant.</p>
-        </div>
         <FilterSeg value={f} onChange={setF} size="sm" />
       </div>
       <div className="mix-row" role="group" aria-label="Workload token mix">
@@ -38,11 +34,11 @@ export function HomePareto({ pts, scored, priced }: { pts: ScatterPt[]; scored: 
           </button>
         ))}
       </div>
-      <div className="lab-pills" role="group" aria-label="Filter by lab">
+      <div className="chart-legend" role="group" aria-label="Filter by lab">
         <button type="button" className="lab-pill" aria-pressed={labs.length === 0} onClick={() => setLabs([])}>
           All labs
         </button>
-        {providers.map((id) => (
+        {providers.slice(0, 8).map((id) => (
           <button key={id} type="button" className="lab-pill" aria-pressed={labs.includes(id)} onClick={() => toggleLab(id)}>
             <i className="lab-dot" style={{ background: orgColor(id) }} />
             {orgName(id)}
@@ -52,8 +48,7 @@ export function HomePareto({ pts, scored, priced }: { pts: ScatterPt[]; scored: 
       <div className="legend" style={{ marginBottom: 8 }}>
         <span className="lg"><i className="swatch closed" /> Closed</span>
         <span className="lg"><i className="swatch open" /> Open weights</span>
-        <span className="lg"><i className="swatch line" /> Highest index at that price</span>
-        <span className="lg"><i className="swatch sweet" /> Best value quadrant</span>
+        <span className="lg"><i className="swatch line" /> Highest score at that price</span>
       </div>
       {shown.length >= 2 ? <Scatter pts={pts} filter={f} mix={mix} orgs={labs} selected={sel} onSelect={setSel} /> : <p className="note">Not enough priced models in this filter to draw the chart.</p>}
       <p className="note">

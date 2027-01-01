@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { fmtPrice } from "@/lib/format";
 import { orgColor, orgName } from "@/lib/orgs";
 import { blendPrice, DEFAULT_MIX, mixNote, type TokenMixId } from "@/lib/token-mix";
-import { dominatedBy, killZoneCount, median, paretoFrontier } from "@/lib/value";
+import { dominatedBy, killZoneCount, paretoFrontier } from "@/lib/value";
 
 /** Two decimal places so the server attribute and the hydrated number stringify the same. */
 function px(v: number): number {
@@ -29,7 +29,7 @@ type PlotPt = ScatterPt & { price: number };
 export function Scatter({
   pts,
   filter,
-  yLabel = "Overall Index",
+  yLabel = "Score",
   mix = DEFAULT_MIX,
   orgs,
   selected,
@@ -94,8 +94,6 @@ export function Scatter({
   const ticks = allTicks.filter((t) => t >= xmin && t <= xmax).filter((_, i) => !narrow || i % 2 === 0);
   const yt: number[] = [];
   for (let v = ymin; v <= ymax; v += narrow ? 10 : 5) yt.push(v);
-  const medX = median(visible.map((p) => p.price));
-  const medY = median(visible.map((p) => p.y));
   const picked = sel ? visible.find((p) => p.slug === sel) ?? plotted.find((p) => p.slug === sel) ?? null : null;
   const killed = picked ? killZoneCount({ si: picked.y, price: picked.price, slug: picked.slug }, visible.map((p) => ({ si: p.y, price: p.price, slug: p.slug }))) : 0;
   const cands = [fr[fr.length - 1], visible.filter((p) => p.open).sort((a, b) => b.y - a.y)[0], fr[0], ...(narrow ? [] : [fr[Math.floor(fr.length / 2)]]), picked].filter(Boolean) as PlotPt[];
@@ -105,7 +103,7 @@ export function Scatter({
     if (!show(p) || labelSet.has(p.slug)) continue;
     const x = lx(p.price),
       y = ly(p.y);
-    if (placed.some((q) => Math.abs(q.y - y) < 22 && Math.abs(q.x - x) < 150) && p.slug !== picked?.slug) continue;
+    if (placed.some((q) => Math.abs(q.y - y) < 18 && Math.abs(q.x - x) < 160) && p.slug !== picked?.slug) continue;
     placed.push({ x, y });
     labelSet.add(p.slug);
   }
@@ -125,22 +123,6 @@ export function Scatter({
         )}
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={`Scatter chart: ${yLabel} against price`} onMouseLeave={() => setTip(null)}>
-        {medX != null && medY != null ? (
-          <g aria-hidden="true">
-            <rect
-              x={m.l}
-              y={m.t}
-              width={Math.max(0, lx(medX) - m.l)}
-              height={Math.max(0, ly(medY) - m.t)}
-              fill="color-mix(in srgb, var(--c-good) 10%, transparent)"
-            />
-            <line x1={lx(medX)} x2={lx(medX)} y1={m.t} y2={H - m.b} stroke="var(--faint)" strokeDasharray="3 5" opacity={0.7} />
-            <line x1={m.l} x2={W - m.r} y1={ly(medY)} y2={ly(medY)} stroke="var(--faint)" strokeDasharray="3 5" opacity={0.7} />
-            <text x={px(m.l + 8)} y={px(m.t + 14)} fill="var(--c-good)" fontSize={11} fontWeight={700}>
-              Best value
-            </text>
-          </g>
-        ) : null}
         {yt.map((v) => (
           <g key={v}>
             <line x1={m.l} x2={W - m.r} y1={ly(v)} y2={ly(v)} stroke="var(--line)" />
@@ -158,7 +140,7 @@ export function Scatter({
           {narrow ? "Blended $/1M →" : `Blended API price ($ per 1M tokens, ${mixNote(mix)}, log scale) →`}
         </text>
         <text transform={`translate(13 ${px((H - m.b + m.t) / 2)}) rotate(-90)`} textAnchor="middle" fill="var(--muted)" fontSize={12}>
-          {ymin > 0 ? `Overall Index (0–100, from ${ymin})` : "Overall Index (0–100)"}
+          {ymin > 0 ? `Score (0–100, from ${ymin})` : "Score (0–100)"}
         </text>
         <path d={fr.map((p, i) => (i ? "L" : "M") + lx(p.price) + " " + ly(p.y)).join(" ")} fill="none" stroke="var(--muted)" strokeWidth={2} strokeDasharray="5 4" opacity={0.75} />
         {plotted.map((p) => {
@@ -181,7 +163,7 @@ export function Scatter({
               tabIndex={shown ? 0 : -1}
               role="button"
               aria-pressed={active}
-              aria-label={`${p.name}, Overall Index ${p.y.toFixed(0)}, ${fmtPrice(p.price)} blended`}
+              aria-label={`${p.name}, score ${p.y.toFixed(0)}, ${fmtPrice(p.price)} blended`}
               onMouseMove={(e) => {
                 if (narrow || (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches)) return;
                 setTip({ p, x: e.clientX, y: e.clientY });

@@ -298,15 +298,15 @@ test("the pages wire exact settings, compare summary, and an unknown-model noind
   const compare = readFileSync("components/Compare.tsx", "utf8");
   const missing = readFileSync("app/not-found.tsx", "utf8");
   const model = readFileSync("app/models/[slug]/page.tsx", "utf8");
-  assert.match(home, /buildDecisions/);
   assert.match(home, /Independent AI Model Rankings/);
   assert.match(home, /Arena history through/);
   assert.match(home, /Full methodology/);
   assert.match(home, /homeMethodSummary/);
+  assert.match(home, /Changelog/);
+  assert.match(home, /Frontier over time/);
   assert.doesNotMatch(home, /Use this|USE THIS|SIscope score/);
   assert.doesNotMatch(home, /Highest Overall Index under a blended price cap/);
   assert.doesNotMatch(home, /ScoreNote|About the Overall Index/);
-  assert.match(home, /modelFactLine\(m, \{ rank: false \}\)/);
   for (const file of ["app/page.tsx", "app/leaderboard/page.tsx", "app/companies/page.tsx", "components/HomePareto.tsx", "components/Leaderboard.tsx", "components/LabBoard.tsx", "components/Scatter.tsx"]) {
     assert.doesNotMatch(readFileSync(file, "utf8"), /Use this|USE THIS|SIscope score/);
   }

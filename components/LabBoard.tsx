@@ -105,7 +105,7 @@ export function LabBoard({
         ) : null}
       </div>
       <p className="lab-caption">{active.caption}</p>
-      <div className="card lab-table-wrap">
+      <div className="lab-table-wrap">
         <table className="lab-table">
           <thead>
             <tr>
